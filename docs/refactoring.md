@@ -56,9 +56,15 @@
 lucide-react 의존과 `@/` 별칭이 node 테스트 러너에서 안 풀려 보류 —
 e2e가 체험 데이터 경로를 커버하며, 레이어링 정리 후 추가한다.
 
-### 2. 검증 헬퍼 통합
-`text()` 등 소형 중복을 `lib/data/validate.ts`로 통합. 기계적이나 diff가
-넓게 퍼진다 — page.tsx 분해 후에 하면 충돌이 적다.
+### 2. 검증 헬퍼 통합 — 완료
+바이트 동일 사본만 통합했다: HTML 평문화 `text()`(activities/schedule)는
+`stripHtmlText`로 `lib/data/html.ts`에, `u8b64`(native-push/webpush)는
+`bytesToBase64Url`로 `lib/server/base64url.ts`에. 통합 지점에서 CodeQL
+지적(fixpoint 스크립트 제거·단일 패스 엔티티 디코딩)도 함께 수정.
+`catGroup`·`deptMatches`·`semIdx`·`cellText`는 이름만 같고 의미가 다른
+별개 함수로 확인돼 합치지 않는다. node 테스트 러너는 상대 import에
+`.ts` 확장자가 필요하고, vm 로더 하네스(tests/push.test.mjs)는 신규
+모듈을 imports 맵에 등록해야 한다.
 
 ### 3. 섹션 메가 컴포넌트 분해
 lms.tsx(1480)·graduation.tsx(1459)·timetable.tsx(1325)는 이미 일부가

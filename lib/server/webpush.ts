@@ -1,6 +1,8 @@
 /** Web Push 프로토콜 — RFC 8291(aes128gcm 콘텐츠 암호화) + RFC 8292(VAPID).
  *  외부 라이브러리 없이 WebCrypto만 사용한다 (Workers/Node 20+ 공용). */
 
+import { bytesToBase64Url } from './base64url.ts';
+
 export type PushKeys = {
   endpoint: string;
   p256dh: string;
@@ -20,12 +22,6 @@ function b64u8(value: string): Uint8Array {
   const out = new Uint8Array(bin.length);
   for (let i = 0; i < bin.length; i++) out[i] = bin.charCodeAt(i);
   return out;
-}
-
-function u8b64(bytes: Uint8Array): string {
-  let bin = '';
-  for (const b of bytes) bin += String.fromCharCode(b);
-  return btoa(bin).replace(/\+/g, '-').replace(/\//g, '_').replace(/=+$/, '');
 }
 
 const te = new TextEncoder();
@@ -72,8 +68,8 @@ export async function encryptPushPayload(
     {
       kty: 'EC',
       crv: 'P-256',
-      x: u8b64(uaPub.slice(1, 33)),
-      y: u8b64(uaPub.slice(33, 65)),
+      x: bytesToBase64Url(uaPub.slice(1, 33)),
+      y: bytesToBase64Url(uaPub.slice(33, 65)),
     },
     { name: 'ECDH', namedCurve: 'P-256' },
     false,
@@ -123,7 +119,7 @@ export function vapidPublicKey(jwk: JsonWebKey): string {
   const x = b64u8(String(jwk.x)), y = b64u8(String(jwk.y));
   const pad = (v: Uint8Array) =>
     v.length >= 32 ? v : concat(new Uint8Array(32 - v.length), v);
-  return u8b64(concat([4], pad(x), pad(y)));
+  return bytesToBase64Url(concat([4], pad(x), pad(y)));
 }
 
 /** RFC 8292 — ES256 JWT (aud=push 서비스 origin, 12시간 만료). */
@@ -132,8 +128,8 @@ async function vapidJwt(
   jwk: JsonWebKey,
   subject: string,
 ): Promise<string> {
-  const header = u8b64(te.encode(JSON.stringify({ typ: 'JWT', alg: 'ES256' })));
-  const body = u8b64(
+  const header = bytesToBase64Url(te.encode(JSON.stringify({ typ: 'JWT', alg: 'ES256' })));
+  const body = bytesToBase64Url(
     te.encode(
       JSON.stringify({
         aud: audience,
@@ -156,7 +152,7 @@ async function vapidJwt(
       te.encode(`${header}.${body}`) as BufferSource,
     ),
   );
-  return `${header}.${body}.${u8b64(sig)}`;
+  return `${header}.${body}.${bytesToBase64Url(sig)}`;
 }
 
 /** 구독 하나에 알림 한 건을 발송한다. 응답은 호출자가 판독한다. */

@@ -10,6 +10,7 @@
  *    (client_email·private_key·project_id·token_uri) */
 import { env } from 'cloudflare:workers';
 import type { PushPayload } from './webpush.ts';
+import { bytesToBase64Url } from './base64url.ts';
 
 export type ApnsCreds = {
   keyId: string;
@@ -62,11 +63,6 @@ export function nativePushCredentials(source?: EnvLike): NativePushCreds | null 
 }
 
 const te = new TextEncoder();
-function u8b64(bytes: Uint8Array): string {
-  let bin = '';
-  for (const b of bytes) bin += String.fromCharCode(b);
-  return btoa(bin).replace(/\+/g, '-').replace(/\//g, '_').replace(/=+$/, '');
-}
 
 /** PEM(또는 순수 base64) PKCS8을 디코딩한다 — 비밀값에 \n 이스케이프로 넣어도 동작. */
 function pkcs8(pem: string): Uint8Array {
@@ -85,8 +81,8 @@ async function jwtEs256(
   claims: Record<string, unknown>,
   keyPem: string,
 ): Promise<string> {
-  const h = u8b64(te.encode(JSON.stringify(header)));
-  const p = u8b64(te.encode(JSON.stringify(claims)));
+  const h = bytesToBase64Url(te.encode(JSON.stringify(header)));
+  const p = bytesToBase64Url(te.encode(JSON.stringify(claims)));
   const key = await crypto.subtle.importKey(
     'pkcs8',
     pkcs8(keyPem) as BufferSource,
@@ -101,15 +97,15 @@ async function jwtEs256(
       te.encode(`${h}.${p}`) as BufferSource,
     ),
   );
-  return `${h}.${p}.${u8b64(sig)}`;
+  return `${h}.${p}.${bytesToBase64Url(sig)}`;
 }
 
 async function jwtRs256(
   claims: Record<string, unknown>,
   keyPem: string,
 ): Promise<string> {
-  const h = u8b64(te.encode(JSON.stringify({ typ: 'JWT', alg: 'RS256' })));
-  const p = u8b64(te.encode(JSON.stringify(claims)));
+  const h = bytesToBase64Url(te.encode(JSON.stringify({ typ: 'JWT', alg: 'RS256' })));
+  const p = bytesToBase64Url(te.encode(JSON.stringify(claims)));
   const key = await crypto.subtle.importKey(
     'pkcs8',
     pkcs8(keyPem) as BufferSource,
@@ -124,7 +120,7 @@ async function jwtRs256(
       te.encode(`${h}.${p}`) as BufferSource,
     ),
   );
-  return `${h}.${p}.${u8b64(sig)}`;
+  return `${h}.${p}.${bytesToBase64Url(sig)}`;
 }
 
 /** APNs provider JWT — 1시간 이상 된 토큰은 거부되므로 발송마다 새로 서명한다. */
