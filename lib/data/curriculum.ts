@@ -399,19 +399,18 @@ export function buildRequiredTrack(args: {
 
 /**
  * 미이수 필수 과목 코드 집합 — 카탈로그·시간표 뷰의 '졸업 필수' 표시용.
- * 트랙이 여럿인 학부는 학생 소속 트랙 과목만 포함하고(없으면 트랙 과목 제외),
- * 동일과목 그룹으로 확장해 폐지 과목 코드로 개설된 분반도 매칭한다.
- * 선택필수교양은 개별 과목이 필수가 아니므로 뺀다.
+ * groups는 resolveStudentTracks가 돌려준 학생 기준 그룹이어야 한다 —
+ * 소속 트랙 판정(단일 트랙 폴백·우선순위)을 지도 로드맵과 하나로 유지하기
+ * 위함이다. 동일과목 그룹으로 확장해 폐지 과목 코드로 개설된 분반도 매칭한다.
  */
 export function missingRequiredCodeSet(args: {
-  track: TrackResult;
-  /** 학생 소속 트랙 라벨 ('모바일소프트웨어트랙') */
-  trackName?: string | null;
+  /** resolveStudentTracks(...).groups — 소속 트랙만 남긴 학생 기준 그룹 */
+  groups: TrackGroup[];
   equiv?: EquivalentsSnapshot | null;
 }): Set<string> {
   const { siblingCodes } = equivCodeIndex(args.equiv);
   const set = new Set<string>();
-  for (const c of missingRequiredCourses(args)) {
+  for (const c of missingRequiredCourses(args.groups)) {
     set.add(c.code);
     for (const s of siblingCodes(c.code)) set.add(s);
   }
@@ -424,36 +423,27 @@ export function missingRequiredCodeSet(args: {
  * 왜 필수인지 설명하는 용도 — 직접 코드는 넣지 않는다.
  */
 export function missingRequiredSiblings(args: {
-  track: TrackResult;
-  trackName?: string | null;
+  /** resolveStudentTracks(...).groups — 소속 트랙만 남긴 학생 기준 그룹 */
+  groups: TrackGroup[];
   equiv?: EquivalentsSnapshot | null;
 }): Map<string, string> {
   const { siblingCodes } = equivCodeIndex(args.equiv);
   const map = new Map<string, string>();
-  for (const c of missingRequiredCourses(args))
+  for (const c of missingRequiredCourses(args.groups))
     for (const s of siblingCodes(c.code))
       if (s !== c.code) map.set(s, c.name);
   return map;
 }
 
 /** 미이수 필수 과목 나열 — 코드 집합·동일과목 맵이 같은 필터를 공유 */
-function missingRequiredCourses(args: {
-  track: TrackResult;
-  trackName?: string | null;
-}): { code: string; name: string }[] {
-  const t = (args.trackName ?? '').replace(/[\s·-]/g, '');
-  const out: { code: string; name: string }[] = [];
-  for (const g of args.track.groups) {
-    if (g.role === 'gen-selective') continue;
-    if (g.role === 'major-track') {
-      if (!t) continue;
-      const title = g.title.replace(/[\s·-]/g, '');
-      if (!(title.includes(t) || t.includes(title))) continue;
-    }
+function missingRequiredCourses(
+  groups: TrackGroup[],
+): { code: string; name: string }[] {
+  const out = new Map<string, string>();
+  for (const g of groups)
     for (const c of g.courses)
-      if (c.status === 'missing') out.push({ code: c.code, name: c.name });
-  }
-  return out;
+      if (c.status === 'missing' && !out.has(c.code)) out.set(c.code, c.name);
+  return [...out].map(([code, name]) => ({ code, name }));
 }
 
 /** 소속 트랙 해석 결과 — 지도 로드맵·홈 요약이 같은 판정을 공유한다 */
