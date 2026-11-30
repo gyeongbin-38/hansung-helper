@@ -1,5 +1,5 @@
 import { useMemo } from 'react';
-import type { Catalog, CourseSection } from '@/lib/data/catalog';
+import { deptPoolOf, type Catalog, type CourseSection } from '@/lib/data/catalog';
 import { evaluate, type AdmissionType } from '@/lib/data/graduation';
 import { verifiedDeptGuide } from '@/lib/data/verified-dept-guide';
 import { graduationRuleLink } from '@/lib/data/graduation-links';
@@ -9,7 +9,7 @@ import { deptRuleTargets, rulesetMatchesDept } from '@/lib/data/dept-rules';
 import { deptPageMatches, type DeptPageKind } from '@/lib/data/dept-pages';
 import { staleLabel } from '@/lib/data/freshness';
 import { targetProgress } from '@/lib/data/visual-progress';
-import { deptPoolOf, useDeptPages, useDeptRules, useNow } from './catalog';
+import { useDeptPages, useDeptRules, useNow } from './catalog';
 import type { Data } from './data';
 
 /** 졸업 섹션의 계산 계층 — 수집본 병합·학과 규정 해석·요건 평가·검색을

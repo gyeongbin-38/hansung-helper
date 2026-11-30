@@ -24,6 +24,7 @@ import { CreditComposition, ProgressMetric } from './visual-progress';
 import { semesterBreakdown, targetProgress } from '@/lib/data/visual-progress';
 import {
   conflicts,
+  deptPoolOf,
   fmtMin,
   placeLabel,
   semesterStartTs,
@@ -39,7 +40,6 @@ import {
 import { activityNeedsVerification, liveStatus } from '@/lib/data/activities';
 import { staleLabel } from '@/lib/data/freshness';
 import {
-  deptPoolOf,
   useActivities,
   useDeptRules,
   useNow,

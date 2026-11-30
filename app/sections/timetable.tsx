@@ -23,13 +23,17 @@ import {
   X,
 } from 'lucide-react';
 import {
+  catMatch,
   conflicts,
   courseMatch,
   DAY_SHORT,
   daySummaries,
+  deptMatches,
+  deptPoolOf,
   fmtMin,
   deliveryLabel,
   roomLabel,
+  slotDayBandMatch,
   slotLabel,
   slotsLabel,
   sourceDurationLabel,
@@ -38,11 +42,7 @@ import {
   type CourseSection,
 } from '@/lib/data/catalog';
 import {
-  catMatch,
-  deptMatches,
-  deptPoolOf,
   planBlockReason,
-  slotDayBandMatch,
   useRequiredMissing,
 } from './catalog';
 import { recommend } from '@/lib/data/timetable-recommendations';

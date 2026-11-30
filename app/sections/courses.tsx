@@ -2,17 +2,21 @@
 import { useMemo, useState } from 'react';
 import { ArrowUpRight, BookOpen, Check, Plus, Search } from 'lucide-react';
 import {
+  catGroup,
+  catMatch,
   conflicts,
   courseMatch,
   deliveryLabel,
+  deptMatches,
   roomLabel,
+  slotDayBandMatch,
   sourceDurationLabel,
   slotsLabel,
   yearLabel,
   type Catalog,
   type CourseSection,
 } from '@/lib/data/catalog';
-import { catGroup, catMatch, deptMatches, planBlockReason, slotDayBandMatch, useCourseHistory, useRequiredMissing } from './catalog';
+import { planBlockReason, useCourseHistory, useRequiredMissing } from './catalog';
 import { RetryButton, SkeletonCards, SkeletonDetail } from './skeleton';
 import { offeringLabelFromTerms } from '@/lib/data/course-history';
 import { resolveDept } from '@/lib/data/dept';

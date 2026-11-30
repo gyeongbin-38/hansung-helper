@@ -150,6 +150,16 @@ courses의 '졸업 필수' 특례는 호출층에 남긴다. 잔여 탐지 항�
 함수, route.ts 쌍들은 import 블록·D1 바인딩 보일러플레이트라 통합 대상
 아님. 검증: 계산 스타일·마크업 전수 비교 0 diff(필터 결과 렌더 동치).
 
+후속 레이어링 정리: catGroup·catMatch·slotDayBandMatch·deptMatches·
+deptPoolOf를 sections/catalog.ts(React 훅 레이어)에서 lib/data/catalog.ts
+(순수 데이터 레이어)로 이동 — 순수 함수가 React 파일에 있던 분류 오류
+해소. 덤으로 node 테스트 러너의 단위 테스트가 가능해져 경계값(시간대
+720/1080, 요일 결합, 빈 문자열 엣지) 케이스를 확보. 테스트 작성 과정에서
+발견한 기존 의미론 quirks(미수정, 문서화만): ① '기타' 필터는 catGroup이
+4종뿐이라 사실상 '전기'만 매칭 — 복전선 등 비주류 이수구분은 교양·일반에
+묶인다 ② deptMatches는 빈 필터 문자열을 매칭으로 처리(timetable-
+recommendations의 동명 함수와 다른 축).
+
 ## 원칙
 
 - 한 라운드에 한 종류만 — 리팩토링과 기능 변경을 섞지 않는다

@@ -1,6 +1,5 @@
 'use client';
 import { useEffect, useMemo, useState } from 'react';
-import { resolveDept } from '@/lib/data/dept';
 import { buildRequiredTrack, missingRequiredCodeSet, missingRequiredSiblings, pickCurriculumSemester, resolveStudentTracks } from '@/lib/data/curriculum';
 import { mergeCompleted, mergeFailedCourses } from '@/lib/data/info';
 import { apiData, apiFetch } from '@/lib/data/api';
@@ -382,63 +381,6 @@ export function useRequiredSummary(data: Data, catalog: Catalog | null, planned:
       offeredMissing: courses.filter((c) => c.status === 'missing' && c.offered).length,
     };
   }, [curriculum, catalog, equiv, planned, data.info, data.completed, data.dept, data.track, data.failedCourses]);
-}
-
-/** 넓은 카테고리 그룹 (표시는 원본 이수구분 유지). */
-export function catGroup(s: CourseSection) {
-  if (s.category === '전필') return '전필';
-  if (s.category === '전선' || s.category === 'MD전선') return '전선';
-  if (s.category === '전기') return '전기';
-  return '교양·일반';
-}
-
-/** 카테고리 필터 매칭 — '전체'는 통과, '기타'는 넓은 그룹 밖 여부. */
-export function catMatch(s: CourseSection, f: string) {
-  if (f === '전체') return true;
-  if (f === '기타') return !['전필', '전선', '교양·일반'].includes(catGroup(s));
-  return catGroup(s) === f;
-}
-
-/**
- * 요일·시간대 필터 매칭 — 둘 다 미지정이면 통과. 시간대는 슬롯 시작 시각(분)으로
- * 오전 <720, 오후 720~1079, 저녁 ≥1080. 과목 탐색·시간표 짜기가 공유한다.
- */
-export function slotDayBandMatch(s: CourseSection, day: string, band: string) {
-  if (day === '' && band === '전체') return true;
-  if (!s.slots.length) return false;
-  const dayOk = day === '' || s.slots.some((sl) => sl.d === +day);
-  const bandOk =
-    band === '전체' ||
-    s.slots.some((sl) =>
-      band === '오전'
-        ? sl.s < 720
-        : band === '오후'
-          ? sl.s >= 720 && sl.s < 1080
-          : sl.s >= 1080,
-    );
-  return dayOk && bandOk;
-}
-
-export function deptMatches(a: string, b: string) {
-  const na = a.replace(/\s+/g, '');
-  const nb = b.replace(/\s+/g, '');
-  return !!na && (na.includes(nb) || nb.includes(na));
-}
-
-/**
- * 프로필 학과명을 카탈로그 학과로 해석.
- * - 확정 → [해당 학과]
- * - 모호 → 후보 전체(학과 필터는 후보들로 적용)
- * - 매칭 실패 → null (학과 필터 비활성, 잘못된 결과 대신 전체 표시)
- */
-export function deptPoolOf(
-  deptInput: string,
-  depts: string[],
-): string[] | null {
-  const r = resolveDept(deptInput, depts);
-  if (r.dept) return [r.dept];
-  if (r.candidates) return r.candidates;
-  return null;
 }
 
 /**

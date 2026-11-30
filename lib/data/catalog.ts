@@ -1,4 +1,5 @@
 import { koreanMatch } from './hangul.ts';
+import { resolveDept } from './dept.ts';
 
 /** One meeting of a section: d=요일(0월..6일), s/e=자정 이후 분. */
 export type CourseSlot = { d: number; s: number; e: number };
@@ -140,6 +141,63 @@ export function daySummaries(planned: CourseSection[]): DaySummary[] {
 /** 과목명·교수·코드·학과에 대한 한국어 검색 (초성·부분문자열). */
 export function courseMatch(s: CourseSection, q: string) {
   return koreanMatch(`${s.name} ${s.professor} ${s.code} ${s.dept}`, q);
+}
+
+/** 넓은 카테고리 그룹 (표시는 원본 이수구분 유지). */
+export function catGroup(s: CourseSection) {
+  if (s.category === '전필') return '전필';
+  if (s.category === '전선' || s.category === 'MD전선') return '전선';
+  if (s.category === '전기') return '전기';
+  return '교양·일반';
+}
+
+/** 카테고리 필터 매칭 — '전체'는 통과, '기타'는 넓은 그룹 밖 여부. */
+export function catMatch(s: CourseSection, f: string) {
+  if (f === '전체') return true;
+  if (f === '기타') return !['전필', '전선', '교양·일반'].includes(catGroup(s));
+  return catGroup(s) === f;
+}
+
+/**
+ * 요일·시간대 필터 매칭 — 둘 다 미지정이면 통과. 시간대는 슬롯 시작 시각(분)으로
+ * 오전 <720, 오후 720~1079, 저녁 ≥1080. 과목 탐색·시간표 짜기가 공유한다.
+ */
+export function slotDayBandMatch(s: CourseSection, day: string, band: string) {
+  if (day === '' && band === '전체') return true;
+  if (!s.slots.length) return false;
+  const dayOk = day === '' || s.slots.some((sl) => sl.d === +day);
+  const bandOk =
+    band === '전체' ||
+    s.slots.some((sl) =>
+      band === '오전'
+        ? sl.s < 720
+        : band === '오후'
+          ? sl.s >= 720 && sl.s < 1080
+          : sl.s >= 1080,
+    );
+  return dayOk && bandOk;
+}
+
+export function deptMatches(a: string, b: string) {
+  const na = a.replace(/\s+/g, '');
+  const nb = b.replace(/\s+/g, '');
+  return !!na && (na.includes(nb) || nb.includes(na));
+}
+
+/**
+ * 프로필 학과명을 카탈로그 학과로 해석.
+ * - 확정 → [해당 학과]
+ * - 모호 → 후보 전체(학과 필터는 후보들로 적용)
+ * - 매칭 실패 → null (학과 필터 비활성, 잘못된 결과 대신 전체 표시)
+ */
+export function deptPoolOf(
+  deptInput: string,
+  depts: string[],
+): string[] | null {
+  const r = resolveDept(deptInput, depts);
+  if (r.dept) return [r.dept];
+  if (r.candidates) return r.candidates;
+  return null;
 }
 
 /** Sections that share a 시간표 슬롯 overlap on the same day. */
