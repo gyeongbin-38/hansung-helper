@@ -9,14 +9,14 @@
 
 | 파일 | 행 | 성격 |
 |---|---|---|
-| app/styles/learning.css | 3,943→3,588 | **중복 제거 완료** — LMS·시간표 스타일 |
+| app/styles/learning.css | 3,943→해소 | **피처 분할 완료** — 7개 파일(최대 timetable 866) |
 | app/styles/home.css | 1,982→1,076 | **purge·중복 제거 완료** |
 | app/styles/shell.css | 1,814→1,753 | **purge 완료** |
 | app/page.tsx | 1,483→695 | **분해 완료** — 조합 루트로 축소 |
 | app/sections/lms.tsx | 1,480 | 수업·과제 섹션 |
-| app/sections/graduation.tsx | 1,459 | 졸업 섹션 |
+| app/sections/graduation.tsx | 1,459→1,284 | 졸업 섹션 — 계산 훅 추출 완료 |
 | app/sections/timetable.tsx | 1,325 | 시간표 섹션 |
-| app/sections/home.tsx | 1,205 | 홈 섹션 |
+| app/sections/home.tsx | 1,205→1,095 | 홈 섹션 — IA 개편으로 축소 |
 | app/sections/community.tsx | 1,186 | 커뮤니티 섹션 |
 | app/styles/auth.css | 1,193→1,045 | **purge 완료** |
 | lib/server/info.ts | 1,143 | 종합정보 파서군 |
@@ -39,9 +39,10 @@
 있으면 그 선택자는 절대 매칭 불가. 검증: 매트릭스 72/72 + 7개 섹션
 시각 QA 무결.
 
-남은 것: 인덱스 결합 클래스의 규칙 중 실제 미사용 인덱스(예: cb3~cb4가
-실제로 쓰이는 최대 인덱스보다 큰 경우) — 렌더링 데이터 분석이 필요해
-보류.
+인덱스 결합 클래스의 미사용 인덱스 질문은 후속 라운드에서 해소됐다 —
+캡처 마크업의 실제 클래스 토큰 열거(렌더링 데이터 오라클)로 `cb*`는
+`course-block`과 함께 완전히 죽은 것, `cm0~cm4`는 5개 인덱스 모두 활성임이
+확정됐다. cb는 dead 정리에서 제거 완료.
 
 ## 로드맵 (우선순위순)
 
@@ -66,13 +67,19 @@ e2e가 체험 데이터 경로를 커버하며, 레이어링 정리 후 추가�
 `.ts` 확장자가 필요하고, vm 로더 하네스(tests/push.test.mjs)는 신규
 모듈을 imports 맵에 등록해야 한다.
 
-### 3. 섹션 메가 컴포넌트 분해 — graduation 1차 완료
+### 3. 섹션 메가 컴포넌트 분해 — graduation 1차 완료, JSX 추가 분할은 보류
 graduation.tsx(1,459→1,283)는 계산 계층 전체를 `useGraduationModel`
 훅(238행)으로 추출 — JSX 미변경, 추출 충실성은 diff 대조로 증명.
-남은 것: graduation JSX 뷰 분할, lms.tsx(1,480)·timetable.tsx(1,325)는
-이미 일부가 분리돼 있다(lms-tasks/lms-overview/graduation-track/
-graduation-workspace). 나머지 본체를 탭/카드 단위로 추가 분리.
-각 섹션 1라운드씩.
+
+JSX 본체 추가 분할 검토 결론(2026-12): **보류**. 근거 — ① 위험한 부분(상태·
+계산 로직)은 이미 훅으로 추출됐고 남은 JSX는 대부분 선언적 렌더 트리라
+크기 대비 복잡도가 낮다 ② CSS와 달리 JSX 분할에는 상호작용 정합성을
+증명할 오라클이 없다 — 계산 스타일/마크업 캡처는 정적 렌더만 검증하고
+state·effect·memo 결선은 커버하지 못한다 ③ 사용자 가치가 없는 순수
+구조 개선인데 라운드당 비용이 크다. 재개 조건: 해당 섹션에 기능 개발이
+활발해져 편집 충돌이 실제로 발생하거나, 파일이 더 커질 때. 현재 크기:
+lms 1,480 / timetable 1,325 / graduation 1,284 / community 1,186 /
+home 1,095.
 
 ### 4. CSS 구조 정리 — 캐스케이드 중복 제거 완료
 learning.css(3,939→3,588행)의 동일 (선택자, 미디어 컨텍스트) 중복 규칙
