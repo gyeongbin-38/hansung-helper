@@ -2,11 +2,13 @@
 import {
   deptRuleTargets,
   extractAttachment,
+  extractBoardPosts,
   extractContentImage,
   extractRulesText,
   inferDeptLabel,
   isMultiDeptPage,
   isRulesetAnomalous,
+  looksLikeBoardList,
   pairDeptRules,
   parseSitemapLinks,
   parseYearLabel,
@@ -94,6 +96,60 @@ t('extract: 빈 본문 → []', extractRulesText(EMPTY_PAGE).length === 0);
 const NO_CONTAINER = `<body><p>공지사항</p><p>AI응용학과 졸업요건</p><p>필수요건 만족 필요</p><p>개인정보처리방침</p></body>`;
 const exF = extractRulesText(NO_CONTAINER);
 t('extract: 폴백 앵커', exF[0] === 'AI응용학과 졸업요건' && exF.includes('필수요건 만족 필요') && !exF.includes('개인정보처리방침'));
+
+// 보드형 게시 페이지 — 헤더 메타데이터(조회수·작성일·카운터·페이지네이션) 제거
+const BOARD_PAGE = `
+<div id="contentsEditHtml">
+  <p>조회수</p>
+  <p>첨부파일</p>
+  <p>시스템반도체트랙 졸업요건</p>
+  <p>기계전자공학부</p>
+  <p>2026.06.04</p>
+  <p>246</p>
+  <p>처음</p>
+  <p>1. 전공 필수 과목을 이수해야 한다</p>
+  <p>졸업 요건 처리 전까지 비교과 졸업요건</p>
+  <p>800</p>
+  <p>포인트를 초과하여 전공 비교과포인트</p>
+  <p>150</p>
+  <p>포인트 이상을 획득한 경우</p>
+</div>`;
+const exB = extractRulesText(BOARD_PAGE);
+t('extract: 보드 헤더 메타 제거', !exB.includes('246') && !exB.includes('2026.06.04') && !exB.includes('처음') && !exB.includes('조회수') && !exB.includes('첨부파일'));
+t('extract: 보드 규정 본문 보존', exB.includes('시스템반도체트랙 졸업요건') && exB.some((l) => l.includes('전공 필수 과목')));
+t('extract: 본문 숫자 조각 보존(포인트 기준)', exB.includes('800') && exB.includes('150'));
+
+// 보드 게시물 페이지 — 작성일/작성자 라벨·선두 카운터·첨부 푸터 제거
+const POST_PAGE = `
+<div id="contentsEditHtml">
+  <p>시스템반도체트랙 졸업요건</p>
+  <p>작성일</p>
+  <p>작성자</p>
+  <p>기계전자공학부</p>
+  <p>246</p>
+  <p>1. 시스템반도체트랙 전공 39학점 이수</p>
+  <p>2. 캡스톤디자인 과목 수강</p>
+  <p>첨부파일이(가) 없습니다.</p>
+</div>`;
+const exP = extractRulesText(POST_PAGE);
+t('extract: 게시물 헤더 라벨·카운터 제거', !exP.includes('작성일') && !exP.includes('작성자') && !exP.includes('246'));
+t('extract: 게시물 규정 본문 보존', exP.some((l) => l.includes('39학점 이수')));
+t('extract: 첨부 없음 푸터 제거', !exP.some((l) => l.includes('없습니다')));
+
+// --- extractBoardPosts / looksLikeBoardList ---
+const LIST_PAGE = `
+<table><tbody>
+<tr><td><a href="/bbs/Engineering/1557/222699/artclView.do" onclick="jf_viewArtcl()"><strong>시스템반도체트랙 졸업요건</strong></a></td></tr>
+<tr><td><a href="/bbs/Engineering/1557/222690/artclView.do">공지사항 테스트</a></td></tr>
+<tr><td><a href="/bbs/Engineering/1557/222699/artclView.do">중복 링크</a></td></tr>
+</tbody></table>`;
+const posts = extractBoardPosts(LIST_PAGE);
+t('boardposts: 링크 추출·중복 제거', posts.length === 2 && posts[0].url === '/bbs/Engineering/1557/222699/artclView.do');
+t('boardposts: 제목 정제', posts[0].title === '시스템반도체트랙 졸업요건');
+t('boardposts: 일반 페이지는 빈 배열', extractBoardPosts(PAGE).length === 0);
+
+t('boardlist: 리스트 크롬 감지', looksLikeBoardList(['게시물 검색', '제목', '작성자']) && looksLikeBoardList(['3개의 게시물']));
+t('boardlist: 규정 본문은 비감지', !looksLikeBoardList(ex) && !looksLikeBoardList(exB));
 
 // --- extractAttachment ---
 t('attach: hwp 라벨', extractAttachment(`<a href="/file/x.hwp">졸업요건 안내.hwp</a>`) === '졸업요건 안내.hwp');
