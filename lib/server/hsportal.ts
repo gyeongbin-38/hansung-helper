@@ -1,4 +1,5 @@
 import type { InfoPageFailure, InfoSnapshot } from '../data/info.ts';
+import { stripHtmlText } from '../data/html.ts';
 
 /** hsportal(비교과 통합관리) 수집 — 종합정보(info)에 포인트 페이지가 없을 때의
  *  보조 경로. 공개 스크립트가 제공하는 LMS↔포털 세션 연동(syncCoursemosLms)을
@@ -66,11 +67,8 @@ export function parsePortalPoints(html: string): number | 'wall' | null {
     const total = pairs.find(([l]) => /누적|합계|총/.test(l));
     if (total) return total[1];
   }
-  const text = section
-    .replace(/<script[\s\S]*?<\/script>/gi, ' ')
-    .replace(/<[^>]+>/g, ' ')
-    .replace(/&nbsp;/g, ' ')
-    .replace(/\s+/g, ' ');
+  // 하드닝 공용본(lib/data/html.ts) — fixpoint 스크립트 제거·단일 패스 디코딩
+  const text = stripHtmlText(section);
   // 합계·총점 라벨에 붙은 숫자를 우선한다.
   const labeled = text.match(
     /(?:합계|총\s*점|누적|총\s*포인트|마일리지)\s*[:：]?\s*(\d[\d,]*)/,
