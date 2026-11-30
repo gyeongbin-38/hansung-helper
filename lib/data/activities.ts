@@ -5,7 +5,7 @@
  * 주기적으로 스냅샷을 갱신한다.
  */
 
-import { stripHtmlText } from './html.ts';
+import { stripHtmlComments, stripHtmlText } from './html.ts';
 
 export type ActivityStatus =
   | 'upcoming' // 접수예정
@@ -135,7 +135,7 @@ export function parseProgramList(html: string): {
   pageTotal: number;
 } {
   const items: Activity[] = [];
-  const clean = html.replace(/<!--[\s\S]*?-->/g, '');
+  const clean = stripHtmlComments(html);
   const blocks = clean
     .split(/<div data-module="eco" data-role="item"/)
     .slice(1);

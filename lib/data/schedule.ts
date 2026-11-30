@@ -5,7 +5,7 @@
  * 주기적으로 스냅샷을 갱신한다.
  */
 
-import { stripHtmlText } from './html.ts';
+import { stripHtmlComments, stripHtmlText } from './html.ts';
 
 export type ScheduleEvent = {
   /** 'sch-2026-03-03-xxxxx' — start+end+title 해시 기반 안정 id */
@@ -60,7 +60,7 @@ function fnv(s: string) {
  * 행 구조: <tr><td|th>2026.03.03(화) ~ 2026.03.09(월)</td><td>일정명</td></tr>
  */
 export function parseScheduleMonth(html: string): ScheduleEvent[] {
-  const clean = html.replace(/<!--[\s\S]*?-->/g, '');
+  const clean = stripHtmlComments(html);
   const events: ScheduleEvent[] = [];
   for (const row of clean.matchAll(/<tr[^>]*>([\s\S]*?)<\/tr>/g)) {
     const cells = [...row[1].matchAll(/<t[dh][^>]*>([\s\S]*?)<\/t[dh]>/g)].map(

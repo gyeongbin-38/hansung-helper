@@ -3,6 +3,7 @@
  * 그대로(verbatim) 추출한다. 수치 해석 없이 원문을 보존해 오역 위험을 없앤다.
  * provenance: 공식 학과 페이지 · 수집 스냅샷 · 졸업 사정 아님.
  */
+import { decodeEntitiesOnce, stripScriptBlocks } from './html.ts';
 
 export type DeptRuleSource = {
   /** 사이트 슬러그(예: CreCon) */
@@ -149,16 +150,6 @@ const NAV_LABEL =
   /^(졸업요건|졸업 요건|트랙졸업요건|졸업안내|학과소개|학부소개|교수소개|교육과정|비교과프로그램|비교과 프로그램|공지사항|FAQ|Q&A|Q&amp;A|게시판|자료실)$/;
 const JUNK = /_JW_|_K2WT|\.(hwp|pdf|docx?)$|_$/i;
 
-function decodeEntities(s: string): string {
-  return s
-    .replace(/&nbsp;/g, ' ')
-    .replace(/&amp;/g, '&')
-    .replace(/&lt;/g, '<')
-    .replace(/&gt;/g, '>')
-    .replace(/&quot;/g, '"')
-    .replace(/&#39;|&apos;/g, "'");
-}
-
 /**
  * 졸업요건 페이지 HTML에서 규정 문구를 원문으로 추출한다.
  * 우선 CMS 본문 컨테이너(id=contentsEditHtml / _contentBuilder)만 떼어내
@@ -171,12 +162,12 @@ export function extractRulesText(html: string): string[] {
     /<div[^>]*id="(?:contentsEditHtml|_contentBuilder)"[^>]*>([\s\S]*)<\/body/i,
   );
   const scope = container ? container[1] : html;
-  const body = scope
-    .replace(/<script[\s\S]*?<\/script>|<style[\s\S]*?<\/style>/g, '')
-    .replace(/<[^>]+>/g, '\n');
+  // 스크립트·스타일 블록 제거는 fixpoint 공용본 — 분할 조립 우회를 막는다.
+  // 태그는 줄 경계로 바꾼다(항목 구조 보존) — 공백 치환이 아니라 의도된 차이다.
+  const body = stripScriptBlocks(scope).replace(/<[^>]+>/g, '\n');
   const lines = body
     .split('\n')
-    .map((l) => decodeEntities(l).replace(/\s+/g, ' ').trim())
+    .map((l) => decodeEntitiesOnce(l).replace(/\s+/g, ' ').trim())
     .filter(Boolean);
   // 콘텐츠 시작: 컨테이너를 못 찾았을 때만 제목 앵커 탐색
   let start = 0;
@@ -245,7 +236,7 @@ export function extractContentImage(
       src: src.startsWith('http')
         ? src
         : `${HOST}${src.startsWith('/') ? '' : '/'}${src}`,
-      alt: alt ? decodeEntities(alt).trim() || undefined : undefined,
+      alt: alt ? decodeEntitiesOnce(alt).trim() || undefined : undefined,
     };
   }
   return null;
@@ -283,7 +274,7 @@ export type YearTable = {
 const YEAR_CELL = /학번/;
 
 function cellText(html: string): string {
-  return decodeEntities(
+  return decodeEntitiesOnce(
     html.replace(/<[^>]+>/g, ' ').replace(/\s+/g, ' ').trim(),
   );
 }

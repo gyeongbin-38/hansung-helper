@@ -3,6 +3,7 @@ import { collectInfo } from './info.ts';
 import { fillPortalPoints } from './hsportal.ts';
 import type { LmsSnapshot } from '../data/lms.ts';
 import type { InfoSnapshot } from '../data/info.ts';
+import { stripHtmlText } from '../data/html.ts';
 import { retrySchoolRead } from './school-retry.ts';
 import type { SchoolCookieJar } from './school-session-crypto.ts';
 
@@ -135,17 +136,10 @@ export class SchoolSession {
   }
 }
 
+/** HTML → 평문. 구현은 lib/data/html.ts의 하드닝 공용본 — fixpoint 스크립트
+ *  제거·단일 패스 엔티티 디코딩. 출력은 텍스트 전용. */
 export function plainText(value: string) {
-  return value
-    .replace(/<script\b[^>]*>[\s\S]*?<\/script>/gi, '')
-    .replace(/<style\b[^>]*>[\s\S]*?<\/style>/gi, '')
-    .replace(/<[^>]+>/g, ' ')
-    .replace(/&nbsp;|&#160;/g, ' ')
-    .replace(/&amp;/g, '&')
-    .replace(/&quot;/g, '"')
-    .replace(/&#39;/g, "'")
-    .replace(/\s+/g, ' ')
-    .trim();
+  return stripHtmlText(value);
 }
 export function parseCourses(html: string): SchoolCourse[] {
   // 커뮤니티 과목(course_label_ec) id 집합 — 같은 <li> 블록 안의
