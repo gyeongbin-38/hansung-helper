@@ -282,7 +282,6 @@ small {
 .plan-stats b,
 .builder-sum strong,
 .grad-intro > strong,
-.mini-art strong,
 .event-date b {
   font-family: var(--nt-font-display);
   letter-spacing: -0.03em;

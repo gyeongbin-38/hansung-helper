@@ -278,10 +278,6 @@ nav button:focus-visible,
 .topbar .global-search {
   min-width: 0;
 }
-.topbar .mobile-home {
-  flex-shrink: 0;
-  color: var(--nt-primary);
-}
 .global-search kbd {
   border: 1px solid var(--nt-hairline);
   background: var(--nt-surface-soft);
@@ -338,16 +334,6 @@ main {
 .page-heading-copy {
   min-width: 0;
 }
-.heading-context {
-  display: flex;
-  align-items: center;
-  flex-wrap: wrap;
-  gap: 6px;
-  font-size: 13px;
-  color: var(--nt-stone);
-  letter-spacing: -0.01em;
-  margin-top: 8px;
-}
 .page-heading h1 {
   font-weight: 700;
   letter-spacing: -0.02em;
@@ -359,28 +345,7 @@ main {
   gap: 8px;
   flex: none;
 }
-button.survey-trigger {
-  display: inline-flex;
-  align-items: center;
-  gap: 6px;
-  font-size: 13px;
-  padding: 7px 12px;
-  white-space: nowrap;
-}
 /* ---- account bar: avatar + status inside the hairline card ---- */
-.account-id {
-  display: flex;
-  align-items: center;
-  gap: 12px;
-  min-width: 0;
-}
-.account-id .avatar {
-  width: 32px;
-  height: 32px;
-}
-.account-id b {
-  font-size: 14px;
-}
 .account-bar {
   padding: 10px 14px;
   margin-bottom: 18px;
@@ -667,10 +632,6 @@ footer {
   .page-heading-side {
     align-items: flex-start;
     flex: 1 1 100%;
-  }
-  button.survey-trigger {
-    width: 100%;
-    justify-content: center;
   }
   .demo-note {
     font-size: 13px;
@@ -1099,14 +1060,6 @@ main {
 .home-heading .page-heading-copy {
   max-width: calc(100% - 330px);
 }
-button.survey-trigger {
-  display: inline-flex;
-  align-items: center;
-  gap: 6px;
-  font-size: 13px;
-  padding: 7px 12px;
-  white-space: nowrap;
-}
 /* ---- compact account status ---- */
 .workspace .account-bar,
 .workspace .demo-note {
@@ -1115,20 +1068,6 @@ button.survey-trigger {
   margin-bottom: 20px;
   border-radius: 12px;
   background: var(--nt-canvas);
-}
-.account-id {
-  display: flex;
-  align-items: center;
-  gap: 12px;
-  min-width: 0;
-}
-.account-id .avatar {
-  width: 30px;
-  height: 30px;
-  font-size: 12px;
-}
-.account-id b {
-  font-size: 14px;
 }
 /* slim account bar — 카드 대신 아이콘+한 줄 상태, 전체가 연결 관리 링크 */
 .workspace .account-bar.slim {

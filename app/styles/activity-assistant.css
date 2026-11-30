@@ -41,7 +41,7 @@
 .advisor-finder { border-right: 1px solid var(--nt-hairline); background: var(--nt-surface-soft); }
 .advisor-chat { border-left: 1px solid var(--nt-hairline); background: var(--nt-surface-soft); }
 .advisor-pane-title { display: flex; align-items: center; justify-content: space-between; color: var(--nt-navy-text); }
-.advisor-pane-title span, .advisor-section-heading small { color: var(--nt-primary); font-size: 11px; font-weight: 800; letter-spacing: .15em; }
+.advisor-pane-title span { color: var(--nt-primary); font-size: 11px; font-weight: 800; letter-spacing: .15em; }
 .advisor-pane-title h2 { margin: 4px 0 0; font-size: 17px; }
 .advisor-search { display: flex; align-items: center; gap: 8px; margin: 20px 0 12px; padding: 10px 11px; border: 1px solid var(--nt-hairline); border-radius: 10px; background: white; color: var(--nt-steel); }
 .advisor-search input { min-width: 0; width: 100%; border: 0; outline: 0; background: transparent; font: inherit; font-size: 12px; color: var(--nt-ink); }
@@ -79,14 +79,13 @@
 .advisor-case { display: grid; gap: 4px; margin: 14px 0 2px; padding: 11px 12px; border-radius: 10px; background: var(--nt-surface); color: var(--nt-slate); font-size: 11px; line-height: 1.6; }
 .advisor-case b { color: var(--nt-ink); font-size: 12px; }
 .advisor-brief { padding: 19px; border: 1px solid var(--nt-hairline); border-radius: 13px; margin-top: 13px; background: var(--nt-surface); }
-.advisor-brief-heading, .advisor-section-heading { display: flex; justify-content: space-between; gap: 12px; align-items: center; }
+.advisor-brief-heading { display: flex; justify-content: space-between; gap: 12px; align-items: center; }
 .advisor-brief-heading > span:last-child { color: var(--nt-steel); font-size: 11px; }
 .advisor-brief h3 { margin: 13px 0 5px; font-size: 17px; color: var(--nt-navy-text); }
 .advisor-brief > p { margin: 0; color: var(--nt-slate); font-size: 12px; }
 .advisor-brief dl { display: grid; grid-template-columns: 1fr 1.25fr .65fr; gap: 12px; margin: 16px 0; }
 .advisor-brief dt { color: var(--nt-steel); font-size: 11px; }
 .advisor-brief dd { margin: 5px 0 0; font-size: 12px; font-weight: 700; }
-.advisor-brief .advisor-boundary { padding: 10px; border: 1px solid var(--nt-hairline); border-radius: 8px; background: var(--nt-canvas); color: var(--nt-slate); font-size: 11px; line-height: 1.6; }
 .advisor-brief-actions { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 14px; align-items: center; }
 .advisor-brief-actions .primary, .advisor-brief-actions .secondary { display: inline-flex; align-items: center; gap: 6px; font-size: 12px; }
 .advisor-brief-actions .link { font-size: 12px; }
@@ -96,7 +95,7 @@
 .advisor-form textarea { width: 100%; border: 1px solid var(--nt-hairline); border-radius: 9px; padding: 10px; resize: vertical; background: white; color: var(--nt-ink); font: inherit; font-size: 12px; line-height: 1.65; }
 .advisor-form textarea:focus { outline: 2px solid var(--nt-hairline-strong); border-color: var(--nt-primary); }
 .advisor-mode { display: flex; gap: 5px; border: 0; padding: 0; margin: 20px 0 10px; }
-.advisor-ai-state, .advisor-privacy { color: var(--nt-steel); font-size: 11px; line-height: 1.6; }
+.advisor-ai-state { color: var(--nt-steel); font-size: 11px; line-height: 1.6; }
 .advisor-consent { display: flex; align-items: center; gap: 7px; margin-top: 14px; font-size: 12px; }
 .advisor-conversation { min-height: 220px; max-height: 330px; margin: 14px -4px 0; padding: 4px; overflow: auto; }
 .advisor-chat-welcome { padding: 20px 13px; border-radius: 10px; background: var(--nt-surface); color: var(--nt-charcoal); font-size: 12px; line-height: 1.7; }

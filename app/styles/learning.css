@@ -1096,11 +1096,6 @@
   opacity: 0.6;
 }
 
-.art {
-  background: var(--nt-tint-gray);
-  color: var(--nt-slate);
-}
-
 .activity .pad {
   flex: 1;
   display: flex;
