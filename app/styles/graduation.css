@@ -26,29 +26,11 @@
 .graduation-mode-guide small { display: block; margin-top: 7px; font-size: 12px; }
 .graduation-mode-guide:not(.expanded) > div { flex-wrap: wrap; align-items: center; }
 .graduation-mode-guide:not(.expanded) span { color: var(--nt-slate); }
-.graduation-workspace .graduation-hero { background: var(--nt-paper); border-color: var(--nt-hairline); padding: 30px; }
-.graduation-hero-heading { display: flex; align-items: flex-start; justify-content: space-between; gap: 16px; }
-.graduation-hero h2 { font-size: 23px; letter-spacing: -.8px; font-weight: 750; line-height: 1.5; }
 .graduation-workspace em { font-style: normal; color: var(--nt-primary); }
-.graduation-hero p { color: var(--nt-slate); font-size: 12px; line-height: 1.8; margin-top: 8px; }
-.graduation-hero-heading .badge { flex-shrink: 0; display: inline-flex; align-items: center; gap: 5px; background: var(--nt-canvas); }
-.graduation-hero-metrics { display: grid; grid-template-columns: 1fr 1fr; gap: 40px; margin-top: 30px; }
-.graduation-hero-metrics h3 { font-size: 13px; color: var(--nt-navy-text); }
-.graduation-value { display: flex; align-items: center; flex-wrap: wrap; gap: 10px; margin: 12px 0 15px; }
-.graduation-value strong { color: var(--nt-primary); font-size: 30px; font-weight: 800; letter-spacing: -.9px; }
-.graduation-value small { margin-left: auto; font-weight: 650; font-size: 12px; }
 .graduation-workspace .progress-track { width: 100%; height: 7px; display: block; overflow: hidden; border: 0; border-radius: 10px; background: var(--nt-tint-gray); appearance: none; }
 .graduation-workspace .progress-track::-webkit-progress-bar { background: var(--nt-tint-gray); border-radius: 10px; }
 .graduation-workspace .progress-track::-webkit-progress-value { background: var(--nt-primary); border-radius: 10px; }
 .graduation-workspace .progress-track::-moz-progress-bar { background: var(--nt-primary); border-radius: 10px; }
-.graduation-summary-grid { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 16px; }
-.graduation-workspace .graduation-summary-card { display: flex; flex-direction: column; align-items: flex-start; gap: 17px; text-align: left; padding: 22px; }
-.graduation-summary-card > span:first-child { display: flex; align-items: center; gap: 7px; font-size: 12px; font-weight: 650; }
-.graduation-summary-card svg { color: var(--nt-primary); }
-.graduation-summary-card strong { font-size: 21px; letter-spacing: -.6px; }
-.graduation-summary-card .progress-track { margin-top: auto; }
-.graduation-summary-card small { font-size: 11px; }
-.graduation-overview-bottom { display: grid; grid-template-columns: 1.4fr 1fr; gap: 20px; }
 .graduation-section-heading { display: flex; align-items: center; flex-wrap: wrap; justify-content: space-between; gap: 12px; margin-bottom: 18px; }
 .graduation-section-heading > small { font-size: 11px; }
 .graduation-check-row { display: flex; flex-wrap: wrap; gap: 12px; align-items: center; min-height: 52px; border-bottom: 1px solid var(--nt-hairline-soft); padding: 10px 0; font-size: 12px; }
@@ -56,10 +38,6 @@
 .graduation-check-row input { accent-color: var(--nt-primary); width: 15px; height: 15px; }
 .graduation-check-row > small { font-size: 11px; }
 .graduation-checklist > .meta { font-size: 11px; margin-top: 17px; }
-.graduation-workspace .graduation-department-card { display: flex; flex-direction: column; align-items: flex-start; gap: 20px; background: var(--nt-surface); }
-.graduation-department-card p { line-height: 1.9; color: var(--nt-slate); font-size: 13px; }
-.graduation-department-card > .secondary { margin-top: auto; width: 100%; }
-.graduation-department-card > .link { font-size: 12px; }
 .graduation-view-description { font-size: 13px; line-height: 1.9; color: var(--nt-slate); }
 .graduation-round-icon { display: grid; place-items: center; width: 38px; height: 38px; flex-shrink: 0; border-radius: 50%; background: var(--nt-tint-mint); color: var(--nt-green-deep); }
 .graduation-requirement-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 20px; align-items: start; }
@@ -180,10 +158,8 @@
   .school-track-content { padding: 15px; }
 }
 @media (max-width: 1200px) {
-  .graduation-summary-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
-  .graduation-hero-heading { flex-wrap: wrap; }
   .graduation-mode-guide.expanded > div + div { margin-left: 12px; padding-left: 12px; }
-  .graduation-overview-bottom, .graduation-next-actions { grid-template-columns: 1fr; }
+  .graduation-next-actions { grid-template-columns: 1fr; }
 }
 @media (max-width: 650px) {
   .graduation-workspace { gap: 18px; }
@@ -194,12 +170,6 @@
   .graduation-mode-tabs button { font-size: 12px; padding: 10px 3px; }
   .graduation-mode-guide.expanded { grid-template-columns: 1fr; gap: 18px; }
   .graduation-mode-guide.expanded > div + div { margin: 0; padding: 15px 0 0; border: 0; border-top: 1px solid var(--nt-hairline); }
-  .graduation-hero h2 { font-size: 21px; }
-  .graduation-hero-metrics { grid-template-columns: 1fr; gap: 28px; }
-  .graduation-value strong { font-size: 28px; }
-  .graduation-workspace .graduation-summary-card { padding: 17px; gap: 14px; }
-  .graduation-summary-card > span:first-child { font-size: 11px; }
-  .graduation-summary-card strong { font-size: 18px; }
   .graduation-requirement-grid { grid-template-columns: 1fr; gap: 16px; }
   .graduation-course-form .manual-add { display: grid; grid-template-columns: 1fr 1fr; }
   .graduation-course-form .manual-add input:first-child { grid-column: 1 / -1; width: 100%; min-width: 0; }
@@ -344,7 +314,6 @@ details[open] > summary .gm-toggle { transform: rotate(180deg); }
 .graduation-next-actions b { display: block; font-size: 12px; font-weight: 700; }
 .graduation-next-actions small { display: block; margin-top: 3px; font-size: 10px; color: var(--nt-slate); }
 .graduation-next-actions svg { flex-shrink: 0; color: var(--nt-slate); }
-
 
 @media (max-width: 650px) {
   .graduation-hero-grid { grid-template-columns: 1fr; gap: 16px; }

@@ -472,7 +472,6 @@
   }
 }
 @media (max-width: 760px) {
-  .lms-task-page__heading,
   .lms-task-page__toolbar {
     align-items: stretch;
     flex-direction: column;

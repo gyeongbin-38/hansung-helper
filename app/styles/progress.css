@@ -166,17 +166,6 @@
   background: var(--nt-tint-mint);
   border-color: transparent;
 }
-.check-line {
-  display: inline-flex;
-  align-items: center;
-  gap: 8px;
-  font-size: 13.5px;
-  color: var(--nt-charcoal);
-  cursor: pointer;
-}
-.check-line input {
-  accent-color: var(--nt-primary);
-}
 .rule-target {
   display: inline-flex;
   align-items: center;
@@ -468,16 +457,6 @@
   max-width: 480px;
   margin: 14px auto 0;
 }
-.ai-mark {
-  display: grid;
-  place-items: center;
-  margin: 0 auto 26px;
-  width: 64px;
-  height: 64px;
-  border-radius: var(--nt-r-xl);
-  background: var(--nt-tint-sky);
-  color: var(--nt-primary-deep);
-}
 .chips {
   display: flex;
   gap: 10px;
@@ -516,30 +495,6 @@
   border-top: 1px solid var(--nt-hairline);
   color: var(--nt-stone);
 }
-.answer-hits {
-  list-style: none;
-  margin: 14px 0 0;
-  padding: 0;
-  display: flex;
-  flex-direction: column;
-  gap: 8px;
-}
-.answer-hits li {
-  display: flex;
-  align-items: baseline;
-  justify-content: space-between;
-  gap: 12px;
-}
-.answer-hits .link {
-  font-weight: 600;
-  text-align: left;
-}
-.answer-hits small {
-  margin: 0;
-  padding: 0;
-  border: 0;
-  white-space: nowrap;
-}
 .advisor .actions {
   display: flex;
   justify-content: center;
@@ -547,7 +502,6 @@
   margin-top: 36px;
 }
 .advisor-mode { display: flex; justify-content: center; gap: 8px; margin: 24px 0 12px; padding: 0; border: 0; }
-.advisor-status { display: block; margin-top: 12px; }
 .advisor-mode [aria-pressed='true'] { color: var(--nt-primary); border-color: var(--nt-primary); }
 .advisor-consent { display: inline-flex; align-items: center; gap: 8px; margin-top: 20px; font-size: 14px; }
 .advisor .advisor-privacy { max-width: 660px; font-size: 12px; }
@@ -562,8 +516,6 @@
 .advisor-form { margin-top: 28px; text-align: left; }
 .advisor-form label { display: block; font-weight: 600; margin-bottom: 8px; }
 .advisor-form textarea { width: 100%; resize: vertical; min-height: 100px; }
-.advisor-form-actions { display: flex; flex-wrap: wrap; align-items: center; justify-content: flex-end; gap: 8px; margin-top: 10px; }
-.advisor-form-actions > span { margin-right: auto; }
 .advisor-error { text-align: left; margin-top: 16px; padding: 16px; border: 1px solid var(--nt-hairline); border-radius: var(--nt-r-md); }
 
 /* ---------- 프로필 ---------- */

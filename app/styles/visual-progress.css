@@ -6,8 +6,7 @@
 .visual-progress-track::-webkit-progress-bar { background: var(--nt-hairline-soft); border-radius: 20px; }
 .visual-progress-track::-webkit-progress-value { background: var(--progress-fill); border-radius: 20px; }
 .visual-progress-track::-moz-progress-bar { background: var(--progress-fill); border-radius: 20px; }
-.visual-progress-purple .visual-progress-track { --progress-fill: var(--nt-purple); }
-.visual-progress-teal .visual-progress-track, .activity-stage-progress .visual-progress-track { --progress-fill: var(--nt-teal); }
+.activity-stage-progress .visual-progress-track { --progress-fill: var(--nt-teal); }
 .visual-progress-note { display: flex; gap: 12px; justify-content: space-between; font-size: 11px; color: var(--nt-slate); }
 .visual-progress-note b { color: var(--nt-primary-deep); }
 .visual-progress-pending { width: 100%; min-width: 0; display: flex; align-items: center; flex-wrap: wrap; gap: 7px; color: var(--nt-slate); font-size: 11px; line-height: 1.8; margin: 12px 0; }
