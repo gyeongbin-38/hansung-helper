@@ -1,7 +1,7 @@
 'use client';
 import { ArrowRight, BookOpen, CalendarClock, Check, CircleAlert, ClipboardList } from 'lucide-react';
 import { planBlockReason, useCourseHistory, useCurriculum, useCurriculumIndex, useEquivalents, useNow, useSchedule } from './catalog';
-import { buildRequiredTrack, equivCodeIndex, findRetakeCandidates, pickCurriculumSemester, type TrackCourse, type TrackGroup } from '@/lib/data/curriculum';
+import { buildRequiredTrack, equivCodeIndex, findRetakeCandidates, pickCurriculumSemester, resolveStudentTracks, type TrackCourse, type TrackGroup } from '@/lib/data/curriculum';
 import { pingAnalytics } from '@/lib/analytics';
 import { findHistoryEntry, lastOfferedLabel, offeringLabelFromTerms, suggestOfferingSemester } from '@/lib/data/course-history';
 import { mergeCompleted, mergeFailedCourses } from '@/lib/data/info';
@@ -288,33 +288,10 @@ export function GraduationTrack({ data, year, catalog, planned, go, onPlan, noti
   // 남은 학기 로드맵 — 진짜 미이수만 미래 학기에 배치한다 (계획 중은 이번 학기 처리 중)
   // 트랙이 여럿인 학부는 학생의 트랙 과목만 배치한다 — 모든 트랙을 이수할 필요는 없기 때문
   const trackGroups = track.groups.filter((g) => g.role === 'major-track');
-  const trackNorm = (s: string) => s.replace(/[\s·-]/g, '');
-  // 소속 학과 입력이 곧 트랙명인 경우도 인정 (직접 입력 경로의 흔한 입력)
-  const deptAsTrack = trackGroups.length > 1
-    ? trackGroups.find((g) => {
-        const t = trackNorm(g.title);
-        const d = trackNorm(dept);
-        return !!d && (t.includes(d) || d.includes(t));
-      })?.title
-    : undefined;
-  // 소속 트랙 — 학교 수집(track/tracks 복수 가능) 우선, 없으면 수기 선택값
-  const myTracks = [...new Set(
-    data.info?.tracks?.length
-      ? data.info.tracks
-      : [data.info?.track ?? data.track ?? deptAsTrack].filter((v): v is string => !!v),
-  )];
-  const isMyTrack = (title: string) => {
-    const g = trackNorm(title);
-    // 트랙이 하나뿐인 학과는 선택 불필요 — 그 트랙으로 간주한다
-    if (!myTracks.length) return trackGroups.length === 1;
-    return myTracks.some((t) => {
-      const n = trackNorm(t);
-      return g.includes(n) || n.includes(g);
-    });
-  };
-  const roadmapGroups = track.groups.filter((g) => {
-    if (g.role !== 'major-track') return g.role !== 'gen-selective';
-    return isMyTrack(g.title);
+  const { myTracks, isMyTrack, groups: roadmapGroups } = resolveStudentTracks(track, {
+    tracks: data.info?.tracks,
+    track: data.info?.track ?? data.track,
+    deptInput: dept,
   });
   const roadmapMissing = [...new Map(
     roadmapGroups

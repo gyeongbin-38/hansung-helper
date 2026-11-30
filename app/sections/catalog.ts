@@ -1,7 +1,7 @@
 'use client';
 import { useEffect, useMemo, useState } from 'react';
 import { resolveDept } from '@/lib/data/dept';
-import { buildRequiredTrack, missingRequiredCodeSet, missingRequiredSiblings, pickCurriculumSemester } from '@/lib/data/curriculum';
+import { buildRequiredTrack, missingRequiredCodeSet, missingRequiredSiblings, pickCurriculumSemester, resolveStudentTracks } from '@/lib/data/curriculum';
 import { mergeCompleted, mergeFailedCourses } from '@/lib/data/info';
 import { apiData, apiFetch } from '@/lib/data/api';
 import {
@@ -304,18 +304,24 @@ export function useDeptPages() {
   return { snap, failed, retry };
 }
 
-/**
- * 미이수 필수 과목 집합 — 입학연도 교육과정 + 이수·계획·낙제 내역으로
- * '졸업 필수' 표시가 필요한 분반 코드를 계산한다 (필수 지도와 같은 판정).
- * 과목 추천·시간표가 공유한다. curriculum 미로딩 시 null.
- */
-export function useRequiredMissing(data: Data, catalog: Catalog | null) {
+/** 입학연도 교육과정 로딩 체인 — 필수 판정 훅들이 공유한다 */
+function useMyCurriculum(data: Data) {
   const { snap: currIndex } = useCurriculumIndex();
   const admitYear =
     data.info?.admitYear ?? (data.year.trim() ? Number(data.year) : undefined);
   const currSemester = pickCurriculumSemester(admitYear, currIndex);
   const { snap: curriculum } = useCurriculum(currSemester);
   const equiv = useEquivalents();
+  return { curriculum, equiv };
+}
+
+/**
+ * 미이수 필수 과목 집합 — 입학연도 교육과정 + 이수·계획·낙제 내역으로
+ * '졸업 필수' 표시가 필요한 분반 코드를 계산한다 (필수 지도와 같은 판정).
+ * 과목 추천·시간표가 공유한다. curriculum 미로딩 시 null.
+ */
+export function useRequiredMissing(data: Data, catalog: Catalog | null) {
+  const { curriculum, equiv } = useMyCurriculum(data);
   return useMemo(() => {
     if (!curriculum || !catalog) return null;
     const track = buildRequiredTrack({
@@ -343,6 +349,43 @@ export function useRequiredMissing(data: Data, catalog: Catalog | null) {
       siblings: missingRequiredSiblings({ track, trackName, equiv }),
     };
   }, [curriculum, catalog, equiv, data.info, data.completed, data.dept, data.track, data.failedCourses]);
+}
+
+/**
+ * 필수 과목 이수 요약 — 홈 졸업 카드의 과목 단위 진행 표시.
+ * 소속 트랙 과목만 세는 지도 로드맵과 같은 판정(resolveStudentTracks 공유)으로
+ * 이수/전체와, 계획에 없는 미이수 중 이번 학기 개설 수를 계산한다.
+ * curriculum 미로딩 시 null.
+ */
+export function useRequiredSummary(data: Data, catalog: Catalog | null, planned: CourseSection[]) {
+  const { curriculum, equiv } = useMyCurriculum(data);
+  return useMemo(() => {
+    if (!curriculum || !catalog) return null;
+    const track = buildRequiredTrack({
+      curriculum,
+      deptInput: data.info?.dept || data.dept,
+      completed: mergeCompleted(data.completed, data.info?.completed),
+      plannedCodes: new Set(planned.map((s) => s.code)),
+      offeredCodes: new Set(catalog.sections.map((s) => s.code)),
+      equiv,
+      failed: mergeFailedCourses(data.info?.failedCourses, data.failedCourses),
+    });
+    const { groups } = resolveStudentTracks(track, {
+      tracks: data.info?.tracks,
+      track: data.info?.track ?? data.track,
+      deptInput: data.info?.dept || data.dept,
+    });
+    // 공통·트랙·교양 그룹에 걸쳐 같은 코드가 두 번 나오면 한 번만 센다
+    const courses = [...new Map(
+      groups.flatMap((g) => g.courses).map((c) => [c.code, c]),
+    ).values()];
+    return {
+      done: courses.filter((c) => c.status === 'done').length,
+      total: courses.length,
+      // 계획에 없는 미이수만 — 계획된 과목은 이미 처리 중이라 재촉하지 않는다
+      offeredMissing: courses.filter((c) => c.status === 'missing' && c.offered).length,
+    };
+  }, [curriculum, catalog, equiv, planned, data.info, data.completed, data.dept, data.track, data.failedCourses]);
 }
 
 /** 넓은 카테고리 그룹 (표시는 원본 이수구분 유지). */
