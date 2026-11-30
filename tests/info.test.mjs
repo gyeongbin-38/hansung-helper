@@ -1,5 +1,4 @@
 // 종합정보 수집 파서·수집기 테스트 — node --experimental-transform-types tests/info.test.mjs
-import assert from 'node:assert/strict';
 import {
   parseInfoMenu,
   pickTargets,

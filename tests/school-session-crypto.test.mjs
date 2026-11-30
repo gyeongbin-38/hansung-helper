@@ -1,5 +1,4 @@
 // 학교 세션 쿠키 암호화 테스트 — node --experimental-strip-types tests/school-session-crypto.test.mjs
-import assert from 'node:assert/strict';
 import {
   SCHOOL_SESSION_ALLOWED_HOSTS,
   encryptSchoolCookies,

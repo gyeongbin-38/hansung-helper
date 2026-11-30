@@ -1,4 +1,4 @@
-import subprocess, json
+import subprocess
 ts = r'C:\Program Files\Tailscale\tailscale.exe'
 r = subprocess.run([ts, 'funnel', '--bg', '8787'],
                    capture_output=True, text=True, timeout=60)

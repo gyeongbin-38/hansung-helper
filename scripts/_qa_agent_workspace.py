@@ -236,16 +236,15 @@ with sync_playwright() as playwright:
     assert len(state['ai_payloads']) == 1
 
     demo_context = browser.new_context(viewport={'width': 1280, 'height': 900})
-    demo_connected = False
+    state['demo_connected'] = False
 
     def demo_api(route):
-        global demo_connected
         path = route.request.url.split('?', 1)[0]
-        if path.endswith('/api/account') and not demo_connected:
+        if path.endswith('/api/account') and not state['demo_connected']:
             route.fulfill(status=401, json={'ok': False, 'error': {'code': 'AUTH_REQUIRED', 'message': '체험 검증'}})
         else:
             if path.endswith('/api/account/login'):
-                demo_connected = True
+                state['demo_connected'] = True
             api(route)
 
     demo_context.route('**/api/**', demo_api)

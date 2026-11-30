@@ -31,7 +31,7 @@ t('assign: 3개', assigns.length === 3);
 t('assign: 미제출 판정', assigns[0].submitted === false);
 t('assign: 제출 판정', assigns[1].submitted === true);
 t('assign: 마감 - → null', assigns[1].due === null);
-t('assign: 절대 URL', assigns[0].url.startsWith('https://learn.hansung.ac.kr'));
+t('assign: 절대 URL', assigns[0].url === 'https://learn.hansung.ac.kr/mod/assign/view.php?id=101');
 t('assign: 年形式 정규화', assigns[2].due === '2026-10-02 23:59');
 t('assign: 알 수 없는 제출 상태는 미제출 단정 금지', assigns[0].uncertain === undefined);
 const unknownStatus = parseAssigns(`<table class="generaltable"><tbody><tr><td class="cell c1"><a href="/mod/assign/view.php?id=104">확인할 과제</a></td><td class="cell c2">2026-10-04 23:59</td><td class="cell c3"></td></tr></tbody></table>`)[0];
