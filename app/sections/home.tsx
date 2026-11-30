@@ -2,6 +2,7 @@
 import { useState } from 'react';
 import {
   Bookmark,
+  BookOpen,
   CalendarDays,
   CircleAlert,
   Clock3,
@@ -42,6 +43,7 @@ import {
   useActivities,
   useDeptRules,
   useNow,
+  useRequiredSummary,
   useSchedule,
 } from './catalog';
 import { addDays, dateOf } from '@/lib/data/calendar';
@@ -160,6 +162,8 @@ export function Home({
     retry: retryActivities,
   } = useActivities();
   const { snap: deptRules } = useDeptRules();
+  // 과목 단위 필수 이수 요약 — 학점 진행률과 별개로 필수 과목 이수 여부를 보여준다
+  const requiredSummary = useRequiredSummary(data, catalog, planned);
   const [taskFilter, setTaskFilter] = useState('전체');
   const [showAllTasks, setShowAllTasks] = useState(false);
   const [selectedDay, setSelectedDay] = useState<number | null>(null);
@@ -602,6 +606,21 @@ export function Home({
             value={percent}
             max={100}
           /> : <p className="home-credit-help">{hasCredits ? '이수학점은 반영됐어요. ' : '학점과 기준을 확인해 주세요. '}<button className="link" onClick={() => go('graduation')}>입학 구분·졸업 기준 확인 <ArrowRight size={13} /></button> 후 진행률을 계산해요.</p>}
+          {requiredSummary && requiredSummary.total > 0 && (
+            <p className="home-outlook home-required-hint">
+              <BookOpen size={13} aria-hidden="true" />
+              필수 과목 <b>{requiredSummary.done}/{requiredSummary.total}</b> 이수
+              {requiredSummary.done < requiredSummary.total && requiredSummary.offeredMissing > 0 && (
+                <span className="badge orange">이번 학기 개설 {requiredSummary.offeredMissing}개</span>
+              )}
+              {requiredSummary.done === requiredSummary.total && (
+                <span className="badge green">모두 이수</span>
+              )}
+              <button className="link" onClick={() => go('graduation/track')}>
+                필수 이수 지도 <ArrowRight size={13} />
+              </button>
+            </p>
+          )}
           {outlook.ok && hasCredits && outlook.remaining > 0 && (
             <p className="home-outlook">
               <Flag size={13} aria-hidden="true" />

@@ -456,6 +456,65 @@ function missingRequiredCourses(args: {
   return out;
 }
 
+/** 소속 트랙 해석 결과 — 지도 로드맵·홈 요약이 같은 판정을 공유한다 */
+export type StudentTrackResolution = {
+  /** 해석된 소속 트랙 라벨(빈 배열이면 미확인) */
+  myTracks: string[];
+  /** 전공 트랙 그룹 제목이 소속 트랙인지 */
+  isMyTrack: (title: string) => boolean;
+  /** 학생 기준 필수 그룹 — 선택필수교양을 빼고 소속 트랙만 남긴 목록 */
+  groups: TrackGroup[];
+};
+
+/**
+ * 소속 트랙 해석 + 그룹 필터. 트랙이 여럿인 학부는 학생의 트랙 과목만
+ * 세어야 한다(모든 트랙을 이수할 필요는 없다). 학교 수집 트랙을 우선하고,
+ * 없으면 수기 선택값, 그것도 없으면 학과 입력이 트랙명과 같은지 본다.
+ * 소속 트랙을 알 수 없고 트랙이 하나뿐이면 그 트랙으로 간주한다.
+ */
+export function resolveStudentTracks(
+  track: TrackResult,
+  opts: {
+    /** 학교 수집 소속 트랙 (복수 가능) */
+    tracks?: string[];
+    /** 수기 선택 등 단일 트랙 값 */
+    track?: string | null;
+    /** 소속 학과 입력 — 트랙명과 같으면 트랙으로 인정 */
+    deptInput?: string;
+  },
+): StudentTrackResolution {
+  const trackGroups = track.groups.filter((g) => g.role === 'major-track');
+  const normT = (s: string) => s.replace(/[\s·-]/g, '');
+  const deptAsTrack = trackGroups.length > 1
+    ? trackGroups.find((g) => {
+        const t = normT(g.title);
+        const d = normT(opts.deptInput ?? '');
+        return !!d && (t.includes(d) || d.includes(t));
+      })?.title
+    : undefined;
+  const myTracks = [...new Set(
+    opts.tracks?.length
+      ? opts.tracks
+      : [opts.track ?? deptAsTrack].filter((v): v is string => !!v),
+  )];
+  const isMyTrack = (title: string) => {
+    const g = normT(title);
+    if (!myTracks.length) return trackGroups.length === 1;
+    return myTracks.some((t) => {
+      const n = normT(t);
+      return g.includes(n) || n.includes(g);
+    });
+  };
+  return {
+    myTracks,
+    isMyTrack,
+    groups: track.groups.filter((g) => {
+      if (g.role !== 'major-track') return g.role !== 'gen-selective';
+      return isMyTrack(g.title);
+    }),
+  };
+}
+
 /** 성적 갱신으로 의미가 있는 구간 — B0 이상은 재수강 실익이 적다 */
 const RETAKE_GRADES = ['D0', 'D+', 'C0', 'C+'] as const;
 

@@ -8,6 +8,7 @@ import {
   missingRequiredSiblings,
   pickCourseCandidate,
   pickCurriculumSemester,
+  resolveStudentTracks,
   resolveWantedMajorNames,
 } from '../lib/data/curriculum.ts';
 
@@ -360,4 +361,86 @@ test('resolveWantedMajorNames — 학부 패밀리와 모호 입력을 buildRequ
   assert.equal(other.family.size, 0);
   // 빈 입력 → 빈 집합
   assert.equal(resolveWantedMajorNames('', NAMES).wanted.size, 0);
+});
+
+// ── resolveStudentTracks — 소속 트랙 해석 + 학생 기준 그룹 필터 ──
+
+const tg = (key, title, role, codes) => ({
+  key,
+  title,
+  role,
+  courses: codes.map((code) => ({ code, name: 'n' + code, credits: 3, year: '2', status: 'missing', offered: false })),
+});
+
+// 컴퓨터공학부처럼 트랙이 둘인 학부 — 공통·트랙·교양 그룹을 모두 갖춘다
+const MULTI_TRACK = {
+  groups: [
+    tg('major:V020', '컴퓨터공학부', 'major-common', ['K0001']),
+    tg('major:V021', '모바일소프트웨어트랙', 'major-track', ['K0010']),
+    tg('major:V022', '빅데이터트랙', 'major-track', ['K0020']),
+    tg('gen:req:L11E', '교양필수', 'gen-required', ['L0001']),
+    tg('gen:sel:L11F', '선택필수교양', 'gen-selective', ['L0010']),
+  ],
+  requiredDone: 0,
+  requiredTotal: 0,
+};
+
+test('소속 트랙이 있으면 그 트랙 + 공통·교양만 남기고 형제 트랙과 선택필수를 뺀다', () => {
+  const r = resolveStudentTracks(MULTI_TRACK, { tracks: ['모바일소프트웨어트랙'] });
+  assert.deepEqual(r.myTracks, ['모바일소프트웨어트랙']);
+  assert.deepEqual(
+    r.groups.map((g) => g.title),
+    ['컴퓨터공학부', '모바일소프트웨어트랙', '교양필수'],
+  );
+  assert.ok(r.isMyTrack('모바일소프트웨어트랙'));
+  assert.ok(!r.isMyTrack('빅데이터트랙'));
+});
+
+test('수집 트랙(tracks)이 수기 선택(track)보다 우선한다', () => {
+  const r = resolveStudentTracks(MULTI_TRACK, {
+    tracks: ['빅데이터트랙'],
+    track: '모바일소프트웨어트랙',
+  });
+  assert.ok(r.isMyTrack('빅데이터트랙'));
+  assert.ok(!r.isMyTrack('모바일소프트웨어트랙'));
+});
+
+test('수집 트랙이 없으면 수기 선택 트랙을 쓴다', () => {
+  const r = resolveStudentTracks(MULTI_TRACK, { track: '빅데이터트랙' });
+  assert.deepEqual(r.myTracks, ['빅데이터트랙']);
+  assert.ok(r.groups.some((g) => g.title === '빅데이터트랙'));
+  assert.ok(!r.groups.some((g) => g.title === '모바일소프트웨어트랙'));
+});
+
+test('트랙 정보가 없고 트랙이 여럿이면 전공 트랙을 세지 않는다', () => {
+  const r = resolveStudentTracks(MULTI_TRACK, {});
+  assert.deepEqual(r.myTracks, []);
+  assert.ok(!r.groups.some((g) => g.role === 'major-track'));
+  // 공통·교양은 유지
+  assert.ok(r.groups.some((g) => g.role === 'major-common'));
+  assert.ok(r.groups.some((g) => g.role === 'gen-required'));
+});
+
+test('트랙 정보가 없어도 트랙이 하나뿐이면 그 트랙으로 간주한다', () => {
+  const single = {
+    groups: [
+      tg('major:V020', '컴퓨터공학부', 'major-common', ['K0001']),
+      tg('major:V021', '모바일소프트웨어트랙', 'major-track', ['K0010']),
+    ],
+    requiredDone: 0,
+    requiredTotal: 0,
+  };
+  const r = resolveStudentTracks(single, {});
+  assert.ok(r.groups.some((g) => g.title === '모바일소프트웨어트랙'));
+});
+
+test('학과 입력이 트랙명과 같으면 소속 트랙으로 인정한다', () => {
+  const r = resolveStudentTracks(MULTI_TRACK, { deptInput: '모바일소프트웨어트랙' });
+  assert.deepEqual(r.myTracks, ['모바일소프트웨어트랙']);
+  assert.ok(r.groups.some((g) => g.title === '모바일소프트웨어트랙'));
+});
+
+test('선택필수교양은 어떤 경우에도 학생 필수 그룹에 들어가지 않는다', () => {
+  const r = resolveStudentTracks(MULTI_TRACK, { track: '빅데이터트랙' });
+  assert.ok(!r.groups.some((g) => g.role === 'gen-selective'));
 });

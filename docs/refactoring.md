@@ -78,10 +78,16 @@ graduation-workspace). 나머지 본체를 탭/카드 단위로 추가 분리.
 learning.css(3,938)는 미디어 쿼리 반복 블록이 많다 — 컴포넌트별 파일
 분할 + 공통 반응형 패턴 통합. dead 인덱스 클래스 정리 포함.
 
-### 5. 크로스파일 중복 블록 5그룹
+### 5. 크로스파일 중복 블록 5그룹 — 1차(소속 트랙 해석) 완료
 graduation-track↔semester-plan 등 복사된 렌더 블록을 공용 컴포넌트로.
 실제 의미가 다른 복사인지 확인부터 — 이름이 같아도 맥락이 다르면 합치지
 않는다.
+
+진행된 것: 소속 트랙 해석(myTracks/isMyTrack/그룹 필터)이 graduation-track에
+인라인·useRequiredMissing에 변형본으로 있었고 홈 요약이 세 번째 사본이 될
+뻔했다 — `resolveStudentTracks`를 curriculum.ts에 두고 지도·홈이 공유한다
+(useRequiredMissing의 판정은 우선순위가 미묘하게 달라 그대로 둠 — 후속 과제).
+입학연도 교육과정 로딩 체인은 catalog.ts의 `useMyCurriculum`으로 묶었다.
 
 ## 원칙
 
