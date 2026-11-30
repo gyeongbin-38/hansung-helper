@@ -3,6 +3,7 @@ import { useState } from 'react';
 import {
   Bookmark,
   CalendarDays,
+  CircleAlert,
   Clock3,
   Flag,
   GraduationCap,
@@ -52,7 +53,7 @@ import {
   normalizeSemesterLabel,
   semesterIndex,
 } from '@/lib/data/graduation';
-import { mergeCompleted, resolveEarnedCredits } from '@/lib/data/info';
+import { mergeCompleted, mergeFailedCourses, resolveEarnedCredits } from '@/lib/data/info';
 import { deptRuleTargets, rulesetMatchesDept } from '@/lib/data/dept-rules';
 import { dateDeadlineDays, deadlineDays, needsApplication, scheduleDeadlineKind } from '@/lib/data/home-deadlines';
 
@@ -407,6 +408,8 @@ export function Home({
       : null;
   const major = graduation.find((r) => r.rule.id === 'major')!;
   const general = graduation.find((r) => r.rule.id === 'gen')!;
+  // 낙제 과목 — 졸업 요건 분석에서 가장 실행 가능성이 높은 경고라 홈에도 표시
+  const failedCourses = mergeFailedCourses(data.info?.failedCourses, data.failedCourses);
   // 이번 학기에 담아둔 과목 중 분반이 열렸는데 아직 계획에 없는 것 —
   // 학기별 계획으로 이어지는 알림 한 줄
   const plannedCodes = new Set(planned.map((s) => s.code));
@@ -618,6 +621,15 @@ export function Home({
               {!!unopenedWishes.length && <b>{unopenedWishes.length}과목 미개설</b>}
               <button className="link" onClick={() => go('semester-plan')}>
                 {unopenedWishes.length ? '계획 조정' : '분반 고르기'} <ArrowRight size={13} />
+              </button>
+            </p>
+          )}
+          {failedCourses.length > 0 && (
+            <p className="home-outlook home-failed-hint">
+              <CircleAlert size={13} aria-hidden="true" />
+              재수강이 필요한 과목 <b>{failedCourses.length}개</b>를 찾았어요
+              <button className="link" onClick={() => go('graduation/track')}>
+                필수 이수 지도에서 확인 <ArrowRight size={13} />
               </button>
             </p>
           )}

@@ -3,7 +3,7 @@ import type { Catalog, CourseSection } from '@/lib/data/catalog';
 import { evaluate, type AdmissionType } from '@/lib/data/graduation';
 import { verifiedDeptGuide } from '@/lib/data/verified-dept-guide';
 import { graduationRuleLink } from '@/lib/data/graduation-links';
-import { mergeCompleted, resolveEarnedCredits } from '@/lib/data/info';
+import { mergeCompleted, mergeFailedCourses, resolveEarnedCredits } from '@/lib/data/info';
 import { matchEnrollment } from '@/lib/data/lms';
 import { deptRuleTargets, rulesetMatchesDept } from '@/lib/data/dept-rules';
 import { deptPageMatches, type DeptPageKind } from '@/lib/data/dept-pages';
@@ -155,18 +155,10 @@ export function useGraduationModel({
       .slice(0, 8);
   }, [catalog, q, data.completed]);
   // 낙제 과목 — 학교 수집 + 수기 병합(같은 과목은 수집 우선), 지도 '재수강 필요' 표시용
-  const failedRows: { code: string; name: string; grade?: string; semester?: string; src: 'info' | 'manual' }[] = useMemo(() => {
-    const seen = new Set<string>();
-    return [
-      ...(info?.failedCourses ?? []).map((c) => ({ ...c, src: 'info' as const })),
-      ...(data.failedCourses ?? []).map((c) => ({ ...c, src: 'manual' as const })),
-    ].filter((c) => {
-      const k = c.code + '|' + c.name;
-      if (seen.has(k)) return false;
-      seen.add(k);
-      return true;
-    });
-  }, [info?.failedCourses, data.failedCourses]);
+  const failedRows = useMemo(
+    () => mergeFailedCourses(info?.failedCourses, data.failedCourses),
+    [info?.failedCourses, data.failedCourses],
+  );
 
   const shown = (r: (typeof results)[number]) => r.earned;
   const pct = (r: (typeof results)[number]) =>

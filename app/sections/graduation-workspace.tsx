@@ -12,7 +12,7 @@ import { SchoolRequirementTables } from './graduation-school-requirements';
 import { gradGroup, type CourseSection } from '@/lib/data/catalog';
 import { GRADE_POINTS } from '@/lib/data/curriculum';
 import { applyAudit, evaluate, evaluateGpa, formatSemesterLabel, generalEducationReference, graduationOutlook, normalizeSemesterLabel, requirementQuantityName, semesterIndex, type AdmissionType, type RuleResult } from '@/lib/data/graduation';
-import { mergeCompleted, resolveEarnedCredits } from '@/lib/data/info';
+import { mergeCompleted, mergeFailedCourses, resolveEarnedCredits } from '@/lib/data/info';
 import { deptRuleTargets, rulesetMatchesDept } from '@/lib/data/dept-rules';
 import { graduationRuleLink } from '@/lib/data/graduation-links';
 import { semesterBreakdown } from '@/lib/data/visual-progress';
@@ -65,20 +65,13 @@ export function GraduationWorkspace(props: Props) {
   }
   const { snap: rules } = useDeptRules();
   // 낙제 과목 — 학교 수집 + 수기 병합(수집 우선 dedupe), F 성적 확인 카드용
-  const failedAll = useMemo(() => {
-    const seen = new Set<string>();
-    return [
-      ...(data.info?.failedCourses ?? []).map((c) => ({ ...c, src: 'info' as const })),
-      ...(data.failedCourses ?? []).map((c) => ({ ...c, src: 'manual' as const })),
-    ].filter((c) => {
-      const k = c.code + '|' + c.name;
-      if (seen.has(k)) return false;
-      seen.add(k);
-      return true;
-    })
-      // 오래된 낙제가 재수강 우선순위 — 학기 오름차순, 학기 미기재는 뒤로
-      .sort((a, b) => (semesterIndex(a.semester) ?? 1e9) - (semesterIndex(b.semester) ?? 1e9)) as { code: string; name: string; grade?: string; semester?: string; src: 'info' | 'manual' }[];
-  }, [data.info?.failedCourses, data.failedCourses]);
+  // 오래된 낙제가 재수강 우선순위 — 학기 오름차순, 학기 미기재는 뒤로
+  const failedAll = useMemo(
+    () =>
+      mergeFailedCourses(data.info?.failedCourses, data.failedCourses)
+        .sort((a, b) => (semesterIndex(a.semester) ?? 1e9) - (semesterIndex(b.semester) ?? 1e9)),
+    [data.info?.failedCourses, data.failedCourses],
+  );
   const failedAgo = (semester?: string) => {
     const cur = semesterIndex(catalog?.semester);
     const ago = cur !== null && semesterIndex(semester) !== null ? cur - semesterIndex(semester)! : 0;

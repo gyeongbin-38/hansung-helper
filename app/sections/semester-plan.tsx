@@ -5,7 +5,7 @@ import { planBlockReason, useCourseHistory, useCurriculum, useCurriculumIndex, u
 import { conflicts, slotsLabel, type Catalog, type CourseSection } from '@/lib/data/catalog';
 import { buildRequiredTrack, equivCodeIndex, majorLabel, pickCourseCandidate, pickCurriculumSemester, resolveWantedMajorNames } from '@/lib/data/curriculum';
 import { findHistoryEntry, lastOfferedLabel, offeringLabel, suggestOfferingSemester } from '@/lib/data/course-history';
-import { mergeCompleted } from '@/lib/data/info';
+import { mergeCompleted, mergeFailedCourses } from '@/lib/data/info';
 import { pingAnalytics } from '@/lib/analytics';
 import { formatSemesterLabel } from '@/lib/data/graduation';
 import type { Data } from './data';
@@ -171,7 +171,7 @@ export function SemesterPlan({
       offeredCodes: new Set(catalog?.sections.map((s) => s.code) ?? []),
       equiv,
       history,
-      failed: [...(data.failedCourses ?? []), ...(data.info?.failedCourses ?? [])],
+      failed: mergeFailedCourses(data.info?.failedCourses, data.failedCourses),
     });
     const wishedAnywhere = new Set(
       Object.values(data.semesterWishes ?? {}).flat().map((w) => w.code),

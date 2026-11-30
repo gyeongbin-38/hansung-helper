@@ -16,6 +16,7 @@ import {
 import {
   infoCategory,
   mergeCompleted,
+  mergeFailedCourses,
   mergeInfoSnapshot,
   resolveEarnedCredits,
   semestersFromCourses,
@@ -543,6 +544,26 @@ t('credits: school total includes supplemental manual courses', resolveEarnedCre
 t('credits: manual total is used when school total is missing', resolveEarnedCredits(merged, undefined, '70') === 70);
 t('credits: completed courses are the fallback', resolveEarnedCredits(merged, undefined, '') === 7);
 t('credits: no known value stays missing', resolveEarnedCredits([], undefined, '') === null);
+
+// ── mergeFailedCourses ────────────────────────────────────
+const infoFailed = [
+  { code: 'CS201', name: '운영체제', grade: 'F', semester: '2025-1' },
+  { code: 'CS202', name: '컴퓨터구조', grade: 'D0', semester: '2024-2' },
+];
+const manualFailed = [
+  { code: 'CS201', name: '운영체제', grade: 'F' },
+  { code: 'CS203', name: '네트워크', grade: 'F' },
+];
+const failedMerged = mergeFailedCourses(infoFailed, manualFailed);
+t('failedMerge: 같은 과목은 수집본 우선 dedupe', failedMerged.length === 3);
+t('failedMerge: 수집본 우선 — 학기 정보 보존', failedMerged.find((c) => c.code === 'CS201')?.src === 'info'
+  && failedMerged.find((c) => c.code === 'CS201')?.semester === '2025-1');
+t('failedMerge: 수동 고유 항목 유지', failedMerged.some((c) => c.code === 'CS203' && c.src === 'manual'));
+t('failedMerge: 수집본만 있어도 동작', mergeFailedCourses(infoFailed, undefined).length === 2);
+t('failedMerge: 수동만 있어도 동작', mergeFailedCourses(undefined, manualFailed).length === 2);
+t('failedMerge: 둘 다 없으면 빈 배열', mergeFailedCourses(undefined, undefined).length === 0);
+t('failedMerge: 입력 불변', infoFailed.length === 2 && manualFailed.length === 2
+  && !('src' in infoFailed[0]) && !('src' in manualFailed[0]));
 
 // ── validateInfo ──────────────────────────────────────────
 const valid = validateInfo(snap);

@@ -2,7 +2,7 @@
 import { useEffect, useMemo, useState } from 'react';
 import { resolveDept } from '@/lib/data/dept';
 import { buildRequiredTrack, missingRequiredCodeSet, missingRequiredSiblings, pickCurriculumSemester } from '@/lib/data/curriculum';
-import { mergeCompleted } from '@/lib/data/info';
+import { mergeCompleted, mergeFailedCourses } from '@/lib/data/info';
 import { apiData, apiFetch } from '@/lib/data/api';
 import {
   conflicts,
@@ -324,7 +324,7 @@ export function useRequiredMissing(data: Data, catalog: Catalog | null) {
       completed: mergeCompleted(data.completed, data.info?.completed),
       offeredCodes: new Set(catalog.sections.map((s) => s.code)),
       equiv,
-      failed: [...(data.failedCourses ?? []), ...(data.info?.failedCourses ?? [])],
+      failed: mergeFailedCourses(data.info?.failedCourses, data.failedCourses),
     });
     // 소속 학과 입력이 곧 트랙명인 경우도 인정 — 지도와 같은 추론 규칙
     const deptInput = data.info?.dept || data.dept;
