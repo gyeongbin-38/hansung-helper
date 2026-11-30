@@ -65,6 +65,7 @@
 - **재배포**: Worker secret `ACCOUNT_INDEX_HMAC_KEY`·`SCHOOL_SESSION_KEY`와 배포 환경의 `HANSUNG_D1_DATABASE_ID`를 먼저 설정한 뒤 `published-personal`에서 `npm run build` → `python scripts/_deploy.py`
   (생성된 wrangler.json의 placeholder DB ID·워커명을 배포 설정으로 패치 후 `wrangler deploy` 실행 — 매 빌드 후 재패치 필수)
 - **`_sync.py`는 package.json·lock만 동기화하고 node_modules는 제외** — 의존성이 바뀐 라운드에서는 빌드 전에 `published-personal`에서 `npm install`이 필요하다. 빌드가 `Rolldown failed to resolve import`로 실패하면 이 드리프트가 원인.
+- **`_sync.py`는 반드시 메인 저장소 루트(`C:\hs-link`)에서 실행한다** — 스크립트가 자기 위치 기준으로 SRC/DST를 계산하므로 `published-personal` 안에서 실행하면 배포 저장소를 자기 안의 `published-personal/published-personal/`로 중첩 복사한다(실제 사고 있었음). 동기화 후에는 `git -C published-personal status`에 의도한 파일만 뜨는지 확인하고 중첩 디렉터리가 생겼으면 삭제한다.
 - **git worktree에 node_modules를 junction/symlink로 연결하지 않는다** — `git worktree remove`가 junction을 따라가 원본 node_modules 내용을 통째로 지운다. worktree에서는 `npm install`을 따로 실행한다.
 - **프로덕션 검증**: `python scripts/_verify_prod.py` (HTTP·콘텐츠 형식·필수 데이터·응답 envelope 확인)
 - **커뮤니티 모더레이션**: `GET /api/community/moderation`(신고 집계)·`POST`(hide/restore)는 `MODERATION_KEY` Worker 비밀값이 있을 때만 열리고 `x-moderation-key` 헤더로 인증한다(쿠키 미사용, 16자 이상). 미설정 시 503으로 꺼져 있다. 운영 절차: `docs/moderation.md`
