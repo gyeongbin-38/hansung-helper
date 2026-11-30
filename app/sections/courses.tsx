@@ -12,7 +12,7 @@ import {
   type Catalog,
   type CourseSection,
 } from '@/lib/data/catalog';
-import { catGroup, deptMatches, planBlockReason, useCourseHistory, useRequiredMissing } from './catalog';
+import { catGroup, catMatch, deptMatches, planBlockReason, slotDayBandMatch, useCourseHistory, useRequiredMissing } from './catalog';
 import { RetryButton, SkeletonCards, SkeletonDetail } from './skeleton';
 import { offeringLabelFromTerms } from '@/lib/data/course-history';
 import { resolveDept } from '@/lib/data/dept';
@@ -92,27 +92,9 @@ export function Courses({
           ? true
           : s.dept === effectiveDept;
       if (!deptOk) return false;
-      const catOk =
-        cat === '졸업 필수'
-          ? !!requiredMissing?.has(s.code)
-          : cat === '전체' ||
-            (cat === '기타'
-              ? !['전필', '전선', '교양·일반'].includes(catGroup(s))
-              : catGroup(s) === cat);
+      const catOk = cat === '졸업 필수' ? !!requiredMissing?.has(s.code) : catMatch(s, cat);
       if (!catOk || !courseMatch(s, q)) return false;
-      if (day === '' && band === '전체') return true;
-      if (!s.slots.length) return false;
-      const dayOk = day === '' || s.slots.some((sl) => sl.d === +day);
-      const bandOk =
-        band === '전체' ||
-        s.slots.some((sl) =>
-          band === '오전'
-            ? sl.s < 720
-            : band === '오후'
-              ? sl.s >= 720 && sl.s < 1080
-              : sl.s >= 1080,
-        );
-      return dayOk && bandOk;
+      return slotDayBandMatch(s, day, band);
     });
   }, [catalog, q, effectiveDept, cat, day, band, myDeptRes, requiredMissing]);
   const plannedSecs = useMemo(
