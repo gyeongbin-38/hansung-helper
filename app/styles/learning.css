@@ -54,63 +54,11 @@
 /* ---------- calendar ---------- */
 
 @media (max-width: 767px) {
-  .cards {
-    grid-template-columns: 1fr;
-  }
-  .toolbar {
-    align-items: stretch;
-    flex-direction: column;
-  }
-  .toolbar-side {
-    flex-wrap: wrap;
-  }
-  .toolbar-side .field,
-  .toolbar .field {
-    flex: 1 1 auto;
-    width: 100%;
-  }
-  .tabs button {
-    padding: 8px 13px;
-  }
-  .event-form {
-    flex-wrap: wrap;
-  }
-  .event-form input:first-child {
-    flex-basis: 100%;
-  }
-  .event-form input {
-    max-width: 100%;
-  }
-  .plan-summary {
-    gap: 24px;
-    padding: 16px 18px;
-  }
 }
 
 /* ---------- timetable builder ---------- */
 
-.builder-actions {
-  display: flex;
-  align-items: flex-start;
-  flex-wrap: wrap;
-  gap: 14px;
-  min-width: 0;
-}
-
-.builder-actions .secondary:disabled {
-  background: var(--nt-surface);
-  border-color: var(--nt-hairline-strong);
-  color: var(--nt-steel);
-  cursor: not-allowed;
-  opacity: 1;
-}
-
 /* ---------- timetable scenario slots ---------- */
-
-.plan-comparison {
-  margin-top: 20px;
-  padding: 16px 18px;
-}
 
 .plan-comparison summary {
   cursor: pointer;
@@ -127,33 +75,7 @@
   margin-bottom: 18px;
 }
 
-.plan-slots {
-  display: grid;
-  grid-template-columns: repeat(4, minmax(0, 1fr));
-  gap: 10px;
-  margin: 0;
-  padding: 0;
-  border: none;
-  min-width: 0;
-}
-
-.plan-slot .meta {
-  margin: 0;
-  font-size: 12px;
-  overflow-wrap: anywhere;
-}
-
-.plan-slot-actions {
-  display: flex;
-  flex-wrap: wrap;
-  align-items: center;
-  gap: 8px;
-}
-
 @media (max-width: 900px) {
-  .plan-slots {
-    grid-template-columns: repeat(2, minmax(0, 1fr));
-  }
 }
 
 @media (max-width: 480px) {
@@ -162,29 +84,8 @@
   }
 }
 
-.builder-cols {
-  display: grid;
-  grid-template-columns: 290px minmax(600px, 1fr) 290px;
-  gap: 16px;
-  align-items: start;
-}
-
 .builder-cols > * {
   min-width: 0;
-}
-
-.builder-list {
-  display: flex;
-  flex-direction: column;
-  max-height: 880px;
-}
-
-.builder-filters {
-  display: grid;
-  flex-shrink: 0;
-  gap: 10px;
-  padding: 14px;
-  border-bottom: 1px solid var(--nt-hairline);
 }
 
 .builder-filters > select,
@@ -201,21 +102,6 @@
 
 .builder-filters > .tabs button {
   padding-inline: 7px;
-}
-
-.cat-rows {
-  overflow: auto;
-  min-height: 0;
-  padding: 8px;
-}
-
-.cat-row {
-  display: flex;
-  align-items: flex-start;
-  gap: 6px;
-  min-width: 0;
-  padding: 10px 8px;
-  border-radius: var(--nt-r-md);
 }
 
 .cat-row.can-drag {
@@ -273,28 +159,6 @@
   flex: 1 1 180px;
 }
 
-.builder-grid {
-  width: 100%;
-  min-width: 0;
-  max-width: 100%;
-  overscroll-behavior-inline: contain;
-}
-
-.tt-head {
-  display: grid;
-  grid-template-columns: 52px repeat(6, minmax(0, 1fr));
-  min-width: 600px;
-  padding: 12px 0;
-  text-align: center;
-  font-size: 13px;
-  color: var(--nt-steel);
-  border-bottom: 1px solid var(--nt-hairline);
-  position: sticky;
-  top: 0;
-  background: var(--nt-canvas);
-  z-index: 2;
-}
-
 .tt-head > span {
   position: sticky;
   left: 0;
@@ -302,45 +166,8 @@
   z-index: 3;
 }
 
-.tt-body {
-  position: relative;
-  display: grid;
-  grid-template-columns: 52px repeat(6, minmax(0, 1fr));
-  min-width: 600px;
-  transition:
-    background-color 0.15s ease,
-    box-shadow 0.15s ease;
-}
-
 .tt-body.drop-ready {
   box-shadow: inset 0 0 0 2px var(--nt-primary);
-}
-
-.tt-body.drop-over {
-  background: var(--nt-tint-sky);
-  box-shadow: inset 0 0 0 3px var(--nt-primary);
-}
-
-.tt-hours {
-  position: sticky;
-  left: 0;
-  z-index: 2;
-  background: var(--nt-canvas);
-  height: 729px;
-}
-
-.tt-block {
-  position: absolute;
-  left: 4px;
-  right: 4px;
-  border-radius: var(--nt-r-sm);
-  padding: 0;
-  font-size: 12px;
-  text-align: left;
-  overflow: hidden;
-  cursor: grab;
-  touch-action: none;
-  z-index: 1;
 }
 
 .tt-block-select {
@@ -402,20 +229,6 @@
 .tt-preview small {
   display: block;
   line-height: 1.3;
-}
-
-.tt-trash.drop-over {
-  background: var(--nt-pink-deep);
-  color: var(--nt-on-primary);
-  outline: 2px solid var(--nt-pink-deep);
-  outline-offset: -2px;
-}
-
-.builder-recs {
-  max-height: 880px;
-  overflow: auto;
-  position: sticky;
-  top: 84px;
 }
 
 .rec-constraints {
@@ -557,9 +370,6 @@
     right: auto;
     width: 200px;
   }
-  .builder-head {
-    flex-wrap: wrap;
-  }
   .rec-condition-row,
   .rec-credit-limit {
     align-items: flex-start;
@@ -574,19 +384,6 @@
 
 /* ---------- sync status band (navy structural region) ---------- */
 
-.band-metrics > div + div {
-  margin-left: 18px;
-  border-left: 1px solid color-mix(in srgb, var(--nt-on-dark) 14%, transparent);
-}
-
-.band-cta:disabled {
-  background: var(--nt-navy-mid);
-  border-color: var(--nt-navy-mid-text);
-  color: var(--nt-on-dark-muted);
-  cursor: not-allowed;
-  opacity: 1;
-}
-
 /* ---------- asymmetric workspace grid ---------- */
 
 /* ---------- setup guide ---------- */
@@ -598,42 +395,12 @@
 /* tint를 흰색으로 45% 완화 — 유형 구분은 남기고 면적 소음을 줄인다 */
 
 @media (max-width: 1199px) {
-  .lms-band {
-    grid-template-columns: minmax(0, 1fr) auto;
-  }
-  .band-metrics {
-    grid-column: 1 / -1;
-    padding-top: 14px;
-    border-top: 1px solid color-mix(in srgb, var(--nt-on-dark) 14%, transparent);
-  }
-  .band-metrics > div:first-child {
-    padding-left: 0;
-  }
-  .band-actions {
-    grid-column: 2;
-    grid-row: 1;
-  }
 }
 
 @media (max-width: 767px) {
-  .lms-band {
-    padding: 18px 20px;
-    grid-template-columns: minmax(0, 1fr);
-    gap: 18px;
-  }
-  .band-main {
-    flex: none;
-  }
   .band-main > div {
     min-width: 0;
     overflow-wrap: anywhere;
-  }
-  .band-metrics {
-    grid-column: 1;
-    border-top: 1px solid color-mix(in srgb, var(--nt-on-dark) 14%, transparent);
-    padding-top: 14px;
-    flex-wrap: wrap;
-    row-gap: 10px;
   }
   .band-metrics > div {
     min-width: 0;
@@ -648,19 +415,6 @@
     display: table;
     max-width: 100%;
     white-space: normal;
-  }
-  .band-actions {
-    grid-column: 1;
-    grid-row: auto;
-    flex-direction: row;
-    align-items: center;
-    flex-wrap: wrap;
-    gap: 10px 14px;
-  }
-  .band-cta,
-  .band-link,
-  .band-note {
-    white-space: nowrap;
   }
 }
 
@@ -680,44 +434,13 @@
 
 /* ---------- 졸업↔비교과 연결 ---------- */
 
-.act-band small {
-  color: var(--nt-slate);
-  font-size: 12px;
-}
-
-.done-text {
-  text-decoration: line-through;
-  color: var(--nt-steel);
-  font-weight: 400;
-}
-
-.rule-lines .req-item small {
-  color: var(--nt-slate);
-}
-
 /* ---------- 활동 진행 단계 스테퍼 ---------- */
 
 /* ---------- 외부 활동 직접 등록 폼 ---------- */
 
 /* ---------- 학사 캘린더 — 월 그리드 + 선택일 agenda ---------- */
 
-.cal-head-actions {
-  display: flex;
-  flex-wrap: wrap;
-  gap: 14px;
-  align-items: center;
-  justify-content: flex-end;
-}
-
 @container (max-width: 1250px) {
-  .builder-cols {
-    grid-template-columns: minmax(260px, 300px) minmax(0, 1fr);
-  }
-  .builder-recs {
-    grid-column: 1 / -1;
-    position: static;
-    max-height: none;
-  }
   .builder-filters.sub {
     flex-direction: row;
   }
@@ -726,9 +449,6 @@
 @container (max-width: 850px) {
   .tt-day-nav {
     display: flex;
-  }
-  .builder-cols {
-    grid-template-columns: minmax(0, 1fr);
   }
   .builder-list {
     max-height: 520px;
@@ -739,84 +459,16 @@
   min-width: 0;
 }
 
-.cal-weekdays {
-  display: grid;
-  grid-template-columns: repeat(7, minmax(0, 1fr));
-  font-size: 11px;
-  color: var(--nt-muted);
-  text-align: center;
-  padding-bottom: 4px;
-  border-bottom: 1px solid var(--nt-hairline);
-}
-
-.cal-grid {
-  display: grid;
-  grid-template-columns: repeat(7, minmax(0, 1fr));
-  width: 100%;
-  min-width: 0;
-  min-inline-size: 0;
-  margin: 0;
-  padding: 0;
-  border-top: 0;
-  border-right: 0;
-  border-bottom: 0;
-  border-left: 1px solid var(--nt-hairline-soft);
-}
-
-.cal-cell {
-  min-width: 0;
-  min-height: 84px;
-  padding: 4px 4px 2px;
-  border-right: 1px solid var(--nt-hairline-soft);
-  border-bottom: 1px solid var(--nt-hairline-soft);
-  cursor: pointer;
-  display: flex;
-  flex-direction: column;
-  gap: 2px;
-  outline: none;
-  font: inherit;
-  color: inherit;
-  text-align: left;
-  background: none;
-  border-top: none;
-  border-left: none;
-  appearance: none;
-}
-
 .cal-mobile-summary {
   display: none;
 }
 
-.cal-agenda-row b,
-.cal-agenda-row .title-link {
-  font-size: 13px;
-  font-weight: 500;
-  text-align: left;
-  overflow-wrap: anywhere;
-}
-
 @media (max-width: 900px) {
-  .cal-wrap {
-    grid-template-columns: minmax(0, 1fr);
-  }
   .cal-main {
     min-width: 0;
   }
   .cal-grid, .cal-weekdays {
     grid-template-columns: repeat(7, minmax(0, 1fr));
-  }
-  .cal-cell {
-    min-width: 0;
-    overflow: hidden;
-  }
-  .cal-side {
-    border-left: none;
-    border-top: 1px solid var(--nt-hairline);
-    padding-left: 0;
-    padding-top: 16px;
-  }
-  .cal-cell {
-    min-height: 64px;
   }
 }
 
@@ -859,33 +511,6 @@
   .cal-weekdays {
     font-size: 12px;
     padding-bottom: 6px;
-  }
-  .cal-cell {
-    min-height: 58px;
-    padding: 5px 2px 4px;
-    align-items: center;
-    gap: 5px;
-    text-align: center;
-  }
-  .cal-dayno {
-    justify-content: center;
-    font-size: 13px;
-    line-height: 18px;
-  }
-  .cal-dayno i,
-  .cal-bands,
-  .cal-chips {
-    display: none;
-  }
-  .cal-mobile-summary {
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    gap: 4px;
-    min-width: 0;
-    color: var(--nt-muted);
-    font-size: 10px;
-    line-height: 12px;
   }
   .cal-mobile-summary b {
     font-size: 10px;
@@ -1540,7 +1165,9 @@
 .builder-actions {
   display: flex;
   align-items: flex-start;
+  flex-wrap: wrap;
   gap: 14px;
+  min-width: 0;
   flex-shrink: 0;
 }
 
@@ -1552,8 +1179,11 @@
 }
 
 .builder-actions .secondary:disabled {
-  opacity: 0.45;
+  background: var(--nt-surface);
+  border-color: var(--nt-hairline-strong);
+  color: var(--nt-steel);
   cursor: default;
+  opacity: 0.45;
 }
 
 .gap-chips {
@@ -1609,11 +1239,13 @@
 .plan-slot .meta {
   margin: 0;
   font-size: 12px;
+  overflow-wrap: anywhere;
   white-space: nowrap;
 }
 
 .plan-slot-actions {
   display: flex;
+  flex-wrap: wrap;
   align-items: center;
   gap: 8px;
 }
@@ -1780,12 +1412,13 @@
 .builder-list {
   display: flex;
   flex-direction: column;
-  min-width: 0;
   max-height: 880px;
+  min-width: 0;
 }
 
 .builder-filters {
   display: grid;
+  flex-shrink: 0;
   gap: 10px;
   padding: 14px;
   border-bottom: 1px solid var(--nt-hairline);
@@ -1814,6 +1447,7 @@
 
 .cat-rows {
   overflow: auto;
+  min-height: 0;
   padding: 8px;
 }
 
@@ -1821,6 +1455,7 @@
   display: flex;
   align-items: flex-start;
   gap: 6px;
+  min-width: 0;
   padding: 10px 8px;
   border-radius: var(--nt-r-md);
 }
@@ -1871,7 +1506,10 @@
 }
 
 .builder-grid {
+  width: 100%;
   min-width: 0;
+  max-width: 100%;
+  overscroll-behavior-inline: contain;
   overflow-x: auto;
 }
 
@@ -1882,6 +1520,7 @@
 .tt-head {
   display: grid;
   grid-template-columns: 52px repeat(6, minmax(0, 1fr));
+  min-width: 600px;
   padding: 12px 0;
   text-align: center;
   font-size: 13px;
@@ -1897,10 +1536,14 @@
   position: relative;
   display: grid;
   grid-template-columns: 52px repeat(6, minmax(0, 1fr));
+  min-width: 600px;
+  transition: background-color 0.15s ease,
+    box-shadow 0.15s ease;
 }
 
 .tt-body.drop-over {
   background: var(--nt-tint-sky);
+  box-shadow: inset 0 0 0 3px var(--nt-primary);
 }
 
 .tt-hours {
@@ -2019,6 +1662,8 @@
 }
 
 .tt-trash.drop-over {
+  background: var(--nt-pink-deep);
+  color: var(--nt-on-primary);
   outline: 2px solid currentColor;
   outline-offset: -2px;
 }
@@ -2042,11 +1687,11 @@
 }
 
 .builder-recs {
-  min-width: 0;
   max-height: 880px;
   overflow: auto;
   position: sticky;
   top: 84px;
+  min-width: 0;
 }
 
 .builder-recs h3 {
@@ -2085,13 +1730,6 @@
   margin-top: 3px;
 }
 
-.rec-reasons {
-  display: flex;
-  flex-wrap: wrap;
-  gap: 4px;
-  margin-top: 7px;
-}
-
 .rec .icon {
   flex-shrink: 0;
 }
@@ -2123,11 +1761,6 @@
 @container (max-width: 1250px) {
   .builder-cols {
     grid-template-columns: minmax(220px, 280px) minmax(0, 1fr);
-  }
-  .builder-recs {
-    grid-column: 1 / -1;
-    position: static;
-    max-height: none;
   }
 }
 
@@ -2182,8 +1815,9 @@
 /* ---------- timetable quick plans + recommendation controls ---------- */
 
 .plan-comparison {
-  margin: 0 0 16px;
+  margin-top: 20px;
   padding: 14px 16px;
+  margin: 0 0 16px;
   background: var(--nt-surface);
 }
 
@@ -2308,6 +1942,8 @@
 }
 
 .rec-reasons {
+  display: flex;
+  flex-wrap: wrap;
   gap: 3px;
   margin-top: 5px;
 }
@@ -2322,6 +1958,8 @@
 
 @container (max-width: 1250px) {
   .builder-recs {
+    grid-column: 1 / -1;
+    position: static;
     max-height: min(600px, 70vh);
   }
 }
@@ -2444,12 +2082,6 @@
   margin-top: 14px;
 }
 
-.lms-course {
-  border: 1px solid var(--nt-hairline);
-  border-radius: var(--nt-r-lg);
-  padding: 12px 14px;
-}
-
 .lms-course > summary {
   display: flex;
   justify-content: space-between;
@@ -2552,12 +2184,6 @@
   display: grid;
   gap: 8px;
   margin-top: 12px;
-}
-
-.lms-task {
-  display: flex;
-  gap: 10px;
-  align-items: flex-start;
 }
 
 .lms-task .badge {
@@ -2731,8 +2357,11 @@
 }
 
 .band-cta:disabled {
-  opacity: 0.55;
+  background: var(--nt-navy-mid);
+  border-color: var(--nt-navy-mid-text);
+  color: var(--nt-on-dark-muted);
   cursor: default;
+  opacity: 0.55;
 }
 
 .band-cta .spin {
@@ -2904,6 +2533,9 @@
 /* ---------- pastel task rows: 항목 유형별 구분 ---------- */
 
 .lms-task {
+  display: flex;
+  gap: 10px;
+  align-items: flex-start;
   border-radius: var(--nt-r-sm);
   padding: 7px 10px;
 }
@@ -3398,8 +3030,17 @@ input[aria-invalid='true'] {
 
 .cal-head-actions {
   display: flex;
+  flex-wrap: wrap;
   gap: 14px;
   align-items: center;
+  justify-content: flex-end;
+}
+
+/* 모바일 재정의는 병합된 데스크톱 규칙보다 뒤에 와야 캐스케이드가 유지된다 */
+@media (max-width: 640px) {
+  .cal-head-actions {
+    justify-content: flex-start;
+  }
 }
 
 .cal-head-actions .link {
@@ -3449,10 +3090,19 @@ input[aria-invalid='true'] {
 .cal-grid {
   display: grid;
   grid-template-columns: repeat(7, 1fr);
+  width: 100%;
+  min-width: 0;
+  min-inline-size: 0;
+  margin: 0;
+  padding: 0;
+  border-top: 0;
+  border-right: 0;
+  border-bottom: 0;
   border-left: 1px solid var(--nt-hairline-soft);
 }
 
 .cal-cell {
+  min-width: 0;
   min-height: 84px;
   padding: 4px 4px 2px;
   border-right: 1px solid var(--nt-hairline-soft);
@@ -3643,6 +3293,7 @@ input[aria-invalid='true'] {
   font-size: 13px;
   font-weight: 500;
   text-align: left;
+  overflow-wrap: anywhere;
 }
 
 .cal-agenda-row small {
@@ -3694,11 +3345,16 @@ input[aria-invalid='true'] {
     padding-top: 16px;
   }
   .cal-cell {
+    min-width: 0;
+    overflow: hidden;
     min-height: 64px;
   }
 }
 
 .lms-course {
+  border: 1px solid var(--nt-hairline);
+  border-radius: var(--nt-r-lg);
+  padding: 12px 14px;
   border-left: 3px solid var(--course-accent, var(--nt-navy-mid-text));
   transition: border-color 0.15s ease, box-shadow 0.15s ease;
 }
