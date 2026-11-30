@@ -440,6 +440,25 @@ export function mergeCompleted(
   return out;
 }
 
+/** 수집 낙제 + 수동 낙제 병합 — 같은 과목(코드+이름)이 양쪽에 있으면
+ *  수집본을 우선한다. 정렬은 하지 않는다 — 재수강 우선순위 정렬이
+ *  필요한 곳(워크스페이스)에서 별도로 적용한다. */
+export function mergeFailedCourses(
+  infoFailed: { code: string; name: string; grade?: string; semester?: string }[] | undefined,
+  manualFailed: { code: string; name: string; grade?: string; semester?: string }[] | undefined,
+): { code: string; name: string; grade?: string; semester?: string; src: 'info' | 'manual' }[] {
+  const seen = new Set<string>();
+  return [
+    ...(infoFailed ?? []).map((c) => ({ ...c, src: 'info' as const })),
+    ...(manualFailed ?? []).map((c) => ({ ...c, src: 'manual' as const })),
+  ].filter((c) => {
+    const k = c.code + '|' + c.name;
+    if (seen.has(k)) return false;
+    seen.add(k);
+    return true;
+  });
+}
+
 /** Total completed credits, including manually added courses not in the school snapshot. */
 export function resolveEarnedCredits(
   courses: Pick<MergedCourse, 'credits' | 'src'>[],

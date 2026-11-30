@@ -658,6 +658,11 @@
   font-size: 10px;
   color: var(--nt-stone);
 }
+/* 낙제 경고 한 줄 — 재수강 필요 과목은 졸업 지연의 직접 원인이라 경고 톤 */
+.home-failed-hint svg,
+.home-failed-hint b {
+  color: var(--nt-orange-deep);
+}
 .home-grad-breakdown {
   display: grid;
   grid-template-columns: repeat(3, minmax(0, 1fr));

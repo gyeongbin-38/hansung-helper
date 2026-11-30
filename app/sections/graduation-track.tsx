@@ -4,7 +4,7 @@ import { planBlockReason, useCourseHistory, useCurriculum, useCurriculumIndex, u
 import { buildRequiredTrack, equivCodeIndex, findRetakeCandidates, pickCurriculumSemester, type TrackCourse, type TrackGroup } from '@/lib/data/curriculum';
 import { pingAnalytics } from '@/lib/analytics';
 import { findHistoryEntry, lastOfferedLabel, offeringLabelFromTerms, suggestOfferingSemester } from '@/lib/data/course-history';
-import { mergeCompleted } from '@/lib/data/info';
+import { mergeCompleted, mergeFailedCourses } from '@/lib/data/info';
 import { formatSemesterLabel, generalEducationReference, normalizeSemesterLabel } from '@/lib/data/graduation';
 import { earliestRoadmapSemester, nextRegularSemesters, planRoadmap, semesterCalendarIndex } from '@/lib/data/roadmap';
 import { scheduleToday, upcomingSchedule } from '@/lib/data/schedule';
@@ -209,7 +209,7 @@ export function GraduationTrack({ data, year, catalog, planned, go, onPlan, noti
     offeredCodes: new Set(catalog?.sections.map((s) => s.code) ?? []),
     equiv,
     history,
-    failed: [...(data.failedCourses ?? []), ...(data.info?.failedCourses ?? [])],
+    failed: mergeFailedCourses(data.info?.failedCourses, data.failedCourses),
   });
 
   // 미이수 필수 → 어느 학기에 담아뒀는지 지도 행에 표시 (동일과목 형제 코드도 인식)
