@@ -5,6 +5,8 @@
  * 주기적으로 스냅샷을 갱신한다.
  */
 
+import { stripHtmlText } from './html.ts';
+
 export type ActivityStatus =
   | 'upcoming' // 접수예정
   | 'open' // 접수중
@@ -124,17 +126,6 @@ const STATUS_MAP: Record<string, [ActivityStatus, string]> = {
   CLOSED: ['closed', '마감'],
 };
 
-const text = (s: string) =>
-  s
-    .replace(/<script\b[^>]*>[\s\S]*?<\/script>/gi, '')
-    .replace(/<[^>]+>/g, ' ')
-    .replace(/&nbsp;|&#160;/g, ' ')
-    .replace(/&amp;/g, '&')
-    .replace(/&quot;/g, '"')
-    .replace(/&#39;/g, "'")
-    .replace(/\s+/g, ' ')
-    .trim();
-
 /**
  * hsportal /ko/program/all 리스트 HTML → 카드 배열.
  * 카드 단위: <div data-module="eco" data-role="item" class="{STATUS}">…</li>
@@ -192,22 +183,22 @@ export function parseProgramList(html: string): {
       /class="cover"[^>]*background-image:url\(([^)]+)\)/,
     );
 
-    const capRaw = progress ? text(progress[2]) : '';
+    const capRaw = progress ? stripHtmlText(progress[2]) : '';
     const capacity = /^\d+$/.test(capRaw) ? parseInt(capRaw, 10) : null;
-    const teamText = team ? text(team[1]) : '';
+    const teamText = team ? stripHtmlText(team[1]) : '';
 
     items.push({
       id: 'hs-' + key,
       key,
-      title: title ? text(title[1]) : '',
-      dept: dept ? text(dept[1]) : '',
+      title: title ? stripHtmlText(title[1]) : '',
+      dept: dept ? stripHtmlText(dept[1]) : '',
       status,
       statusLabel,
       applyStart,
       applyEnd,
       runStart,
       runEnd,
-      dday: dday ? text(dday[1]) : null,
+      dday: dday ? stripHtmlText(dday[1]) : null,
       points: points ? parseInt(points[1], 10) : null,
       team: teamText === '개인' ? '개인' : teamText === '팀' ? '팀' : null,
       applicants: progress ? parseInt(progress[1], 10) : null,

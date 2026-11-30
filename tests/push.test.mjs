@@ -4,6 +4,7 @@ import { DatabaseSync } from 'node:sqlite';
 import vm from 'node:vm';
 import ts from 'typescript';
 import { encryptPushPayload, sendPush, vapidPublicKey } from '../lib/server/webpush.ts';
+import { bytesToBase64Url } from '../lib/server/base64url.ts';
 
 const te = new TextEncoder();
 const b64 = (u8) => btoa(String.fromCharCode(...u8)).replace(/\+/g, '-').replace(/\//g, '_').replace(/=+$/, '');
@@ -207,6 +208,7 @@ console.log('push dispatch: native tokens sent, dead-token cleanup');
 // --- native-push: 자격 파싱 + APNs/FCM 요청 형태 + dead 판정 ---
 const np = await load('lib/server/native-push.ts', {
   'cloudflare:workers': { env: {} },
+  './base64url.ts': { bytesToBase64Url },
 });
 assert.equal(np.nativePushCredentials({}), null, 'no env → credentials null');
 const apnsOnly = np.nativePushCredentials({ APNS_KEY_ID: 'k', APNS_TEAM_ID: 't', APNS_KEY: 'x' });

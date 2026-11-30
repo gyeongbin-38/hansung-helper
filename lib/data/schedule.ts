@@ -5,6 +5,8 @@
  * 주기적으로 스냅샷을 갱신한다.
  */
 
+import { stripHtmlText } from './html.ts';
+
 export type ScheduleEvent = {
   /** 'sch-2026-03-03-xxxxx' — start+end+title 해시 기반 안정 id */
   id: string;
@@ -40,17 +42,6 @@ export function scheduleDateLabel(event: ScheduleEvent): string {
     : event.start;
 }
 
-const text = (s: string) =>
-  s
-    .replace(/<script\b[^>]*>[\s\S]*?<\/script>/gi, '')
-    .replace(/<[^>]+>/g, ' ')
-    .replace(/&nbsp;|&#160;/g, ' ')
-    .replace(/&amp;/g, '&')
-    .replace(/&quot;/g, '"')
-    .replace(/&#39;/g, "'")
-    .replace(/\s+/g, ' ')
-    .trim();
-
 const DATE = /(\d{4})\.(\d{1,2})\.(\d{1,2})/g;
 const iso = (y: string, m: string, d: string) =>
   `${y}-${m.padStart(2, '0')}-${d.padStart(2, '0')}`;
@@ -78,7 +69,7 @@ export function parseScheduleMonth(html: string): ScheduleEvent[] {
     if (cells.length < 2) continue;
     const dates = [...cells[0].matchAll(DATE)];
     if (!dates.length) continue;
-    const title = text(cells[cells.length - 1]);
+    const title = stripHtmlText(cells[cells.length - 1]);
     if (!title) continue;
     const start = iso(dates[0][1], dates[0][2], dates[0][3]);
     const end = dates[1]
