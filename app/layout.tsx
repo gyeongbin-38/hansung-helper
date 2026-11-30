@@ -5,9 +5,9 @@ export const metadata: Metadata = {
   icons: { icon: '/favicon.svg', apple: '/apple-touch-icon.png' },
   manifest: '/manifest.webmanifest',
   appleWebApp: { title: '졸업부기', statusBarStyle: 'default' },
-  title: '졸업부기 | 나의 대학 생활, 한곳에서',
+  title: '졸업부기 | 졸업 요건 분석과 학사 정보 수집',
   description:
-    '활동 탐색부터 시간표와 학기 계획까지. 한성대학교 학생을 위한 비공식 학사 워크스페이스.',
+    '학교 정보를 자동으로 모아 졸업 요건 충족을 분석해드려요. 한성대학교 학생을 위한 비공식 학사 도우미.',
   openGraph: {
     siteName: '졸업부기',
     locale: 'ko_KR',
@@ -17,7 +17,7 @@ export const metadata: Metadata = {
         url: '/og.png',
         width: 1200,
         height: 630,
-        alt: '졸업부기 · 졸업·수강·마감, 한곳에서',
+        alt: '졸업부기 · 졸업 요건, 모아서 분석해드려요',
       },
     ],
   },

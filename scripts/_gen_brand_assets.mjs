@@ -56,7 +56,7 @@ const ogSvg = `<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="630"
     <g transform="translate(32 33) scale(0.86) translate(-32 -33)">${GLYPH}</g>
   </g>
   <text x="376" y="296" font-family="Malgun Gothic" font-size="76" font-weight="700" fill="#ffffff">졸업부기</text>
-  <text x="376" y="372" font-family="Malgun Gothic" font-size="36" fill="#9aa7c7">졸업·수강·마감, 한곳에서</text>
+  <text x="376" y="372" font-family="Malgun Gothic" font-size="36" fill="#9aa7c7">졸업 요건, 모아서 분석해드려요</text>
 </svg>`;
 
 const render = (svg, size, out) =>

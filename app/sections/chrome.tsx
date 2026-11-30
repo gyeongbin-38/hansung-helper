@@ -67,7 +67,7 @@ export function Sidebar({
               <Logo size={42} />
             </span>
             <span className="nav-label">
-              졸업부기<small>나의 대학생활 한눈에</small>
+              졸업부기<small>모아서 분석해드려요</small>
             </span>
           </button>
           <button
@@ -386,7 +386,7 @@ export function PageHeading({
         </div>
         <h1>{section === 'home' ? `${name}님, 안녕하세요.` : label}</h1>
         {section === 'home' && (
-          <p>졸업 준비부터 수업 일정까지, 필요한 것만 모아봤어요.</p>
+          <p>졸업 현황과 수업 마감, 모아서 정리해드렸어요.</p>
         )}
       </div>
       <div className="page-heading-side">
