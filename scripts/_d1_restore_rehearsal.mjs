@@ -1,15 +1,22 @@
 // Restore an export into a fresh, isolated local D1 store and check required tables.
 // Usage: node scripts/_d1_restore_rehearsal.mjs .d1-backups/remote-....sql
-import { existsSync, mkdirSync } from 'node:fs';
+import { existsSync, mkdirSync, realpathSync } from 'node:fs';
 import { spawnSync } from 'node:child_process';
 import { fileURLToPath } from 'node:url';
 import { dirname, join, resolve, sep } from 'node:path';
 
 const here = dirname(fileURLToPath(import.meta.url));
 const repo = join(here, '..');
-const backups = resolve(repo, '.d1-backups');
-const backup = resolve(process.argv[2] ?? '');
-if (!backup.startsWith(backups + sep) || !existsSync(backup))
+// junction(예: C:\hs-link)에서 실행해도 실제 경로 기준으로 비교 — node가 모듈 URL을
+// 실제 경로로 해석하는 반면 argv는 cwd 기준으로 해석돼 어긋나는 함정 방지.
+const realpath = (p) => {
+  try { return realpathSync(p); } catch { return p; }
+};
+const backups = realpath(resolve(repo, '.d1-backups'));
+const backupInput = resolve(process.argv[2] ?? '');
+if (!existsSync(backupInput)) throw new Error('provide an existing export inside .d1-backups');
+const backup = realpath(backupInput);
+if (!backup.startsWith(backups + sep))
   throw new Error('provide an existing export inside .d1-backups');
 
 const stamp = new Date().toISOString().replace(/[:.]/g, '-');
