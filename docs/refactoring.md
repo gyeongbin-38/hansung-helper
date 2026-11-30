@@ -12,7 +12,7 @@
 | app/styles/learning.css | 3,943→3,938 | LMS·시간표 스타일 — 반복 미디어 블록 |
 | app/styles/home.css | 1,982→1,561 | **purge 완료** |
 | app/styles/shell.css | 1,814→1,753 | **purge 완료** |
-| app/page.tsx | 1,483 | 라우팅+상태 오케스트레이션 god component |
+| app/page.tsx | 1,483→695 | **분해 완료** — 조합 루트로 축소 |
 | app/sections/lms.tsx | 1,480 | 수업·과제 섹션 |
 | app/sections/graduation.tsx | 1,459 | 졸업 섹션 |
 | app/sections/timetable.tsx | 1,325 | 시간표 섹션 |
@@ -45,13 +45,16 @@
 
 ## 로드맵 (우선순위순)
 
-### 1. page.tsx 분해 — 최우선 구조 개선
-라우팅·데이터 오케스트레이션·섹션 연결·알림 패널이 한 파일에 있다.
-방향: 해시 라우터를 `app/router.ts`로, 계정/데모 상태를 `app/session-state.ts`
-훅으로 분리하고 page.tsx는 조립만 남긴다. 섹션별 lazy 경계는 이미
-SectionBoundary가 있어 분리 후 코드 스플리팅 여지도 생긴다.
-위험: 전체 화면 전환 회귀 — e2e journey 매트릭스가 커버. 2~3 라운드
-분할 권장(라우터 → 상태 훅 → 조립 정리).
+### 1. page.tsx 분해 — 완료 (1,483→695행)
+순수 모듈 2개(`account-data.ts` 계정 병합·체험 검증, `routing.ts` 해시
+라우터)와 상태 훅 7개(`use-session-data`·`use-collect-status`·
+`use-extension-bridge`·`use-school-auto-refresh`·`use-push-notifications`·
+`use-plan-state`·`use-pain-survey`)로 분리, page.tsx는 훅→섹션 연결만
+남긴 조합 루트. `PlanSemesterPicker`는 `app/sections/`로 이동.
+검증: tsc·oxlint 0, 매트릭스 72/72, e2e 6/6, 빌드.
+남은 후속: 신규 순수 함수의 단위 테스트는 `app/sections/data.ts`의
+lucide-react 의존과 `@/` 별칭이 node 테스트 러너에서 안 풀려 보류 —
+e2e가 체험 데이터 경로를 커버하며, 레이어링 정리 후 추가한다.
 
 ### 2. 검증 헬퍼 통합
 `text()` 등 소형 중복을 `lib/data/validate.ts`로 통합. 기계적이나 diff가
