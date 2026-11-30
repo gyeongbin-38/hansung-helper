@@ -60,13 +60,13 @@ function AuthIntro({ compactOnMobile = false }: { compactOnMobile?: boolean }) {
       </div>
       <div className="auth-intro-copy">
         <h1>
-          졸업까지,
+          졸업 요건,
           <br />
-          <strong>한곳에서</strong> 확인하세요.
+          <strong>부기가 분석</strong>해드려요.
         </h1>
         <p>
-          졸업 요건, 수업 일정, 학사 정보를{' '}
-          <br />한 번에 관리할 수 있는{' '}
+          학교 계정을 연결하면 이수 내역·수업·마감을{' '}
+          <br />자동으로 모아 졸업 요건을 분석하는{' '}
           <br />
           한성대학교 학생을 위한 비공식 학사 도우미입니다.
         </p>
@@ -110,9 +110,9 @@ export function SignIn({
           간편하게 시작해요
         </h1>
         <p>
-          학사 정보와 수업을 한곳에서 확인하고
+          연결하면 수업·이수 내역을 자동으로 모아
           <br />
-          나에게 맞는 다음 학기를 준비하세요.
+          졸업 현황과 마감을 정리해드려요.
         </p>
         <div className="auth-security" role="note" aria-label="보안 안내">
           <ShieldCheck
