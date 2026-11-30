@@ -64,7 +64,7 @@ for f in files:
         if sz > 1_000_000:
             big.append((f, sz))
     except OSError:
-        pass
+        continue
 print('\n[3] files >1MB:', big or 'NONE')
 
 # 4) gitignore covers env?

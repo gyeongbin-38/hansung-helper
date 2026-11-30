@@ -1,4 +1,4 @@
-import subprocess, sys, os, re, time
+import subprocess, os, re, time
 
 exe = os.path.join(os.path.dirname(__file__), 'cloudflared.exe')
 log = os.path.join(os.path.dirname(__file__), '_tunnel.log')
@@ -19,6 +19,6 @@ for _ in range(60):
             print('URL', m.group(0))
             break
     except OSError:
-        pass
+        continue
 else:
     print('no URL yet')

@@ -28,6 +28,6 @@ for name, url in [
     if 'courses' in name and code == 200:
         try:
             extra = f" sections={json.loads(body)['sectionCount']}"
-        except Exception:
-            pass
+        except (ValueError, KeyError) as e:
+            extra = f' (sectionCount unreadable: {type(e).__name__})'
     print(f'{name}: {code}{extra}')

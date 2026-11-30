@@ -12,7 +12,6 @@ Usage: python scripts/import-courses.py --semester 2027-1 --source path/to/catal
 import json
 import argparse
 import re
-import sys
 from pathlib import Path
 from datetime import datetime, timezone
 
