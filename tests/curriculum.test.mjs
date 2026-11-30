@@ -270,7 +270,8 @@ test('missingRequiredCodeSet — 미이수 필수 + 동일과목 확장, 이수�
     plannedCodes: new Set(['L0001']),
     equiv: EQUIV,
   });
-  const set = missingRequiredCodeSet({ track: t, trackName: '모바일소프트웨어트랙', equiv: EQUIV });
+  const { groups } = resolveStudentTracks(t, { track: '모바일소프트웨어트랙' });
+  const set = missingRequiredCodeSet({ groups, equiv: EQUIV });
   // 공학기초(이수)·글쓰기(계획)는 빠지고, 캡스톤·영어·모바일프로그래밍(+형제 K0099)이 든다
   assert.ok(set.has('K0011') && set.has('L0002') && set.has('K0010') && set.has('K0099'));
   assert.ok(!set.has('K0001') && !set.has('L0001'));
@@ -278,12 +279,32 @@ test('missingRequiredCodeSet — 미이수 필수 + 동일과목 확장, 이수�
   assert.ok(!set.has('L0010') && !set.has('L0011'));
 });
 
-test('missingRequiredCodeSet — 트랙 미지정·다른 트랙이면 트랙 과목을 제외한다', () => {
+// 빅데이터트랙을 추가해 트랙이 둘인 학부 — 미지정 시 트랙 판정을 시험한다
+const MULTI_CURR = {
+  semester: '2023-1',
+  majors: {
+    V020: { name: '[V020] 컴퓨터공학부', courses: [c('K0001', '공학기초', '전필', '1')] },
+    V021: { name: '[V021] 모바일소프트웨어트랙', courses: [c('K0010', '모바일프로그래밍', '전필', '2')] },
+    V022: { name: '[V022] 빅데이터트랙', courses: [c('K0020', '빅데이터분석', '전필', '2')] },
+    L11E: { name: '[L11E] 교양필수', courses: [c('L0001', '글쓰기', '교필', '1')] },
+  },
+};
+
+test('missingRequiredCodeSet — 트랙 미지정·다중 트랙이면 트랙 과목을 제외한다', () => {
+  const t = buildRequiredTrack({ curriculum: MULTI_CURR, deptInput: '컴퓨터공학부', completed: [] });
+  const none = missingRequiredCodeSet({ groups: resolveStudentTracks(t, {}).groups });
+  assert.ok(!none.has('K0010') && !none.has('K0020') && none.has('K0001') && none.has('L0001'));
+  const other = missingRequiredCodeSet({
+    groups: resolveStudentTracks(t, { track: '빅데이터트랙' }).groups,
+  });
+  assert.ok(!other.has('K0010') && other.has('K0020'));
+});
+
+test('missingRequiredCodeSet — 트랙이 하나뿐이면 미지정이라도 그 트랙 과목을 포함한다', () => {
+  // 지도 로드맵과 같은 판정 — 트랙이 하나뿐인 학부의 학생은 그 트랙 소속으로 간주
   const t = buildRequiredTrack({ curriculum: CURRICULUM, deptInput: '컴퓨터공학부', completed: [] });
-  const none = missingRequiredCodeSet({ track: t, trackName: null });
-  assert.ok(!none.has('K0010') && none.has('K0011') && none.has('L0001'));
-  const other = missingRequiredCodeSet({ track: t, trackName: '빅데이터트랙' });
-  assert.ok(!other.has('K0010'));
+  const set = missingRequiredCodeSet({ groups: resolveStudentTracks(t, {}).groups });
+  assert.ok(set.has('K0010') && set.has('K0011') && set.has('L0001'));
 });
 
 test('missingRequiredSiblings — 형제 코드만 원래 필수 과목명으로 매핑한다', () => {
@@ -293,7 +314,8 @@ test('missingRequiredSiblings — 형제 코드만 원래 필수 과목명으로
     completed: [],
     equiv: EQUIV,
   });
-  const map = missingRequiredSiblings({ track: t, trackName: '모바일소프트웨어트랙', equiv: EQUIV });
+  const { groups } = resolveStudentTracks(t, { track: '모바일소프트웨어트랙' });
+  const map = missingRequiredSiblings({ groups, equiv: EQUIV });
   assert.equal(map.get('K0099'), '모바일프로그래밍');
   assert.ok(!map.has('K0010')); // 직접 코드는 넣지 않는다
   assert.ok(!map.has('K0011')); // 동일과목 그룹 없는 코드도 없다

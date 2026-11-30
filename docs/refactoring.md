@@ -102,9 +102,16 @@ graduation-track↔semester-plan 등 복사된 렌더 블록을 공용 컴포넌
 
 진행된 것: 소속 트랙 해석(myTracks/isMyTrack/그룹 필터)이 graduation-track에
 인라인·useRequiredMissing에 변형본으로 있었고 홈 요약이 세 번째 사본이 될
-뻔했다 — `resolveStudentTracks`를 curriculum.ts에 두고 지도·홈이 공유한다
-(useRequiredMissing의 판정은 우선순위가 미묘하게 달라 그대로 둠 — 후속 과제).
+뻔했다 — `resolveStudentTracks`를 curriculum.ts에 두고 지도·홈이 공유한다.
 입학연도 교육과정 로딩 체인은 catalog.ts의 `useMyCurriculum`으로 묶었다.
+
+후속 정합화 완료: useRequiredMissing의 인라인 판정(우선순위가 미묘하게 다른
+변형본 — info.track 우선·tracks 배열 첫 항목만 사용·단일 트랙 폴백 없음)을
+제거하고 missingRequiredCodeSet/Siblings가 resolveStudentTracks의 그룹 필터
+결과를 직접 받도록 API를 바꿨다. 판정 로직은 이제 resolveStudentTracks 한
+곳에만 있다. 의도된 동작 변화 2건: ① 트랙이 하나뿐인 학부는 미지정이라도
+'졸업 필수' 배지가 표시된다(지도 로드맵과 같은 간주) ② 수집 트랙 배열이
+단일 값보다 우선하고 복수 트랙을 모두 반영한다.
 
 ## 원칙
 

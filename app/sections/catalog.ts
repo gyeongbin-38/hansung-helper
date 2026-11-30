@@ -332,21 +332,17 @@ export function useRequiredMissing(data: Data, catalog: Catalog | null) {
       equiv,
       failed: mergeFailedCourses(data.info?.failedCourses, data.failedCourses),
     });
-    // 소속 학과 입력이 곧 트랙명인 경우도 인정 — 지도와 같은 추론 규칙
-    const deptInput = data.info?.dept || data.dept;
-    const norm = (s: string) => s.replace(/[\s·-]/g, '');
-    const deptAsTrack = track.groups.find((g) => {
-      if (g.role !== 'major-track') return false;
-      const t = norm(g.title);
-      const d = norm(deptInput);
-      return !!d && (t.includes(d) || d.includes(t));
-    })?.title;
-    const trackName =
-      data.info?.track ?? data.info?.tracks?.[0] ?? data.track ?? deptAsTrack;
+    // 소속 트랙 판정은 지도 로드맵과 하나 — 수집 트랙 우선·단일 트랙 폴백·
+    // 학과 입력 추론 모두 resolveStudentTracks에 맡긴다
+    const { groups } = resolveStudentTracks(track, {
+      tracks: data.info?.tracks,
+      track: data.info?.track ?? data.track,
+      deptInput: data.info?.dept || data.dept,
+    });
     return {
-      missing: missingRequiredCodeSet({ track, trackName, equiv }),
+      missing: missingRequiredCodeSet({ groups, equiv }),
       // 동일과목(폐지 과목 후속 코드) 매칭 시 왜 필수인지 설명
-      siblings: missingRequiredSiblings({ track, trackName, equiv }),
+      siblings: missingRequiredSiblings({ groups, equiv }),
     };
   }, [curriculum, catalog, equiv, data.info, data.completed, data.dept, data.track, data.failedCourses]);
 }
