@@ -66,10 +66,13 @@ e2e가 체험 데이터 경로를 커버하며, 레이어링 정리 후 추가�
 `.ts` 확장자가 필요하고, vm 로더 하네스(tests/push.test.mjs)는 신규
 모듈을 imports 맵에 등록해야 한다.
 
-### 3. 섹션 메가 컴포넌트 분해
-lms.tsx(1480)·graduation.tsx(1459)·timetable.tsx(1325)는 이미 일부가
-분리돼 있다(lms-tasks/lms-overview/graduation-track/graduation-workspace).
-나머지 본체를 탭/카드 단위로 추가 분리. 각 섹션 1라운드씩.
+### 3. 섹션 메가 컴포넌트 분해 — graduation 1차 완료
+graduation.tsx(1,459→1,283)는 계산 계층 전체를 `useGraduationModel`
+훅(238행)으로 추출 — JSX 미변경, 추출 충실성은 diff 대조로 증명.
+남은 것: graduation JSX 뷰 분할, lms.tsx(1,480)·timetable.tsx(1,325)는
+이미 일부가 분리돼 있다(lms-tasks/lms-overview/graduation-track/
+graduation-workspace). 나머지 본체를 탭/카드 단위로 추가 분리.
+각 섹션 1라운드씩.
 
 ### 4. CSS 구조 정리
 learning.css(3,938)는 미디어 쿼리 반복 블록이 많다 — 컴포넌트별 파일
