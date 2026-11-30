@@ -28,11 +28,37 @@ const KIND_WORDS: [RegExp, '강의' | '과제' | '퀴즈'][] = [
 
 /** 토큰 끝의 질문형 어미·조사를 벗긴다 — '알고리즘은' → '알고리즘'.
  *  결과가 2자 미만이면 벗기지 않는다('미니' → '미' 방지). */
-const TRAIL =
-  /(인가요|인가|인지|언제까지|언제|까지|부터|으로는|으로|에는|에서|에게|한테|습니까|나요|이다|이야|해줘|해야|알려|보여|줘|뭐|있어|있나|있니|어디|어떻게|은|는|이|가|을|를|의|에|도|만|과|와|랑|하고|야|임|요|니|음)+$/;
+const TRAIL_PARTICLES = [
+  '인가요', '인가', '인지', '언제까지', '언제', '까지', '부터', '으로는', '으로',
+  '에는', '에서', '에게', '한테', '습니까', '나요', '이다', '이야', '해줘', '해야',
+  '알려', '보여', '줘', '뭐', '있어', '있나', '있니', '어디', '어떻게',
+  '은', '는', '이', '가', '을', '를', '의', '에', '도', '만', '과', '와', '랑',
+  '하고', '야', '임', '요', '니', '음',
+];
+
+// 꼬리 입자열을 벗기는 동적 계획법 — 정규식 (P)+$ 와 동치이되 선형 시간.
+// dp[i] = s[i:]가 입자들로 완전히 분할 가능한가. 백트래킹 정규식은 '으로는'
+// 반복 입력에서 지수 폭발(ReDoS)하므로 정규식을 쓰지 않는다.
+function stripTrail(s: string): string {
+  const n = s.length;
+  const dp = Array.from({ length: n + 1 }, () => false);
+  dp[n] = true;
+  for (let i = n - 1; i >= 0; i--) {
+    for (const p of TRAIL_PARTICLES) {
+      if (p.length <= n - i && s.startsWith(p, i) && dp[i + p.length]) {
+        dp[i] = true;
+        break;
+      }
+    }
+  }
+  for (let i = 0; i < n; i++) {
+    if (dp[i]) return s.slice(0, i);
+  }
+  return s;
+}
 
 const stripToken = (w: string) => {
-  const out = w.replace(TRAIL, '');
+  const out = stripTrail(w);
   // 전부 벗겨진 순수 질문어는 빈 토큰으로, 1자만 남으면 과도 절단이므로 원형 유지
   return out === '' || out.length >= 2 ? out : w;
 };

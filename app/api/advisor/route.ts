@@ -38,9 +38,10 @@ export async function GET() {
   if (quotaRead?.key === key)
     return json({ available: advisorAvailable(), dailyExhausted: await quotaRead.promise });
   const promise = readQuotaStatus(key);
-  quotaRead = { key, promise };
+  const read = { key, promise };
+  quotaRead = read;
   try { return json({ available: advisorAvailable(), dailyExhausted: await promise }); }
-  finally { if (quotaRead?.promise === promise) quotaRead = undefined; }
+  finally { if (quotaRead === read) quotaRead = undefined; }
 }
 
 async function readQuotaStatus(key: string) {

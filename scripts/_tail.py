@@ -1,1 +1,6 @@
-import io,sys;sys.stdout=io.TextIOWrapper(sys.stdout.buffer,encoding='utf-8',errors='replace');print(open('docs/agent/RUNLOG.md',encoding='utf-8').read()[-700:])  
+import io
+import sys
+from pathlib import Path
+
+sys.stdout = io.TextIOWrapper(sys.stdout.buffer, encoding='utf-8', errors='replace')
+print(Path('docs/agent/RUNLOG.md').read_text(encoding='utf-8')[-700:])

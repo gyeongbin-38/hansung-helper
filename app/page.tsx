@@ -656,7 +656,7 @@ export default function App() {
       />
       <ToastStack toasts={toasts} onClose={dismissToast} />
       <InstallHint />
-      {ready && !account && !data.consent && (
+      {!account && !data.consent && (
         <CookieBanner
           onConfirm={() => persist({ ...data, consent: true }, '')}
         />

@@ -26,7 +26,7 @@ export function SemesterPlan({
   go: (route: string) => void;
   semester?: string;
   catalog: Catalog | null;
-  persist?: (draft: Data, msg?: string) => Promise<boolean>;
+  persist: (draft: Data, msg?: string) => Promise<boolean>;
   notify?: (msg: string) => void;
 }) {
   const credits = planned.reduce((n, s) => n + s.credits, 0);
@@ -95,13 +95,13 @@ export function SemesterPlan({
   };
   // 지난 학기에 남은 위시를 한 번에 비운다 — 옮길 수 있는 건 '옮기기'로 먼저 살린다
   const clearPastWishes = () => {
-    if (!persist || !semester) return;
+    if (!semester) return;
     const list = { ...data.semesterWishes };
     delete list[semester];
     void persist({ ...data, semesterWishes: list }, '지난 학기에 담아둔 과목을 비웠어요');
   };
   const removeWish = (w: (typeof wishes)[number]) => {
-    if (!persist || !semester) return;
+    if (!semester) return;
     const list = { ...data.semesterWishes };
     const next = wishes.filter((x) => x.code !== w.code);
     if (next.length) list[semester] = next;
@@ -110,7 +110,7 @@ export function SemesterPlan({
   };
   // 담아둔 학기가 개설 패턴과 어긋날 때 — 맞는 학기로 한 번에 옮긴다
   const moveWish = (w: (typeof wishes)[number], target: string) => {
-    if (!persist || !semester) return;
+    if (!semester) return;
     const list = { ...data.semesterWishes };
     const next = wishes.filter((x) => x.code !== w.code);
     if (next.length) list[semester] = next;
@@ -120,7 +120,7 @@ export function SemesterPlan({
   };
   // 자유 담기 — 과목명·코드·'이름 (코드)' 형태로 고르거나 필수 칩으로 바로 담는다
   const addWish = (direct?: { code: string; name: string; credits: number }) => {
-    if (!persist || !semester) return;
+    if (!semester) return;
     const pick = direct ?? pickCourseCandidate(wishCandidates, addQuery);
     if (!pick) {
       notify?.('일치하는 과목을 찾지 못했어요. 목록에서 골라 주세요.');
@@ -191,7 +191,7 @@ export function SemesterPlan({
   const moveableCount = wishRows.filter((r) => r.moveTarget).length;
   // 개설 패턴과 어긋난 위시 전부를 맞는 학기로 한 번에 옮긴다
   const moveAllWishes = () => {
-    if (!persist || !semester) return;
+    if (!semester) return;
     const list = { ...data.semesterWishes };
     let rest = [...(list[semester] ?? [])];
     for (const { w, moveTarget } of wishRows) {
@@ -283,7 +283,7 @@ export function SemesterPlan({
           {isPast && !!wishes.length && (
             <p className="meta plan-wish-status">
               지난 학기에 담아둔 과목이에요
-              {!!persist && <> · <button type="button" className="track-wish-move" onClick={clearPastWishes}>모두 비우기</button></>}
+              {" · "}<button type="button" className="track-wish-move" onClick={clearPastWishes}>모두 비우기</button>
             </p>
           )}
           {wishRows.map(({ w, done, secs, hint, moveTarget }) => {

@@ -2,7 +2,8 @@ import json
 import sys
 import io
 sys.stdout = io.TextIOWrapper(sys.stdout.buffer, encoding='utf-8', errors='replace')
-d = json.load(open('lib/data/dept-rules.json', encoding='utf-8'))
+with open('lib/data/dept-rules.json', encoding='utf-8') as fp:
+    d = json.load(fp)
 for x in d['items']:
     yt = x.get('yearTable')
     if yt:
