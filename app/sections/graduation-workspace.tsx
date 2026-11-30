@@ -6,10 +6,10 @@ import {
 } from 'lucide-react';
 import { Graduation } from './graduation';
 import { GraduationTrack } from './graduation-track';
-import { deptPoolOf, useDeptRules, useNow, useSchedule } from './catalog';
+import { useDeptRules, useNow, useSchedule } from './catalog';
 import { AdmissionQuickPick, GraduationMetricDetails, ResultBadge } from './graduation-detail';
 import { SchoolRequirementTables } from './graduation-school-requirements';
-import { gradGroup, type CourseSection } from '@/lib/data/catalog';
+import { deptPoolOf, gradGroup, type CourseSection } from '@/lib/data/catalog';
 import { GRADE_POINTS } from '@/lib/data/curriculum';
 import { applyAudit, evaluate, evaluateGpa, formatSemesterLabel, generalEducationReference, graduationOutlook, normalizeSemesterLabel, requirementQuantityName, semesterIndex, type AdmissionType, type RuleResult } from '@/lib/data/graduation';
 import { mergeCompleted, mergeFailedCourses, resolveEarnedCredits } from '@/lib/data/info';

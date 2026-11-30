@@ -9,6 +9,11 @@ import {
   yearLabel,
   slotsLabel,
   sourceDurationLabel,
+  catGroup,
+  catMatch,
+  slotDayBandMatch,
+  deptMatches,
+  deptPoolOf,
 } from '../lib/data/catalog.ts';
 
 const catalog = JSON.parse(
@@ -89,4 +94,86 @@ test('학년, 원자료 시간 표기, 강의실을 구분한다', () => {
   assert.equal(sourceDurationLabel({ room: '온라인강좌', online: true }), '');
   assert.equal(slotsLabel({ online: false, slots: [] }), '시간 미정');
   assert.equal(roomLabel({ room: '온라인강좌 / 상상파크 AI실습실', online: true }), '상상파크 AI실습실');
+});
+
+test('catGroup은 넓은 카테고리 그룹으로 매핑한다', () => {
+  assert.equal(catGroup({ category: '전필' }), '전필');
+  assert.equal(catGroup({ category: '전선' }), '전선');
+  assert.equal(catGroup({ category: 'MD전선' }), '전선');
+  assert.equal(catGroup({ category: '전기' }), '전기');
+  assert.equal(catGroup({ category: '교양' }), '교양·일반');
+  assert.equal(catGroup({ category: '복전선' }), '교양·일반');
+  assert.equal(catGroup({ category: '일선' }), '교양·일반');
+});
+
+test('catMatch는 전체 통과·기타는 그룹 밖·나머지는 그룹 일치', () => {
+  const major = { category: '전필' };
+  const liberal = { category: '교양' };
+  const foundation = { category: '전기' };
+  const doubleMajor = { category: '복전선' };
+  assert.equal(catMatch(major, '전체'), true);
+  assert.equal(catMatch(liberal, '전체'), true);
+  assert.equal(catMatch(major, '전필'), true);
+  assert.equal(catMatch(major, '전선'), false);
+  assert.equal(catMatch(liberal, '교양·일반'), true);
+  assert.equal(catMatch(major, '기타'), false);
+  assert.equal(catMatch(liberal, '기타'), false);
+  // 현재 의미론 문서화: catGroup이 전필/전선/전기/교양·일반 4종뿐이라
+  // '기타' 필터에 걸리는 것은 사실상 '전기'(전공기초)뿐이다. 복전선 같은
+  // 비주류 이수구분은 catGroup에서 교양·일반으로 묶여 기타에 걸리지 않는다.
+  assert.equal(catMatch(foundation, '기타'), true);
+  assert.equal(catMatch(doubleMajor, '기타'), false);
+  assert.equal(catMatch(doubleMajor, '교양·일반'), true);
+});
+
+test('slotDayBandMatch는 요일·시간대 경계를 정확히 나눈다', () => {
+  const morning = { slots: [{ d: 1, s: 600, e: 690 }] }; // 10:00
+  const noonEdge = { slots: [{ d: 1, s: 720, e: 800 }] }; // 12:00 정각
+  const eveningEdge = { slots: [{ d: 2, s: 1080, e: 1170 }] }; // 18:00 정각
+  const lateAfternoon = { slots: [{ d: 2, s: 1079, e: 1170 }] };
+  const untimed = { slots: [] };
+
+  // 둘 다 미지정이면 슬롯 없어도 통과
+  assert.equal(slotDayBandMatch(untimed, '', '전체'), true);
+  // 필터 지정 시 슬롯 없으면 불통과
+  assert.equal(slotDayBandMatch(untimed, '1', '전체'), false);
+  assert.equal(slotDayBandMatch(untimed, '', '오전'), false);
+
+  // 요일 매칭
+  assert.equal(slotDayBandMatch(morning, '1', '전체'), true);
+  assert.equal(slotDayBandMatch(morning, '2', '전체'), false);
+
+  // 시간대 경계 — 오전 <720, 오후 720~1079, 저녁 ≥1080
+  assert.equal(slotDayBandMatch(morning, '', '오전'), true);
+  assert.equal(slotDayBandMatch(morning, '', '오후'), false);
+  assert.equal(slotDayBandMatch(noonEdge, '', '오전'), false);
+  assert.equal(slotDayBandMatch(noonEdge, '', '오후'), true);
+  assert.equal(slotDayBandMatch(lateAfternoon, '', '오후'), true);
+  assert.equal(slotDayBandMatch(lateAfternoon, '', '저녁'), false);
+  assert.equal(slotDayBandMatch(eveningEdge, '', '오후'), false);
+  assert.equal(slotDayBandMatch(eveningEdge, '', '저녁'), true);
+
+  // 요일+시간대 결합 — 둘 다 만족해야
+  assert.equal(slotDayBandMatch(morning, '1', '오전'), true);
+  assert.equal(slotDayBandMatch(morning, '2', '오전'), false);
+  assert.equal(slotDayBandMatch(morning, '1', '오후'), false);
+});
+
+test('deptMatches는 공백 무시 부분문자열 양방향 매칭', () => {
+  assert.equal(deptMatches('컴퓨터공학부', '컴퓨터 공학부'), true);
+  assert.equal(deptMatches('IT응용시스템공학과', 'IT응용'), true);
+  assert.equal(deptMatches('IT응용', 'IT응용시스템공학과'), true);
+  assert.equal(deptMatches('국어국문전공', '영어영문학부'), false);
+  assert.equal(deptMatches('', '컴퓨터공학부'), false);
+  // 빈 필터 문자열은 includes('')가 항상 참이라 매칭됨 — 현재 의미론 문서화.
+  // timetable-recommendations의 동명 함수(양쪽 비어 있으면 불일치)와 다른 축이다.
+  assert.equal(deptMatches('컴퓨터공학부', ''), true);
+});
+
+test('deptPoolOf는 확정·후보·실패를 구분한다', () => {
+  const depts = ['IT응용시스템공학과', '모바일소프트웨어트랙', '빅데이터트랙', '영어영문학부'];
+  assert.deepEqual(deptPoolOf('IT응용시스템공학과', depts), ['IT응용시스템공학과']);
+  assert.deepEqual(deptPoolOf('컴퓨터공학부', depts), ['IT응용시스템공학과', '모바일소프트웨어트랙', '빅데이터트랙']);
+  assert.equal(deptPoolOf('존재하지않는학과', depts), null);
+  assert.equal(deptPoolOf('', depts), null);
 });
