@@ -1,0 +1,528 @@
+/* Base structural layer for the learning surfaces — imported before every
+   other learning stylesheet. The per-feature visual layers build on these
+   rules; keep cascade order stable. Use var(--nt-*) tokens only. */
+
+/* 에디토리얼 언더라인 탭 — 채운 세그먼트 대신 얇은 인디케이터 */
+
+/* button row used by detail pages and dialogs */
+
+/* ---------- activities ---------- */
+
+.activity-cover {
+  position: relative;
+  aspect-ratio: 16 / 9;
+  overflow: hidden;
+  background: var(--nt-surface);
+}
+
+.activity-cover img {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+  object-position: center;
+}
+
+.activity-cover-empty {
+  display: grid;
+  place-content: center;
+  justify-items: center;
+  gap: 8px;
+  width: 100%;
+  height: 100%;
+  color: var(--nt-slate);
+}
+
+.activity-cover-empty svg {
+  color: var(--nt-primary);
+}
+
+.activity-cover-empty span {
+  font-size: 13px;
+  font-weight: 600;
+}
+
+/* ---------- timetable scenario slots ---------- */
+
+.plan-comparison summary {
+  cursor: pointer;
+  font-weight: 600;
+  line-height: 1.5;
+}
+
+.plan-comparison summary .meta {
+  margin-left: 8px;
+  font-weight: 400;
+}
+
+.plan-comparison[open] summary {
+  margin-bottom: 18px;
+}
+
+@media (max-width: 480px) {
+  .plan-slots {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}
+
+.builder-cols > * {
+  min-width: 0;
+}
+
+.builder-filters > select,
+.builder-filters > .tabs,
+.builder-filters > .cat-search {
+  width: 100%;
+  min-width: 0;
+  max-width: 100%;
+}
+
+.builder-filters > .tabs {
+  overflow: visible;
+}
+
+.builder-filters > .tabs button {
+  padding-inline: 7px;
+}
+
+.cat-row.can-drag {
+  cursor: grab;
+  touch-action: pan-y;
+}
+
+.cat-row.can-drag:active {
+  cursor: grabbing;
+}
+
+.builder-drag-help {
+  margin: 0;
+  line-height: 1.45;
+}
+
+.timetable-scroll-hint {
+  display: none;
+}
+
+.tt-day-nav {
+  display: none;
+  position: sticky;
+  left: 0;
+  z-index: 3;
+  justify-content: space-around;
+  gap: 4px;
+  padding: 8px;
+  background: var(--nt-canvas);
+  border-bottom: 1px solid var(--nt-hairline);
+}
+
+.tt-day-nav button {
+  flex: 1;
+  min-width: 32px;
+  min-height: 40px;
+  border-radius: var(--nt-r-sm);
+  color: var(--nt-primary);
+  background: var(--nt-surface);
+}
+
+.tt-undo {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 10px;
+  padding: 12px;
+  border: 1px solid var(--nt-hairline);
+  border-radius: var(--nt-r-md);
+  background: var(--nt-surface);
+  font-size: 14px;
+}
+
+.tt-undo > span {
+  flex: 1 1 180px;
+}
+
+.tt-head > span {
+  position: sticky;
+  left: 0;
+  background: var(--nt-canvas);
+  z-index: 3;
+}
+
+.tt-body.drop-ready {
+  box-shadow: inset 0 0 0 2px var(--nt-primary);
+}
+
+.tt-block-select {
+  display: block;
+  width: 100%;
+  height: 100%;
+  padding: 5px 8px;
+  overflow: hidden;
+  text-align: left;
+  color: inherit;
+  cursor: grab;
+  touch-action: none;
+}
+
+.tt-block-remove {
+  position: absolute;
+  top: 2px;
+  right: 2px;
+  display: grid;
+  place-items: center;
+  width: 24px;
+  height: 24px;
+  padding: 0;
+  border-radius: 50%;
+  background: var(--nt-canvas);
+  color: var(--nt-ink);
+  opacity: 0;
+  pointer-events: none;
+}
+
+.tt-block:hover .tt-block-remove,
+.tt-block:focus-within .tt-block-remove,
+.tt-block.selected .tt-block-remove {
+  opacity: 1;
+  pointer-events: auto;
+}
+
+.tt-preview {
+  position: absolute;
+  left: 4px;
+  right: 4px;
+  z-index: 2;
+  padding: 4px 6px;
+  overflow: hidden;
+  border: 2px dashed var(--nt-primary);
+  border-radius: var(--nt-r-sm);
+  background: var(--nt-tint-sky);
+  color: var(--nt-ink);
+  font-size: 12px;
+  pointer-events: none;
+}
+
+.tt-preview.blocked {
+  border-color: var(--nt-pink-deep);
+  background: var(--nt-tint-rose);
+}
+
+.tt-preview b,
+.tt-preview small {
+  display: block;
+  line-height: 1.3;
+}
+
+.rec-constraints {
+  display: grid;
+  gap: 10px;
+  margin: 14px 0 10px;
+  padding: 12px;
+  border: 1px solid var(--nt-hairline);
+  border-radius: var(--nt-r-md);
+  background: var(--nt-surface);
+}
+
+.rec-constraints legend {
+  padding: 0 4px;
+  font-size: 13px;
+  font-weight: 650;
+}
+
+.rec-credit-limit,
+.rec-condition-foot {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+}
+
+.rec-condition-label {
+  flex-shrink: 0;
+  font-size: 12px;
+  font-weight: 600;
+  color: var(--nt-slate);
+}
+
+.rec-day-buttons {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: flex-end;
+  gap: 4px;
+}
+
+.rec-day-buttons button {
+  width: 28px;
+  height: 28px;
+  border: 1px solid var(--nt-hairline-strong);
+  border-radius: 50%;
+  background: var(--nt-canvas);
+  color: var(--nt-slate);
+  font-size: 12px;
+}
+
+.rec-day-buttons button.active {
+  border-color: var(--nt-purple);
+  background: var(--nt-purple);
+  color: var(--nt-on-primary);
+}
+
+.rec-day-buttons button:focus-visible,
+.rec-credit-input input:focus-visible {
+  outline: 2px solid var(--nt-purple);
+  outline-offset: 2px;
+}
+
+.rec-credit-input {
+  display: flex;
+  align-items: center;
+  gap: 5px;
+  font-size: 12px;
+  color: var(--nt-slate);
+}
+
+.rec-credit-input input {
+  width: 74px;
+  height: 32px;
+  padding: 0 8px;
+  border: 1px solid var(--nt-hairline-strong);
+  border-radius: var(--nt-r-sm);
+  background: var(--nt-canvas);
+  font: inherit;
+}
+
+.rec-credit-input input[aria-invalid='true'] {
+  border-color: var(--nt-error);
+}
+
+.rec-constraints .meta {
+  margin: 0;
+  font-size: 11px;
+}
+
+.rec-constraints .meta.error {
+  color: var(--nt-error);
+}
+
+.rec-condition-foot {
+  align-items: flex-start;
+}
+
+.rec-condition-foot .link {
+  flex-shrink: 0;
+  font-size: 12px;
+}
+
+.rec-unknown-note {
+  margin: 10px 0 4px;
+  padding: 9px 10px;
+  border-radius: var(--nt-r-sm);
+  background: var(--nt-tint-yellow);
+  color: var(--nt-orange-deep);
+  font-size: 12px;
+  line-height: 1.45;
+}
+
+@media (max-width: 767px) {
+  .builder-cols {
+    grid-template-columns: minmax(0, 1fr);
+  }
+  .builder-list {
+    max-height: 320px;
+    min-width: 0;
+  }
+  .builder-grid {
+    min-width: 0;
+    max-width: 100%;
+  }
+  .builder-grid .tt-head,
+  .builder-grid .tt-body {
+    min-width: 620px;
+  }
+  .timetable-scroll-hint {
+    display: block;
+    position: sticky;
+    left: 0;
+    margin: 0;
+    padding: 9px 12px;
+    background: var(--nt-surface);
+  }
+  .tt-empty {
+    right: auto;
+    width: 200px;
+  }
+  .rec-credit-limit {
+    align-items: flex-start;
+    flex-direction: column;
+  }
+  .rec-day-buttons {
+    justify-content: flex-start;
+  }
+}
+
+/* ---------- pastel task rows: 항목 유형별 구분 ---------- */
+
+/* tint를 흰색으로 45% 완화 — 유형 구분은 남기고 면적 소음을 줄인다 */
+
+@media (max-width: 767px) {
+  .band-main > div {
+    min-width: 0;
+    overflow-wrap: anywhere;
+  }
+  .band-metrics > div {
+    min-width: 0;
+    max-width: 100%;
+    overflow-wrap: anywhere;
+  }
+  .band-metrics > div + div {
+    margin-left: 0;
+    padding-left: 12px;
+  }
+  .band-metrics .badge {
+    display: table;
+    max-width: 100%;
+    white-space: normal;
+  }
+}
+
+/* ---------- 학사 캘린더 — 월 그리드 + 선택일 agenda ---------- */
+
+@container (max-width: 1250px) {
+  .builder-filters.sub {
+    flex-direction: row;
+  }
+}
+
+@container (max-width: 850px) {
+  .tt-day-nav {
+    display: flex;
+  }
+  .builder-list {
+    max-height: 520px;
+  }
+}
+
+.cal-main {
+  min-width: 0;
+}
+
+.cal-mobile-summary {
+  display: none;
+}
+
+@media (max-width: 900px) {
+  .cal-main {
+    min-width: 0;
+  }
+  .cal-grid, .cal-weekdays {
+    grid-template-columns: repeat(7, minmax(0, 1fr));
+  }
+}
+
+@media (max-width: 640px) {
+  .cal-heading {
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 6px;
+  }
+  .cal-heading h2 {
+    margin-bottom: 0;
+    white-space: nowrap;
+  }
+  .cal-head-actions {
+    width: 100%;
+    justify-content: flex-start;
+    gap: 8px 14px;
+  }
+  .cal-head-actions .link {
+    min-height: 40px;
+  }
+  .cal-nav {
+    display: grid;
+    grid-template-columns: 40px minmax(0, 1fr) 40px auto;
+    gap: 4px;
+  }
+  .cal-nav .icon {
+    width: 40px;
+    min-height: 40px;
+  }
+  .cal-ym {
+    min-width: 0;
+    font-size: 17px;
+  }
+  .cal-today {
+    margin-left: 2px;
+    min-height: 40px;
+    padding-inline: 6px;
+  }
+  .cal-weekdays {
+    font-size: 12px;
+    padding-bottom: 6px;
+  }
+  .cal-mobile-summary b {
+    font-size: 10px;
+    font-weight: 600;
+    font-variant-numeric: tabular-nums;
+  }
+  .cal-mobile-dots {
+    display: flex;
+    gap: 2px;
+  }
+  .cal-mobile-dots i {
+    display: block;
+    width: 5px;
+    height: 5px;
+    border-radius: 50%;
+    background: var(--nt-primary);
+  }
+  .cal-mobile-dots i.lms {
+    background: var(--nt-pink-deep);
+  }
+  .cal-mobile-dots i.personal {
+    background: var(--nt-green-deep);
+  }
+  .cal-side {
+    padding-top: 18px;
+  }
+  .cal-side-date {
+    flex-wrap: wrap;
+    font-size: 17px;
+  }
+  .cal-agenda {
+    max-height: none;
+    overflow: visible;
+  }
+  .cal-agenda-row {
+    min-height: 48px;
+    align-items: center;
+  }
+  .cal-agenda-row b,
+  .cal-agenda-row .title-link {
+    font-size: 14px;
+    line-height: 20px;
+  }
+  .cal-agenda-row .icon {
+    flex: 0 0 40px;
+    width: 40px;
+    min-height: 40px;
+  }
+  .cal-quick {
+    align-items: stretch;
+  }
+  .cal-quick input {
+    min-height: 44px;
+  }
+  .cal-quick .primary {
+    min-width: 44px;
+    min-height: 44px;
+    justify-content: center;
+  }
+  .cal-preview {
+    line-height: 18px;
+    overflow-wrap: anywhere;
+  }
+  .cal-preview .link {
+    display: inline-flex;
+    min-height: 40px;
+    align-items: center;
+  }
+}

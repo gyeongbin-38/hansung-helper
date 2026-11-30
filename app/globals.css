@@ -3,7 +3,13 @@
 @import './styles/shell.css';
 @import './styles/auth.css';
 @import './styles/home.css';
+@import './styles/learning-base.css';
+@import './styles/activities.css';
+@import './styles/courses.css';
+@import './styles/timetable.css';
+@import './styles/cosmos.css';
 @import './styles/learning.css';
+@import './styles/calendar.css';
 @import './styles/progress.css';
 @import './styles/graduation.css';
 @import './styles/activity-assistant.css';

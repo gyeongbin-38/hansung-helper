@@ -1,0 +1,193 @@
+/* Courses catalog, LMS catalog-match warning, subject-match correction.
+   Use var(--nt-*) tokens only. */
+
+
+/* ---------- courses ---------- */
+
+.course {
+  display: flex;
+  flex-direction: column;
+}
+
+.course-head {
+  align-items: flex-start;
+}
+
+.course-mark {
+  display: grid;
+  place-items: center;
+  width: 40px;
+  height: 40px;
+  border-radius: var(--nt-r-md);
+  flex-shrink: 0;
+}
+
+.cm0 {
+  background: var(--nt-tint-lavender);
+  color: var(--nt-purple-800);
+}
+
+.cm1 {
+  background: var(--nt-tint-sky);
+  color: var(--nt-link-pressed);
+}
+
+.cm2 {
+  background: var(--nt-tint-mint);
+  color: var(--nt-teal-deep);
+}
+
+.cm3 {
+  background: var(--nt-tint-peach);
+  color: var(--nt-orange-deep);
+}
+
+.cm4 {
+  background: var(--nt-tint-rose);
+  color: var(--nt-pink-deep);
+}
+
+.course-badges {
+  display: flex;
+  gap: 6px;
+  flex-wrap: wrap;
+  justify-content: flex-end;
+}
+
+.course h3 {
+  margin-top: 16px;
+  font-size: 17px;
+  line-height: 1.45;
+}
+
+.course p {
+  font-size: 14px;
+  margin: 8px 0 14px;
+}
+
+.course > small {
+  display: block;
+  margin-top: auto;
+}
+
+.course-facts {
+  display: grid;
+  gap: 5px;
+  margin: 0;
+  font-size: 13px;
+}
+
+.course-facts div {
+  display: grid;
+  grid-template-columns: 100px minmax(0, 1fr);
+  gap: 8px;
+}
+
+.course-facts dt {
+  color: var(--nt-slate);
+}
+
+.course-facts dd {
+  margin: 0;
+  overflow-wrap: anywhere;
+}
+
+.course .full {
+  margin-top: 16px;
+}
+
+/* ---------- 과목 매칭 보정 ---------- */
+
+.matchfix-list {
+  display: grid;
+  gap: 6px;
+  margin-top: 10px;
+}
+
+.matchfix-course {
+  border-top: 1px dashed var(--nt-hairline);
+  padding-top: 8px;
+}
+
+.matchfix-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+}
+
+.matchfix-row > div {
+  min-width: 0;
+  display: grid;
+  gap: 2px;
+}
+
+.matchfix-row b {
+  font-size: 14px;
+}
+
+.matchfix-row small {
+  color: var(--nt-stone);
+}
+
+.matchfix-cands {
+  display: grid;
+  gap: 4px;
+  margin: 8px 0 4px;
+  padding-left: 10px;
+  border-left: 2px solid var(--nt-hairline);
+}
+
+.matchfix-cands label {
+  display: grid;
+  gap: 4px;
+}
+
+.matchfix-cands input {
+  width: 100%;
+}
+
+.matchfix-cand {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  text-align: left;
+  padding: 8px 10px;
+  border-radius: var(--nt-r-md);
+  border: 1px solid var(--nt-hairline);
+  background: transparent;
+}
+
+.matchfix-cand:hover {
+  background: var(--nt-surface);
+}
+
+.matchfix-cand b {
+  font-size: 13px;
+}
+
+.matchfix-cand small {
+  color: var(--nt-stone);
+}
+
+.matchfix-why {
+  display: flex;
+  gap: 4px;
+  flex-wrap: wrap;
+  flex-shrink: 0;
+}
+
+.matchfix-done {
+  margin-top: 10px;
+}
+
+.matchfix-done > summary {
+  cursor: pointer;
+  font-size: 13px;
+  color: var(--nt-stone);
+}
+
+.matchfix-done .matchfix-row {
+  padding: 6px 0;
+}
