@@ -1,5 +1,6 @@
 import json
-d = json.load(open('lms-data.json', encoding='utf-8'))
+with open('lms-data.json', encoding='utf-8') as fp:
+    d = json.load(fp)
 print('source:', d.get('source'), '| fetchedAt:', d.get('fetchedAt'))
 print('courses:', len(d.get('courses', [])))
 for c in d.get('courses', []):

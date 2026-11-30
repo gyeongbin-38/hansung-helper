@@ -139,9 +139,8 @@ function isEmpty(value: unknown) {
     value === '' ||
     (Array.isArray(value) && value.length === 0) ||
     (typeof value === 'object' &&
-      value !== null &&
       !Array.isArray(value) &&
-      Object.keys(value).length === 0)
+      Object.keys(value as object).length === 0)
   );
 }
 

@@ -15,7 +15,8 @@ ACCOUNT = os.environ.get('CLOUDFLARE_ACCOUNT_ID', '')
 if not re.fullmatch(r'[0-9a-fA-F]{32}', ACCOUNT):
     raise SystemExit('set CLOUDFLARE_ACCOUNT_ID in the environment')
 
-toml = open(CFG, encoding='utf-8').read()
+with open(CFG, encoding='utf-8') as fp:
+    toml = fp.read()
 token = re.search(r'oauth_token\s*=\s*"([^"]+)"', toml).group(1)
 
 def api(method, path, body=None):

@@ -324,7 +324,7 @@ export function useSessionData({
     clearExtensionCache();
     allowExtensionImport.current = false;
     setDemo(true);
-    let demoData = empty;
+    let demoData: Data;
     try {
       demoData = parseDemoData(localStorage.getItem(DEMO_STORAGE_KEY)) ?? empty;
     } catch {

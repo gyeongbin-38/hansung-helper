@@ -78,3 +78,7 @@ lms-data.json
 *.keystore
 *.jks
 key.properties
+
+# Python 바이트코드 캐시
+__pycache__/
+*.pyc

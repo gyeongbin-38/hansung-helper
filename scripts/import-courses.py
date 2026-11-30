@@ -19,8 +19,41 @@ from datetime import datetime, timezone
 SRC = r'data/source/hansung_all_departments_2026_2_exact_times.xlsx'
 
 DAY = {'월요일': 0, '화요일': 1, '수요일': 2, '목요일': 3, '금요일': 4, '토요일': 5, '일요일': 6}
-# tokens inside 강의실및교시 that encode schedule, not location
-TIME_TOKEN = re.compile(r'^([월화수목금토일]|[월화수목금토일]?\d+M?[-~]\d+M?|\d+시간|[,;/])+$')
+# tokens inside 강의실및교시 that encode schedule, not location.
+# 원래 정규식 ^([요일]|[요일]?\d+M?[-~]\d+M?|\d+시간|[,;/])+$ 는 백트래킹 시
+# 지수 폭발(ReDoS)하므로 동일 언어를 인정하는 선형 타일링 검사로 대체한다.
+_RANGE = re.compile(r'[월화수목금토일]?\d+M?[-~]\d+M?')
+_HOURS = re.compile(r'\d+시간')
+_DAYS = '월화수목금토일'
+_SEPS = ',;/'
+
+
+def is_time_token(tok):
+    """토큰 전체가 시간 인코딩 조각(요일·시간대·시간수·구분자)으로만 구성됐는지.
+
+    정규식 ^(alt)+$ 와 동치: dp[i] = tok[i:]가 조각들로 완전 분할 가능한가.
+    """
+    n = len(tok)
+    if n == 0:
+        return False
+    dp = [False] * (n + 1)
+    dp[n] = True
+    for i in range(n - 1, -1, -1):
+        # 탐욕 매칭은 짧은 조각 분할을 놓칠 수 있으니 모든 끝 위치를 시도한다
+        for j in range(i + 1, n + 1):
+            if not dp[j]:
+                continue
+            piece = tok[i:j]
+            if (
+                (len(piece) == 1 and piece in _DAYS + _SEPS)
+                or _RANGE.fullmatch(piece)
+                or _HOURS.fullmatch(piece)
+            ):
+                dp[i] = True
+                break
+    return dp[0]
+
+
 DEPT_PREFIX = re.compile(r'^\[[A-Z0-9]+\]\s*')
 
 
@@ -40,7 +73,7 @@ def room_of(raw):
     kept = []
     for tok in re.split(r'[\s]+', str(raw).strip()):
         t = tok.rstrip(',;')
-        if not t or TIME_TOKEN.match(t):
+        if not t or is_time_token(t):
             continue
         # drop trailing schedule fragment like '화4~4M,금5~6M'
         kept.append(re.sub(r'[월화수목금토일]\d.*$', '', t))
@@ -135,4 +168,4 @@ def main():
 
 
 if __name__ == '__main__':
-    sys.exit(main())
+    main()

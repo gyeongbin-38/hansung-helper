@@ -38,7 +38,8 @@ for f in files:
     if ext not in TEXT_EXT:
         continue
     try:
-        txt = open(f, encoding='utf-8', errors='replace').read()
+        with open(f, encoding='utf-8', errors='replace') as fp:
+            txt = fp.read()
     except OSError:
         continue
     for name, pat in PATTERNS:
@@ -67,5 +68,6 @@ for f in files:
 print('\n[3] files >1MB:', big or 'NONE')
 
 # 4) gitignore covers env?
-gi = open('.gitignore', encoding='utf-8').read()
+with open('.gitignore', encoding='utf-8') as fp:
+    gi = fp.read()
 print('\n[4] .env in .gitignore:', '.env' in gi)
