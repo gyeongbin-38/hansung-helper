@@ -1,6 +1,6 @@
 'use client';
 import { useState } from 'react';
-import { ArrowRight, Check, ArrowLeft, Eye, EyeOff } from 'lucide-react';
+import { ArrowRight, Check, ArrowLeft, Eye, EyeOff, ShieldCheck } from 'lucide-react';
 import { Logo } from './logo';
 import type { SchoolSnapshot } from '@/lib/server/school';
 import { apiData, apiFetch, ApiRequestError } from '@/lib/data/api';
@@ -56,7 +56,7 @@ function AuthIntro({ compactOnMobile = false }: { compactOnMobile?: boolean }) {
         <span className="auth-brand-mark">
           <Logo size={52} />
         </span>
-        <span>학사부기</span>
+        <span>졸업부기</span>
       </div>
       <div className="auth-intro-copy">
         <h1>
@@ -68,17 +68,9 @@ function AuthIntro({ compactOnMobile = false }: { compactOnMobile?: boolean }) {
           졸업 요건, 수업 일정, 학사 정보를{' '}
           <br />한 번에 관리할 수 있는{' '}
           <br />
-          한성대학교 학생 지원 서비스입니다.
+          한성대학교 학생을 위한 비공식 학사 도우미입니다.
         </p>
       </div>
-      {/* eslint-disable-next-line next/no-img-element -- bundled decorative asset; next/image is unavailable */}
-      <img
-        className="auth-owl"
-        src="/illustrations/academic-owl.png"
-        alt=""
-        width="329"
-        height="193"
-      />
     </aside>
   );
 }
@@ -123,13 +115,10 @@ export function SignIn({
           나에게 맞는 다음 학기를 준비하세요.
         </p>
         <div className="auth-security" role="note" aria-label="보안 안내">
-          {/* eslint-disable-next-line next/no-img-element -- bundled mascot asset; next/image is unavailable */}
-          <img
-            className="auth-security-owl"
-            src="/hsu-mascot.png"
-            alt=""
-            width="52"
-            height="74"
+          <ShieldCheck
+            className="auth-security-icon"
+            size={30}
+            aria-hidden="true"
           />
           <div className="auth-security-copy">
             <strong>
@@ -369,7 +358,7 @@ export function Onboarding({
         onClick={onReturnToLogin}
         disabled={busy}
       >
-        <Logo /> 한성 학사 도우미
+        <Logo /> 졸업부기
       </button>
       <section className="auth-panel">
         <progress
@@ -421,7 +410,7 @@ export function Onboarding({
                 name="name"
                 required
                 maxLength={30}
-                defaultValue={draft.name === '한성인' ? '' : draft.name}
+                defaultValue={draft.name === '김부기' || draft.name === '한성인' ? '' : draft.name}
                 placeholder="이름 또는 별명"
                 disabled={busy}
               />

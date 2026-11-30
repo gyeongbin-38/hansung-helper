@@ -210,7 +210,7 @@ const np = await load('lib/server/native-push.ts', {
 });
 assert.equal(np.nativePushCredentials({}), null, 'no env → credentials null');
 const apnsOnly = np.nativePushCredentials({ APNS_KEY_ID: 'k', APNS_TEAM_ID: 't', APNS_KEY: 'x' });
-assert.equal(apnsOnly.apns.topic, 'dev.gyeongbin38.hansunghelper', 'topic defaults to bundle id');
+assert.equal(apnsOnly.apns.topic, 'dev.gyeongbin38.jolupbugi', 'topic defaults to bundle id');
 assert.equal(apnsOnly.apns.sandbox, false);
 assert.equal(apnsOnly.fcm, null);
 const brokenFcm = np.nativePushCredentials({ FCM_SERVICE_ACCOUNT: '{broken' });

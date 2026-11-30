@@ -142,8 +142,6 @@ export function SchoolConnection({ signedIn, onAccount, onSignIn, pending = fals
           {!status && <button type="button" className="link" disabled={busy} onClick={() => { setError(''); setChecked(value => value + 1); }}>상태 다시 확인</button>}
         </div>}
       {queue && <output className="collect-queue-card" aria-live="polite">
-        {/* eslint-disable-next-line next/no-img-element -- reuse the bundled service mascot */}
-        <img src="/illustrations/academic-owl.png" alt="" className="collect-queue-owl" />
         <div>
           <b>{queue.status === 'running' ? '학교에서 정보를 가져오고 있어요'
             : queue.position <= 1 ? '곧 수집을 시작해요'

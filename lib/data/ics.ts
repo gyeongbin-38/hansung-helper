@@ -142,7 +142,7 @@ export function buildIcs(input: {
     'VERSION:2.0',
     'PRODID:-//hansung-helper//academic calendar//KO',
     'CALSCALE:GREGORIAN',
-    'X-WR-CALNAME:한성 학사 도우미',
+    'X-WR-CALNAME:졸업부기',
     ...events.flat(),
     'END:VCALENDAR',
   ];

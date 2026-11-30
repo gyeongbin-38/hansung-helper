@@ -1,7 +1,7 @@
 /* oxlint-disable next/no-html-link-for-pages -- 정적 문서 페이지의 일반 앵커 */
 export const metadata = {
-  title: '이용약관 | 한성 학사 도우미',
-  description: '한성 학사 도우미 서비스 이용 조건과 커뮤니티 규칙 안내',
+  title: '이용약관 | 졸업부기',
+  description: '졸업부기 서비스 이용 조건과 커뮤니티 규칙 안내',
 };
 
 const updated = '2026-11-21';
@@ -10,7 +10,7 @@ export default function TermsPage() {
   return (
     <main className="privacy-doc">
       <h1>이용약관</h1>
-      <p className="privacy-meta">시행일 {updated} · 한성 학사 도우미(비공식 학생 프로젝트)</p>
+      <p className="privacy-meta">시행일 {updated} · 졸업부기(비공식 학생 프로젝트)</p>
 
       <p>
         이 서비스는 한성대학교 학생을 위한 비공식 학사 도우미로, 학교가

@@ -51,17 +51,7 @@
   cursor: wait;
   opacity: 0.58;
 }
-.survey-mascot {
-  display: block;
-  width: min(250px, 80%);
-  height: auto;
-  margin: 0 auto 18px;
-  border-radius: var(--nt-r-lg);
-}
-.survey-question-card .survey-mascot {
-  width: 160px;
-  margin-bottom: 20px;
-}
+
 
 .survey-page {
   min-height: 100%;

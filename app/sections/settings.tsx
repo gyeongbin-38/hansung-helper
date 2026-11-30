@@ -252,10 +252,6 @@ export function SettingsSection({
               : '체험 정보는 이 브라우저에 저장돼요. 학교 계정의 정보와는 별개예요.'}
           </p>
         </div>
-        <span className="settings-mascot" aria-hidden="true">
-          {/* eslint-disable-next-line next/no-img-element -- bundled decorative asset; next/image is unavailable */}
-          <img src="/hsu-mascot.png" alt="" width={66} height={94} />
-        </span>
       </div>
       <section aria-labelledby="display-settings-title">
         <h3 id="display-settings-title">화면</h3>

@@ -13,7 +13,8 @@ let package = Package(
     dependencies: [
         .package(url: "https://github.com/ionic-team/capacitor-swift-pm.git", exact: "8.6.2"),
         .package(name: "CapacitorApp", path: "../../../../Users/82107/Desktop/학사 도우미/node_modules/@capacitor/app"),
-        .package(name: "CapacitorPushNotifications", path: "../../../../Users/82107/Desktop/학사 도우미/node_modules/@capacitor/push-notifications")
+        .package(name: "CapacitorPushNotifications", path: "../../../../Users/82107/Desktop/학사 도우미/node_modules/@capacitor/push-notifications"),
+        .package(name: "CapacitorStatusBar", path: "../../../../Users/82107/Desktop/학사 도우미/node_modules/@capacitor/status-bar")
     ],
     targets: [
         .target(
@@ -22,7 +23,8 @@ let package = Package(
                 .product(name: "Capacitor", package: "capacitor-swift-pm"),
                 .product(name: "Cordova", package: "capacitor-swift-pm"),
                 .product(name: "CapacitorApp", package: "CapacitorApp"),
-                .product(name: "CapacitorPushNotifications", package: "CapacitorPushNotifications")
+                .product(name: "CapacitorPushNotifications", package: "CapacitorPushNotifications"),
+                .product(name: "CapacitorStatusBar", package: "CapacitorStatusBar")
             ]
         )
     ]

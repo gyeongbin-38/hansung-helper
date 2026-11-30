@@ -72,8 +72,8 @@ Worker에 의존하므로 정적 번들 서빙은 불가 — `capacitor.config.t
 시 보이는 최소 셸만 담는다.
 
 구현된 것:
-- `ios/`, `android/` 네이티브 프로젝트 (appId `dev.gyeongbin38.hansunghelper`,
-  표시명 학사부기) — iOS `App.entitlements`(aps-environment=development)
+- `ios/`, `android/` 네이티브 프로젝트 (appId `dev.gyeongbin38.jolupbugi`,
+  표시명 졸업부기) — iOS `App.entitlements`(aps-environment=development)
   와 Android `POST_NOTIFICATIONS` 권한까지 세팅됨
 - 네이티브 푸시 파이프라인: `POST /api/push/native`(토큰 등록, DELETE 해제)
   → `native_push_tokens` 테이블(0009) → `dispatchLmsReminders`가 웹·네이티브
@@ -82,7 +82,7 @@ Worker에 의존하므로 정적 번들 서빙은 불가 — `capacitor.config.t
 - 발송 모듈 `lib/server/native-push.ts` — APNs ES256 JWT + FCM v1
   (서비스 계정 OAuth). 비밀값 미설정 채널만 조용히 꺼진다
 - 웹 UX 분기: 네이티브 안에서 설치 힌트 억제, 알림 토글은 플러그인 권한 경로
-- **앱 아이콘·스플래시**: `assets/` 원본(academic-logo.png 확장)에서
+- **앱 아이콘·스플래시**: `assets/logo-src.svg` 마스터(졸업모+장부 마크)에서
   `npm run cap:assets`로 iOS AppIcon(1024)·Android 어댑티브 아이콘·스플래시
   전부 생성. 같은 아트로 `public/icons/` PWA 아이콘도 교체
 - **네이티브 크롬**(`lib/native.ts` `initNativeChrome`): 상태바 아이콘 색이
@@ -112,7 +112,7 @@ Worker에 의존하므로 정적 번들 서빙은 불가 — `capacitor.config.t
 
 | 항목 | 값 |
 |---|---|
-| 앱 이름 | 학사부기 |
+| 앱 이름 | 졸업부기 |
 | 부제 (iOS, 30자) | 졸업·수강·마감을 한곳에서 |
 | 카테고리 | Education (주), Productivity (보조) |
 | 개인정보 URL | https://hansung-helper.gyeongbin-38.workers.dev/privacy |
@@ -126,7 +126,7 @@ Worker에 의존하므로 정적 번들 서빙은 불가 — `capacitor.config.t
 > 연결 없이도 수기 입력으로 졸업 지도와 학기 계획을 사용할 수 있습니다.
 > 한성대학교 공식 앱이 아닌 학생 제작 비공식 도구입니다.
 
-키워드(iOS, 100자): 한성대,학사,수강신청,졸업요건,시간표,과제,학점,LMS
+키워드(iOS, 100자): 졸업요건,학사,수강신청,시간표,과제,학점,LMS,대학,졸업,수강
 
 ## 심사자 진입 경로 (App Review 준비)
 

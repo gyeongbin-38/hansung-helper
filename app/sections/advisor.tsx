@@ -260,7 +260,7 @@ export function Advisor({
           <span className="eyebrow">
             {application ? 'AI 추천' : '서비스 이용 안내'}
           </span>
-          <h1 id="advisor-title">{application ? '내 포인트와 목표에 맞는 활동을 골라드려요' : '학사부기, 이렇게 사용해 보세요'}</h1>
+          <h1 id="advisor-title">{application ? '내 포인트와 목표에 맞는 활동을 골라드려요' : '졸업부기, 이렇게 사용해 보세요'}</h1>
           <p>
             {application ? '공개 목록과 입력 조건으로 추천해요.' : '기능을 찾고 쓰는 방법이 궁금할 때 물어보세요.'}
           </p>
@@ -568,7 +568,7 @@ export function Advisor({
                   ? '부기가 오늘 수다를 다 떨었어요. 관심 가져주셔서 감사해요 — 내일 다시 만나요.'
                 : available === false
                   ? 'AI를 쓸 수 없어 기본 안내로 도와드려요.'
-                  : application ? '추천 이유와 선택한 활동의 공고 요약을 물어보세요.' : '학사부기 기능과 사용 방법을 물어보세요.'}
+                  : application ? '추천 이유와 선택한 활동의 공고 요약을 물어보세요.' : '졸업부기 기능과 사용 방법을 물어보세요.'}
           </p>
           <label className="advisor-consent">
             <input
