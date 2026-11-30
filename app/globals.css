@@ -278,11 +278,9 @@ small {
 .notif-panel-head h2,
 .advisor h2,
 .hc-body h3,
-.stat strong,
 .plan-stats b,
 .builder-sum strong,
-.grad-intro > strong,
-.event-date b {
+.grad-intro > strong {
   font-family: var(--nt-font-display);
   letter-spacing: -0.03em;
 }
@@ -504,11 +502,6 @@ select {
 }
 .event-line small {
   display: block;
-}
-.event-date {
-  font-size: 14px;
-  color: var(--nt-steel);
-  font-weight: 500;
 }
 /* 출처·수집일·면책 같은 보조 문구 — 읽을 수는 있되 시선을 뺏지 않게 */
 .meta {
