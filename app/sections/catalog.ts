@@ -392,6 +392,33 @@ export function catGroup(s: CourseSection) {
   return '교양·일반';
 }
 
+/** 카테고리 필터 매칭 — '전체'는 통과, '기타'는 넓은 그룹 밖 여부. */
+export function catMatch(s: CourseSection, f: string) {
+  if (f === '전체') return true;
+  if (f === '기타') return !['전필', '전선', '교양·일반'].includes(catGroup(s));
+  return catGroup(s) === f;
+}
+
+/**
+ * 요일·시간대 필터 매칭 — 둘 다 미지정이면 통과. 시간대는 슬롯 시작 시각(분)으로
+ * 오전 <720, 오후 720~1079, 저녁 ≥1080. 과목 탐색·시간표 짜기가 공유한다.
+ */
+export function slotDayBandMatch(s: CourseSection, day: string, band: string) {
+  if (day === '' && band === '전체') return true;
+  if (!s.slots.length) return false;
+  const dayOk = day === '' || s.slots.some((sl) => sl.d === +day);
+  const bandOk =
+    band === '전체' ||
+    s.slots.some((sl) =>
+      band === '오전'
+        ? sl.s < 720
+        : band === '오후'
+          ? sl.s >= 720 && sl.s < 1080
+          : sl.s >= 1080,
+    );
+  return dayOk && bandOk;
+}
+
 export function deptMatches(a: string, b: string) {
   const na = a.replace(/\s+/g, '');
   const nb = b.replace(/\s+/g, '');

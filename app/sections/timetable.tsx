@@ -38,10 +38,11 @@ import {
   type CourseSection,
 } from '@/lib/data/catalog';
 import {
-  catGroup,
+  catMatch,
   deptMatches,
   deptPoolOf,
   planBlockReason,
+  slotDayBandMatch,
   useRequiredMissing,
 } from './catalog';
 import { recommend } from '@/lib/data/timetable-recommendations';
@@ -68,12 +69,6 @@ const EXPORT_COLORS: [string, string][] = [
   ['#ffe8d4', '#793400'],
   ['#fde0ec', '#a02e6d'],
 ];
-
-function catMatch(s: CourseSection, f: string) {
-  if (f === '전체') return true;
-  if (f === '기타') return !['전필', '전선', '교양·일반'].includes(catGroup(s));
-  return catGroup(s) === f;
-}
 
 function DragCard({ s }: { s: CourseSection }) {
   return (
@@ -383,19 +378,7 @@ export function Timetable({
           ? true
           : s.dept === dept;
       if (!deptOk || !catMatch(s, cat) || !courseMatch(s, q)) return false;
-      if (day === '' && band === '전체') return true;
-      if (!s.slots.length) return false;
-      const dayOk = day === '' || s.slots.some((sl) => sl.d === +day);
-      const bandOk =
-        band === '전체' ||
-        s.slots.some((sl) =>
-          band === '오전'
-            ? sl.s < 720
-            : band === '오후'
-              ? sl.s >= 720 && sl.s < 1080
-              : sl.s >= 1080,
-        );
-      return dayOk && bandOk;
+      return slotDayBandMatch(s, day, band);
     });
   }, [catalog, dept, cat, q, day, band, myDept, deptPool]);
   const maxCreditsNumber = Number(maxCreditsInput);
