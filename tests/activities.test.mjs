@@ -306,9 +306,11 @@ test('actScore: 복수 답변은 가중치 누적·근거 중복 제거', () => 
 });
 
 test('actScore: 실제 스냅샷 아이템에도 적용 가능', () => {
-  const teamItem = snapshot.items.find((i) => i.team === '팀');
-  assert.ok(teamItem, 'snapshot has team activity');
-  const s = actScore(teamItem, ['팀 활동'], NOW21);
+  // 스냅샷 구성은 계절마다 달라진다 — 팀 항목이 하나도 없는 시기(학기 말 등)에도
+  // 성립해야 하므로, 실제 아이템 형태를 유지한 채 team만 바꿔 점수 계산을 검증한다
+  const base = snapshot.items[0];
+  assert.ok(base, 'snapshot has items');
+  const s = actScore({ ...base, team: '팀' }, ['팀 활동'], NOW21);
   assert.ok(s.score >= 2);
   assert.ok(s.reasons.includes('팀 활동'));
 });
