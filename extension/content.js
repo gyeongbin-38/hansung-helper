@@ -1,5 +1,5 @@
 /**
- * 한성 학사 도우미 — COSMOS 수집 확장 (content script, MAIN world)
+ * 졸업부기 — COSMOS 수집 확장 (content script, MAIN world)
  *
  * learn.hansung.ac.kr 페이지에 '학사도우미 수집' 버튼을 띄운다.
  * 클릭 시 현재 로그인 세션으로 수강 현황을 수집해 lms-data.json을
@@ -398,7 +398,7 @@
           payload.courses.flatMap((c) => [...c.assigns, ...c.quizzes])
             .filter((t) => !t.submitted).length;
         btn.textContent = `완료 · 강의 ${done}/${vods.length} · 미완료 ${pending}`;
-        if (confirm('다운로드 완료. 학사 도우미 수업 현황 페이지를 열까요?'))
+        if (confirm('다운로드 완료. 졸업부기 수업 현황 페이지를 열까요?'))
           window.open(APP_URL, '_blank');
       } catch (e) {
         console.error('[학사도우미] 수집 실패');

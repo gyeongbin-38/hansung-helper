@@ -62,12 +62,12 @@ export function Sidebar({
     <>
       <aside className={'sidebar ' + (drawer ? 'open' : '')}>
         <div className="sidebar-head">
-          <button className="brand" aria-label="한성 학사 도우미 홈으로" onClick={() => go('home')}>
+          <button className="brand" aria-label="졸업부기 홈으로" onClick={() => go('home')}>
             <span className="brand-icon">
               <Logo size={42} />
             </span>
             <span className="nav-label">
-              학사부기<small>나의 대학생활 한눈에</small>
+              졸업부기<small>나의 대학생활 한눈에</small>
             </span>
           </button>
           <button
@@ -143,7 +143,7 @@ export function Sidebar({
               {account ? '로그아웃' : '학교 계정으로 시작'}
             </span>
           </button>
-          <small className="footnote">한성대학교 비공식 학사 계획 도구</small>
+          <small className="footnote">졸업부기 · 한성대학교 비공식 학사 계획 도구</small>
         </div>
       </aside>
       {drawer && (
@@ -390,16 +390,7 @@ export function PageHeading({
         )}
       </div>
       <div className="page-heading-side">
-        {section === 'home' ? (
-          // eslint-disable-next-line next/no-img-element -- bundled decorative asset; next/image is unavailable
-          <img
-            className="heading-owl"
-            src="/illustrations/academic-owl.png"
-            alt=""
-            width="329"
-            height="193"
-          />
-        ) : (
+        {section !== 'home' && (
           <span className="date-label">
             {academicYear}학년도 {semester}학기
           </span>
@@ -434,7 +425,7 @@ export function AccountBar({
         title="연결 관리"
       >
         <span className="avatar">
-          {(account.profile.name || '한성인').slice(0, 1)}
+          {(account.profile.name || '김부기').slice(0, 1)}
         </span>
         <span className="status">
           연결됨 · COSMOS {lms} · {d.getMonth() + 1}/{d.getDate()}

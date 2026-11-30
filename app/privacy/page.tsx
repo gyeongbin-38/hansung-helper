@@ -1,6 +1,6 @@
 export const metadata = {
-  title: '개인정보처리방침 | 한성 학사 도우미',
-  description: '한성 학사 도우미가 수집·보관·삭제하는 개인정보와 이용자 권리 안내',
+  title: '개인정보처리방침 | 졸업부기',
+  description: '졸업부기가 수집·보관·삭제하는 개인정보와 이용자 권리 안내',
 };
 
 const updated = '2026-11-21';
@@ -9,7 +9,7 @@ export default function PrivacyPage() {
   return (
     <main className="privacy-doc">
       <h1>개인정보처리방침</h1>
-      <p className="privacy-meta">시행일 {updated} · 한성 학사 도우미(비공식 학생 프로젝트)</p>
+      <p className="privacy-meta">시행일 {updated} · 졸업부기(비공식 학생 프로젝트)</p>
 
       <p>
         이 서비스는 한성대학교 학생을 위한 비공식 학사 도우미로, 학교가

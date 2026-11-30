@@ -1099,13 +1099,6 @@ main {
 .home-heading .page-heading-copy {
   max-width: calc(100% - 330px);
 }
-.heading-owl {
-  display: block;
-  width: min(320px, 30vw);
-  height: 111px;
-  object-fit: contain;
-  object-position: center right;
-}
 button.survey-trigger {
   display: inline-flex;
   align-items: center;
@@ -1404,9 +1397,6 @@ footer {
   .date-label {
     display: none;
   }
-  .heading-owl {
-    width: min(250px, 26vw);
-  }
 }
 @media (max-width: 900px) {
   .home-heading .page-heading-side {
@@ -1470,9 +1460,6 @@ footer {
   }
   .home-heading .page-heading-copy {
     max-width: none;
-  }
-  .heading-owl {
-    display: none;
   }
   .demo-note {
     font-size: 13px;

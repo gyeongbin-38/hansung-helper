@@ -38,7 +38,7 @@ export function nativePushCredentials(source?: EnvLike): NativePushCreds | null 
       keyId: e.APNS_KEY_ID,
       teamId: e.APNS_TEAM_ID,
       key: e.APNS_KEY,
-      topic: e.APNS_TOPIC ?? 'dev.gyeongbin38.hansunghelper',
+      topic: e.APNS_TOPIC ?? 'dev.gyeongbin38.jolupbugi',
       sandbox: e.APNS_SANDBOX === '1' || e.APNS_SANDBOX === 'true',
     };
   }

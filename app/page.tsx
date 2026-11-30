@@ -85,7 +85,7 @@ function applyInfo(prev: Data, info: InfoSnapshot): Data {
   if (!next.year && info.admitYear) next.year = String(info.admitYear);
   if ((!next.dept || next.dept === '소속 미입력') && info.dept)
     next.dept = info.dept;
-  if ((!next.name || next.name === '한성인') && info.name)
+  if ((!next.name || next.name === '김부기' || next.name === '한성인') && info.name)
     next.name = info.name;
   return next;
 }
@@ -1014,7 +1014,7 @@ export default function App() {
       <div className="auth-page">
         <div className="auth-brand">
           <Logo />
-          한성 학사 도우미
+          졸업부기
         </div>
         <p>내 정보를 확인하고 있어요…</p>
         {slowAccount && <p aria-live="polite">서버 응답이 늦어지고 있어요. 잠시만 기다려 주세요.</p>}
@@ -1414,8 +1414,8 @@ export default function App() {
           )}
           </SectionBoundary>
           <footer>
-            <span>한성 학사 도우미</span>
-            <span>세계로 뻗어나가는 한성, 한성으로 모여드는 세계</span>
+            <span>졸업부기</span>
+            <span>졸업·수강·마감, 한곳에서</span>
             <span>한성대학교 비공식 서비스</span>
           </footer>
         </main>

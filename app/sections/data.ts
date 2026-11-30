@@ -117,7 +117,7 @@ export type Data = {
   consent: boolean;
 };
 export const empty: Data = {
-  name: '한성인',
+  name: '김부기',
   year: '',
   dept: '소속 미입력',
   credits: '',

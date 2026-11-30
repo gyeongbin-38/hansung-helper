@@ -1,10 +1,10 @@
 apply plugin: 'com.android.application'
 
 android {
-    namespace = "dev.gyeongbin38.hansunghelper"
+    namespace = "dev.gyeongbin38.jolupbugi"
     compileSdk = rootProject.ext.compileSdkVersion
     defaultConfig {
-        applicationId "dev.gyeongbin38.hansunghelper"
+        applicationId "dev.gyeongbin38.jolupbugi"
         minSdkVersion rootProject.ext.minSdkVersion
         targetSdkVersion rootProject.ext.targetSdkVersion
         versionCode 1

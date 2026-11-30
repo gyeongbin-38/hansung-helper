@@ -5,7 +5,7 @@ test('첫 방문: 브랜드와 로그인·체험 진입이 보인다', async ({ 
   const errors = trackPageErrors(page);
   await page.goto('/');
 
-  await expect(page.getByText('학사부기').first()).toBeVisible();
+  await expect(page.getByText('졸업부기').first()).toBeVisible();
   await expect(
     page.getByRole('button', { name: '동의하고 시작하기' }),
   ).toBeVisible();

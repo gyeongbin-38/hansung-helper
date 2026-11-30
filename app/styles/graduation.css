@@ -1,6 +1,6 @@
 /* Figma Page 3: graduation overview, outlook, requirements, completed courses. */
-.academic-logo { display: block; flex-shrink: 0; object-fit: contain; border-radius: 10px; }
-.brand-icon:has(.academic-logo) { padding: 0; background: transparent; box-shadow: none; }
+.brand-logo { display: block; flex-shrink: 0; }
+.brand-icon:has(.brand-logo) { padding: 0; background: transparent; box-shadow: none; }
 .graduation-workspace { display: grid; gap: 24px; min-width: 0; }
 .graduation-workspace .card { min-width: 0; padding: 26px; border-radius: 18px; }
 .graduation-workspace h2, .graduation-workspace h3, .graduation-workspace p { margin: 0; }

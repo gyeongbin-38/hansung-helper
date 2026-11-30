@@ -1,4 +1,4 @@
-/* 학사부기 서비스워커 — push 알림 + 공개 데이터 오프라인 캐시.
+/* 졸업부기 서비스워커 — push 알림 + 공개 데이터 오프라인 캐시.
    개인 경로(/api/account, /api/community, /api/push, /api/advisor, /api/analytics)는
    캐시하지 않고 항상 네트워크를 탄다. */
 'use strict';
@@ -89,7 +89,7 @@ self.addEventListener('push', (event) => {
     data = {};
   }
   event.waitUntil(
-    self.registration.showNotification(data.title || '학사부기', {
+    self.registration.showNotification(data.title || '졸업부기', {
       body: data.body || '',
       icon: '/icons/icon-192.png',
       badge: '/icons/icon-192.png',

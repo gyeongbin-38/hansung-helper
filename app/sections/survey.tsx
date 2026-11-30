@@ -94,19 +94,6 @@ function SurveyFrame({
   );
 }
 
-function SurveyMascot() {
-  return (
-    // eslint-disable-next-line next/no-img-element -- reuse the bundled service mascot
-    <img
-      className="survey-mascot"
-      src="/illustrations/academic-owl.png"
-      width="636"
-      height="220"
-      alt="학사부기 부엉이 마스코트"
-    />
-  );
-}
-
 export function SurveyPage({ data, onSave, onExit }: SurveyPageProps) {
   const [view, setView] = useState<'intro' | 'question'>('intro');
   const [step, setStep] = useState(0);
@@ -232,7 +219,6 @@ export function SurveyPage({ data, onSave, onExit }: SurveyPageProps) {
             className="survey-intro-card"
             aria-labelledby="survey-intro-title"
           >
-            <SurveyMascot />
             <span className="survey-eyebrow">나에게 맞는 학사 도우미</span>
             <h1 id="survey-intro-title" ref={headingRef} tabIndex={-1}>
               설문조사를 하면 서비스를
@@ -326,7 +312,6 @@ export function SurveyPage({ data, onSave, onExit }: SurveyPageProps) {
           className="survey-question-card"
           aria-labelledby="survey-question-title"
         >
-          <SurveyMascot />
           <div className="survey-progress-head">
             <span className={`survey-section-label ${current.section}`}>
               {current.section === 'course' ? <BookOpen /> : <Compass />}
