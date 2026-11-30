@@ -193,7 +193,65 @@ export function extractRulesText(html: string): string[] {
     out.push(l);
     if (out.length >= 60) break;
   }
+  return stripBoardMeta(out);
+}
+
+/**
+ * 보드형 게시 페이지의 헤더/푸터 메타데이터 제거 — '조회수'·'첨부파일'·
+ * '작성일'·'작성자' 라벨, 작성일(YYYY.MM.DD 단독 라인), 조회수 카운터
+ * (숫자-only), 페이지네이션('처음' 등), '첨부파일이(가) 없습니다' 푸터.
+ * 규정 본문에 섞인 숫자 조각('800' 포인트 등)은 헤더 라벨·작성일과
+ * 인접하지 않고 본문 깊숙한 위치라 보존된다.
+ */
+function stripBoardMeta(lines: string[]): string[] {
+  const DATE = /^\d{4}[.\-/]\d{1,2}[.\-/]\d{1,2}$/;
+  const DIGITS = /^\d{1,6}$/;
+  const META = /^(조회수|첨부파일|작성일|작성자|처음|이전|다음|마지막)$/;
+  const HEADER_LABEL = /^(조회수|작성일|작성자)$/;
+  const NO_ATTACH = /^첨부파일이?\(?가\)?\s*없습니다/;
+  return lines.filter((l, i) => {
+    if (META.test(l) || DATE.test(l) || NO_ATTACH.test(l)) return false;
+    if (!DIGITS.test(l)) return true;
+    // 조회수 카운터 — 헤더 라벨·작성일 3라인 이내의 숫자-only 라인.
+    // 헤더 블록은 마크업 변형이 많아 위치만으로는 못 잡는다(라벨 유무가 갈림).
+    for (let j = Math.max(0, i - 3); j < i; j++) {
+      if (HEADER_LABEL.test(lines[j]) || DATE.test(lines[j])) return false;
+    }
+    // 헤더 라벨이 빠진 변형의 보험 — 선두 6라인의 숫자-only 라인
+    if (i < 6) return false;
+    return true;
+  });
+}
+
+/** 보드 리스트 페이지의 게시물 링크 — artclView 앵커의 (url, 제목) */
+export function extractBoardPosts(
+  html: string,
+): { url: string; title: string }[] {
+  // CMS가 앵커 내부를 공백으로 과도하게 패딩하므로 길이 상한 없이
+  // 가장 가까운 </a>까지 게으르게 잡는다(앵커는 중첩되지 않는다).
+  const re =
+    /<a[^>]+href="(\/bbs\/[^"]+?\/artclView\.do[^"]*)"[^>]*>([\s\S]*?)<\/a>/g;
+  const out: { url: string; title: string }[] = [];
+  const seen = new Set<string>();
+  let m: RegExpExecArray | null;
+  while ((m = re.exec(html))) {
+    if (seen.has(m[1])) continue;
+    seen.add(m[1]);
+    const title = decodeEntitiesOnce(
+      m[2].replace(/<[^>]+>/g, ' ').replace(/\s+/g, ' '),
+    ).trim();
+    out.push({ url: m[1], title });
+  }
   return out;
+}
+
+/** 추출 라인이 보드 리스트 크롬인지 — 실제 규정 본문에는 절대 나타나지 않는 마커 */
+export function looksLikeBoardList(lines: string[]): boolean {
+  return lines.some(
+    (l) =>
+      /^(게시물 검색|게시글 리스트|RSS 2\.0)$/.test(l) ||
+      l.endsWith('개의 게시물'),
+  );
 }
 
 /** 페이지 내 첨부파일(공식 문서) 다운로드 링크 감지 — hwp/pdf/docx */
