@@ -1,0 +1,268 @@
+/* Activities gallery, activity-progress stepper, external activity form,
+   graduation-activity linkage, search-scope chips. Use var(--nt-*) tokens only. */
+
+
+/* ---------- activities: Notion gallery cards ---------- */
+
+.cards {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 20px;
+}
+
+.activity {
+  display: flex;
+  flex-direction: column;
+  transition:
+    box-shadow 0.18s var(--nt-ease),
+    border-color 0.15s ease;
+}
+
+.activity:hover {
+  box-shadow: var(--nt-shadow-1);
+  border-color: var(--nt-hairline-strong);
+}
+
+.activity .pad {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  border-top: 1px solid var(--nt-hairline);
+}
+
+.activity .pad h3 {
+  margin-top: 14px;
+  font-size: 17px;
+  line-height: 1.45;
+}
+
+.activity .pad p {
+  font-size: 14px;
+  margin: 8px 0 14px;
+}
+
+.activity .pad > small {
+  display: block;
+  margin-top: auto;
+}
+
+.activity .card-foot {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px 12px;
+  flex-wrap: wrap;
+  margin-top: 14px;
+  padding-top: 12px;
+  border-top: 1px solid var(--nt-hairline-soft);
+}
+
+.activity .card-foot .link {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  padding: 0;
+  font-size: 13px;
+  white-space: nowrap;
+}
+
+.activity .icon.saved {
+  color: var(--nt-navy-text);
+}
+
+.activity .icon.saved:hover {
+  background: var(--nt-surface);
+}
+
+/* ---------- 검색 범위 칩 ---------- */
+
+.search-scope {
+  margin: 10px 0 0;
+  padding: 0;
+  border: 0;
+  min-width: 0;
+  display: flex;
+  gap: 8px;
+  flex-wrap: wrap;
+}
+
+/* ---------- 졸업↔비교과 연결 ---------- */
+
+.act-band {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  flex-wrap: wrap;
+  background: var(--nt-surface);
+}
+
+.act-band > div {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  min-width: 0;
+}
+
+.act-band b {
+  font-size: 14px;
+}
+
+.act-band small {
+  color: var(--nt-slate, #5d5b54);
+  font-size: 12px;
+}
+
+.rule-actions {
+  display: flex;
+  gap: 8px;
+  flex-wrap: wrap;
+  margin: 10px 0 2px;
+}
+
+.cond-check {
+  display: flex;
+  align-items: flex-start;
+  gap: 10px;
+  cursor: pointer;
+  width: 100%;
+}
+
+.cond-check input[type='checkbox'] {
+  margin-top: 3px;
+  accent-color: var(--nt-primary);
+  width: 15px;
+  height: 15px;
+  flex: none;
+}
+
+.cond-check .badge {
+  flex: none;
+  margin-top: 1px;
+}
+
+.cond-check > div {
+  min-width: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 1px;
+}
+
+.done-text {
+  text-decoration: line-through;
+  color: var(--nt-steel, #787671);
+  font-weight: 400;
+}
+
+.rule-lines .req-item {
+  list-style: none;
+}
+
+.rule-lines .req-item small {
+  color: var(--nt-slate, #5d5b54);
+}
+
+.detail-cover {
+  width: 100%;
+  aspect-ratio: 16 / 5;
+  max-height: 200px;
+  object-fit: cover;
+  border-radius: 8px;
+  margin-bottom: 12px;
+  display: block;
+}
+
+.act-band > .act-band-actions {
+  flex-direction: row;
+  gap: 8px;
+  flex-wrap: wrap;
+  align-items: center;
+}
+
+.act-match {
+  flex: none;
+}
+
+/* ---------- 활동 진행 단계 스테퍼 ---------- */
+
+.act-steps {
+  display: flex;
+  gap: 6px;
+  flex-wrap: wrap;
+  align-items: center;
+  margin: 16px 0 0;
+  border: none;
+  padding: 0;
+  min-width: 0;
+}
+
+.act-step {
+  padding: 6px 12px;
+  border-radius: var(--nt-r-md);
+  border: 1px solid var(--nt-hairline);
+  background: var(--nt-canvas);
+  color: var(--nt-slate);
+  font-size: 13px;
+  font-weight: 500;
+}
+
+.act-step:hover {
+  border-color: var(--nt-hairline-strong);
+  color: var(--nt-ink);
+}
+
+.act-step.active {
+  background: var(--nt-primary);
+  border-color: var(--nt-primary);
+  color: var(--nt-on-primary);
+}
+
+.act-step.done {
+  background: var(--nt-tint-mint);
+  border-color: var(--nt-tint-mint);
+  color: var(--nt-green-deep);
+}
+
+/* ---------- 외부 활동 직접 등록 폼 ---------- */
+
+.ext-form {
+  margin-bottom: 18px;
+}
+
+.ext-form h3 {
+  margin-top: 0;
+}
+
+.ext-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 12px 16px;
+  margin: 14px 0 16px;
+}
+
+.ext-grid label {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  font-size: 13px;
+  color: var(--nt-slate);
+  font-weight: 500;
+}
+
+.ext-grid input {
+  width: 100%;
+}
+
+@media (max-width: 640px) {
+  .act-band {
+    flex-direction: column;
+    align-items: stretch;
+  }
+  .act-band button {
+    align-self: flex-start;
+    white-space: nowrap;
+  }
+  .ext-grid {
+    grid-template-columns: 1fr;
+  }
+}

@@ -1,0 +1,865 @@
+/* Timetable: Notion calendar grid, builder, scenario slots, quick plans
+   and recommendation controls. Use var(--nt-*) tokens only. */
+
+
+/* ---------- timetable: Notion calendar grid ---------- */
+
+.timetable {
+  margin-top: 24px;
+  min-width: 570px;
+  border: 1px solid var(--nt-hairline);
+  border-radius: var(--nt-r-lg);
+  overflow: hidden;
+}
+
+/* ---------- timetable builder ---------- */
+
+.builder-head {
+  margin-bottom: 20px;
+}
+
+.builder-head p {
+  font-size: 14px;
+  margin: 8px 0 0;
+}
+
+.builder-sum {
+  text-align: right;
+  flex-shrink: 0;
+}
+
+.builder-sum strong {
+  display: block;
+  font-size: 30px;
+  letter-spacing: -0.03em;
+  color: var(--nt-ink);
+}
+
+.builder-sum span {
+  font-size: 12px;
+  color: var(--nt-stone);
+}
+
+.builder-actions {
+  display: flex;
+  align-items: flex-start;
+  flex-wrap: wrap;
+  gap: 14px;
+  min-width: 0;
+  flex-shrink: 0;
+}
+
+.builder-actions .secondary {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  white-space: nowrap;
+}
+
+.builder-actions .secondary:disabled {
+  background: var(--nt-surface);
+  border-color: var(--nt-hairline-strong);
+  color: var(--nt-steel);
+  cursor: default;
+  opacity: 0.45;
+}
+
+.gap-chips {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+  margin: -8px 0 14px;
+}
+
+/* ---------- timetable scenario slots ---------- */
+
+.plan-slots {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 10px;
+  margin: -6px 0 14px;
+  padding: 0;
+  border: none;
+  min-width: 0;
+}
+
+.plan-slot {
+  display: grid;
+  gap: 6px;
+  align-content: start;
+  padding: 12px 14px;
+  border: 1px solid var(--nt-hairline);
+  border-radius: var(--nt-r-lg);
+  background: var(--nt-canvas);
+}
+
+.plan-slot.current {
+  border-color: var(--nt-primary);
+  background: var(--nt-tint-sky);
+}
+
+.plan-slot.empty {
+  border-style: dashed;
+}
+
+.plan-slot-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+}
+
+.plan-slot-head b {
+  font-size: 14px;
+  white-space: nowrap;
+}
+
+.plan-slot .meta {
+  margin: 0;
+  font-size: 12px;
+  overflow-wrap: anywhere;
+  white-space: nowrap;
+}
+
+.plan-slot-actions {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px;
+}
+
+.plan-slot-actions .secondary,
+.plan-slot-actions .link {
+  white-space: nowrap;
+}
+
+.plan-slot-actions .secondary {
+  padding: 5px 10px;
+  font-size: 12px;
+}
+
+.plan-slot-actions .link {
+  font-size: 12px;
+}
+
+.plan-slot .icon {
+  display: inline-flex;
+  padding: 3px;
+  border: none;
+  border-radius: 50%;
+  background: transparent;
+  color: var(--nt-stone);
+  cursor: pointer;
+}
+
+.plan-slot .icon:hover {
+  background: var(--nt-hairline);
+  color: var(--nt-ink);
+}
+
+@media (max-width: 900px) {
+  .plan-slots {
+    grid-template-columns: repeat(2, 1fr);
+  }
+}
+
+.enrolled {
+  border: 1px solid var(--nt-hairline);
+  border-radius: var(--nt-r-lg);
+  padding: 10px 14px;
+  margin: -6px 0 14px;
+  background: var(--nt-canvas);
+}
+
+.enrolled > summary {
+  cursor: pointer;
+  font-size: 14px;
+  font-weight: 500;
+  color: var(--nt-slate);
+  list-style: none;
+}
+
+.enrolled > summary::-webkit-details-marker {
+  display: none;
+}
+
+.enrolled-rows {
+  display: grid;
+  gap: 8px;
+  margin-top: 12px;
+}
+
+.enrolled-row {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 12px;
+}
+
+.enrolled-row b {
+  font-size: 14px;
+}
+
+.enrolled-row small {
+  display: block;
+  color: var(--nt-stone);
+  margin-top: 1px;
+}
+
+.enrolled-row .meta {
+  margin: 0;
+  font-size: 13px;
+  white-space: nowrap;
+}
+
+.enrolled > .meta {
+  margin-top: 12px;
+}
+
+.enrolled-item {
+  display: grid;
+  gap: 6px;
+}
+
+.enrolled-actions {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  white-space: nowrap;
+}
+
+.enrolled-actions .secondary {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  font-size: 13px;
+}
+
+.enrolled-pick {
+  display: grid;
+  gap: 4px;
+  margin-left: 8px;
+  padding-left: 10px;
+  border-left: 2px solid var(--nt-hairline);
+}
+
+.enrolled-pick-row {
+  display: flex;
+  align-items: baseline;
+  gap: 8px;
+  text-align: left;
+  padding: 6px 8px;
+  border-radius: var(--nt-r-md);
+  font-size: 13px;
+}
+
+.enrolled-pick-row:hover {
+  background: var(--nt-surface);
+}
+
+.enrolled-pick-row b {
+  font-size: 13px;
+}
+
+.enrolled-pick-row small {
+  color: var(--nt-stone);
+}
+
+.builder-filters.sub {
+  display: flex;
+  gap: 8px;
+  margin-top: 8px;
+}
+
+.builder-filters.sub select {
+  flex: 1;
+  min-width: 0;
+}
+
+.builder {
+  container-type: inline-size;
+}
+
+.builder-cols {
+  display: grid;
+  grid-template-columns: 300px minmax(0, 1fr) 290px;
+  gap: 20px;
+  align-items: start;
+}
+
+.builder-list {
+  display: flex;
+  flex-direction: column;
+  max-height: 880px;
+  min-width: 0;
+}
+
+.builder-filters {
+  display: grid;
+  flex-shrink: 0;
+  gap: 10px;
+  padding: 14px;
+  border-bottom: 1px solid var(--nt-hairline);
+}
+
+.cat-search {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  height: 38px;
+  padding: 0 12px;
+  border: 1px solid var(--nt-hairline-strong);
+  border-radius: var(--nt-r-md);
+  background: var(--nt-canvas);
+  color: var(--nt-steel);
+}
+
+.cat-search input {
+  border: 0;
+  background: none;
+  padding: 0;
+  flex: 1;
+  min-width: 0;
+  font-size: 14px;
+}
+
+.cat-rows {
+  overflow: auto;
+  min-height: 0;
+  padding: 8px;
+}
+
+.cat-row {
+  display: flex;
+  align-items: flex-start;
+  gap: 6px;
+  min-width: 0;
+  padding: 10px 8px;
+  border-radius: var(--nt-r-md);
+}
+
+.cat-row:hover {
+  background: var(--nt-surface);
+}
+
+.cat-row.dragging {
+  opacity: 0.4;
+}
+
+.cat-grip {
+  color: var(--nt-stone);
+  cursor: grab;
+  padding: 4px 2px;
+  touch-action: none;
+  flex-shrink: 0;
+}
+
+.cat-grip:active {
+  cursor: grabbing;
+}
+
+.cat-main {
+  flex: 1;
+  min-width: 0;
+}
+
+.cat-main b {
+  display: block;
+  font-size: 14px;
+  line-height: 1.35;
+}
+
+.cat-main small {
+  display: block;
+  font-size: 12px;
+  margin-top: 2px;
+}
+
+.cat-side {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-end;
+  gap: 4px;
+  flex-shrink: 0;
+}
+
+.builder-grid {
+  width: 100%;
+  min-width: 0;
+  max-width: 100%;
+  overscroll-behavior-inline: contain;
+  overflow-x: auto;
+}
+
+.tt-head {
+  display: grid;
+  grid-template-columns: 52px repeat(6, minmax(0, 1fr));
+  min-width: 600px;
+  padding: 12px 0;
+  text-align: center;
+  font-size: 13px;
+  color: var(--nt-steel);
+  border-bottom: 1px solid var(--nt-hairline);
+  position: sticky;
+  top: 0;
+  background: var(--nt-canvas);
+  z-index: 2;
+}
+
+.tt-body {
+  position: relative;
+  display: grid;
+  grid-template-columns: 52px repeat(6, minmax(0, 1fr));
+  min-width: 600px;
+  transition: background-color 0.15s ease,
+    box-shadow 0.15s ease;
+}
+
+.tt-body.drop-over {
+  background: var(--nt-tint-sky);
+  box-shadow: inset 0 0 0 3px var(--nt-primary);
+}
+
+.tt-hours {
+  position: sticky;
+  left: 0;
+  z-index: 1;
+  background: var(--nt-canvas);
+  height: 729px;
+}
+
+.tt-head > span:first-child {
+  position: sticky;
+  left: 0;
+  z-index: 1;
+  background: var(--nt-canvas);
+}
+
+.tt-hours small {
+  position: absolute;
+  right: 8px;
+  transform: translateY(-50%);
+  font-size: 11px;
+  color: var(--nt-stone);
+}
+
+.tt-hours small:first-child {
+  transform: none;
+}
+
+.tt-hours small:last-child {
+  transform: translateY(-100%);
+}
+
+.tt-col {
+  position: relative;
+  height: 729px;
+  border-left: 1px solid var(--nt-hairline-soft);
+  background-image: linear-gradient(
+    to bottom,
+    var(--nt-hairline-soft) 1px,
+    transparent 1px
+  );
+  background-size: 100% 54px;
+}
+
+.tt-block {
+  position: absolute;
+  left: 4px;
+  right: 4px;
+  border-radius: var(--nt-r-sm);
+  padding: 5px 8px;
+  font-size: 12px;
+  text-align: left;
+  overflow: hidden;
+  cursor: grab;
+  touch-action: none;
+  z-index: 1;
+}
+
+.tt-block:active {
+  cursor: grabbing;
+}
+
+.tt-block.dragging {
+  opacity: 0.4;
+}
+
+.tt-block b {
+  display: block;
+  font-size: 12px;
+  line-height: 1.3;
+  font-weight: 600;
+}
+
+.tt-block small {
+  font-size: 11px;
+  opacity: 0.75;
+}
+
+.tt-empty {
+  position: absolute;
+  inset: 0 0 0 52px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+  color: var(--nt-stone);
+  pointer-events: none;
+  text-align: center;
+}
+
+.tt-empty p {
+  font-size: 13px;
+  margin: 0;
+}
+
+.tt-trash {
+  display: none;
+  position: sticky;
+  bottom: 0;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  padding: 12px;
+  background: var(--nt-tint-rose);
+  color: var(--nt-pink-deep);
+  font-size: 13px;
+  font-weight: 500;
+  border-top: 1px solid var(--nt-hairline);
+  z-index: 3;
+}
+
+.tt-trash.visible {
+  display: flex;
+}
+
+.tt-trash.drop-over {
+  background: var(--nt-pink-deep);
+  color: var(--nt-on-primary);
+  outline: 2px solid currentColor;
+  outline-offset: -2px;
+}
+
+.drag-card {
+  background: var(--nt-canvas);
+  border: 1px solid var(--nt-hairline-strong);
+  border-radius: var(--nt-r-md);
+  box-shadow: var(--nt-shadow-2);
+  padding: 10px 14px;
+  max-width: 260px;
+}
+
+.drag-card b {
+  font-size: 14px;
+  display: block;
+}
+
+.drag-card small {
+  font-size: 12px;
+}
+
+.builder-recs {
+  max-height: 880px;
+  overflow: auto;
+  position: sticky;
+  top: 84px;
+  min-width: 0;
+}
+
+.builder-recs h3 {
+  display: flex;
+  align-items: center;
+  gap: 7px;
+  font-size: 16px;
+  margin: 14px 0 10px;
+}
+
+.builder-recs > h3:first-child {
+  margin-top: 0;
+}
+
+.rec {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 10px;
+  padding: 12px 0;
+  border-bottom: 1px solid var(--nt-hairline-soft);
+}
+
+.rec:last-of-type {
+  border-bottom: 0;
+}
+
+.rec b {
+  font-size: 14px;
+  display: block;
+}
+
+.rec small {
+  display: block;
+  font-size: 12px;
+  margin-top: 3px;
+}
+
+.rec .icon {
+  flex-shrink: 0;
+}
+
+.block-pop h3 {
+  font-size: 18px;
+  margin: 14px 0 6px;
+}
+
+.block-pop .detail-grid {
+  margin: 18px 0;
+}
+
+.alt-list {
+  display: grid;
+  gap: 8px;
+  margin: 10px 0 20px;
+}
+
+.alt-list .secondary {
+  justify-content: flex-start;
+  font-size: 13px;
+}
+
+.block-pop .actions {
+  margin-top: 18px;
+}
+
+@container (max-width: 1250px) {
+  .builder-cols {
+    grid-template-columns: minmax(220px, 280px) minmax(0, 1fr);
+  }
+}
+
+@container (max-width: 760px) {
+  .builder-cols {
+    grid-template-columns: minmax(0, 1fr);
+  }
+  .builder-list {
+    max-height: 420px;
+  }
+}
+
+@media (max-width: 767px) {
+  .builder-head {
+    flex-wrap: wrap;
+  }
+}
+
+/* Side panels follow the timetable height; their contents scroll independently. */
+
+@container (min-width: 850.01px) {
+  .builder-list {
+    align-self: stretch;
+    height: 100%;
+    min-height: 0;
+    max-height: none;
+    contain: size;
+  }
+  .cat-rows {
+    flex: 1;
+    min-height: 0;
+  }
+}
+
+@container (min-width: 1250.01px) {
+  .builder-recs {
+    align-self: stretch;
+    height: 100%;
+    min-height: 0;
+    max-height: none;
+    contain: size;
+    position: static;
+  }
+}
+
+@container (max-width: 850px) {
+  .builder-cols {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}
+
+/* ---------- timetable quick plans + recommendation controls ---------- */
+
+.plan-comparison {
+  margin-top: 20px;
+  padding: 14px 16px;
+  margin: 0 0 16px;
+  background: var(--nt-surface);
+}
+
+.plan-comparison-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+}
+
+.plan-comparison-head h3 {
+  margin: 0;
+  font-size: 15px;
+}
+
+.plan-comparison-head p {
+  margin: 3px 0 0;
+  font-size: 12px;
+}
+
+.plan-current-summary {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  flex-shrink: 0;
+  padding: 6px 9px;
+  border: 1px solid var(--nt-hairline);
+  border-radius: var(--nt-r-md);
+  background: var(--nt-canvas);
+  color: var(--nt-slate);
+  font-size: 12px;
+  white-space: nowrap;
+}
+
+.plan-current-summary b {
+  color: var(--nt-primary);
+}
+
+.plan-comparison .plan-slots {
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 8px;
+  margin: 12px 0 0;
+}
+
+.plan-comparison .plan-slot {
+  gap: 5px;
+  min-height: 92px;
+  padding: 10px 12px;
+  background: color-mix(in srgb, var(--nt-canvas) 92%, transparent);
+}
+
+.plan-comparison .plan-slot.empty {
+  min-height: 76px;
+  align-content: space-between;
+  background: color-mix(in srgb, var(--nt-canvas) 70%, transparent);
+}
+
+.plan-slot-state {
+  color: var(--nt-stone);
+  font-size: 11px;
+}
+
+.plan-comparison .plan-slot-actions {
+  gap: 6px;
+  margin-top: auto;
+}
+
+.plan-comparison .plan-slot-actions .secondary {
+  padding: 4px 9px;
+}
+
+.builder-recs.card {
+  overflow-x: hidden;
+  overflow-y: auto;
+  overscroll-behavior: contain;
+  scrollbar-gutter: stable;
+}
+
+.rec-avoid-days {
+  display: grid;
+  gap: 9px;
+  padding: 10px;
+  border: 1px solid color-mix(in srgb, var(--nt-purple) 28%, var(--nt-hairline));
+  border-radius: var(--nt-r-md);
+  background: color-mix(in srgb, var(--nt-purple) 7%, var(--nt-canvas));
+}
+
+.rec-avoid-days-head {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 8px;
+}
+
+.rec-avoid-days-head .rec-condition-label {
+  color: var(--nt-purple);
+}
+
+.rec-avoid-days-head small {
+  color: var(--nt-stone);
+  font-size: 10px;
+  line-height: 1.35;
+  text-align: right;
+}
+
+.rec-avoid-days .rec-day-buttons {
+  display: grid;
+  grid-template-columns: repeat(7, minmax(24px, 1fr));
+  gap: 4px;
+}
+
+.rec-avoid-days .rec-day-buttons button {
+  width: 100%;
+  height: 30px;
+  border-radius: var(--nt-r-sm);
+  cursor: pointer;
+  transition: border-color 120ms ease, background 120ms ease, color 120ms ease;
+}
+
+.rec-avoid-days .rec-day-buttons button:hover {
+  border-color: var(--nt-purple);
+}
+
+.rec-reasons {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 3px;
+  margin-top: 5px;
+}
+
+.rec-reasons .badge {
+  padding: 2px 5px;
+  border-radius: 4px;
+  font-size: 10px;
+  font-weight: 500;
+  line-height: 1.25;
+}
+
+@container (max-width: 1250px) {
+  .builder-recs {
+    grid-column: 1 / -1;
+    position: static;
+    max-height: min(600px, 70vh);
+  }
+}
+
+@container (max-width: 760px) {
+  .plan-comparison-head {
+    align-items: flex-start;
+    flex-direction: column;
+    gap: 8px;
+  }
+  .plan-current-summary {
+    max-width: 100%;
+    white-space: normal;
+  }
+  .plan-comparison .plan-slots {
+    display: flex;
+    gap: 8px;
+    overflow-x: auto;
+    padding-bottom: 4px;
+    scroll-snap-type: x proximity;
+  }
+  .plan-comparison .plan-slot {
+    flex: 0 0 min(250px, 82vw);
+    scroll-snap-align: start;
+  }
+  .builder-recs {
+    max-height: min(540px, 68vh);
+  }
+}
