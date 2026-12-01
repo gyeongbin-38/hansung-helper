@@ -616,6 +616,7 @@ export function LmsSection({
         ref={fileRef}
         type="file"
         accept="application/json,.json"
+        aria-label="학사 데이터 JSON 파일 선택"
         hidden
         onChange={async (e) => {
           const f = e.currentTarget.files?.[0];
@@ -1445,6 +1446,7 @@ function RefreshForm({
           value={studentId}
           onChange={(e) => setStudentId(e.currentTarget.value)}
           placeholder="학번"
+          aria-label="학번"
           inputMode="numeric"
           autoComplete="username"
           required
@@ -1454,6 +1456,7 @@ function RefreshForm({
           value={password}
           onChange={(e) => setPassword(e.currentTarget.value)}
           placeholder="학교 비밀번호"
+          aria-label="학교 비밀번호"
           autoComplete="current-password"
           required
         />
