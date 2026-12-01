@@ -488,6 +488,7 @@ export function CommunitySection({
               value={editCommentBody}
               maxLength={COMMUNITY_LIMITS.comment}
               rows={2}
+              aria-label="댓글 수정"
               onChange={(event) => setEditCommentBody(event.target.value)}
             />
             <div className="community-inline-actions">
@@ -561,6 +562,7 @@ export function CommunitySection({
               maxLength={COMMUNITY_LIMITS.comment}
               rows={2}
               placeholder={`${comment.author.alias}에게 답글`}
+              aria-label={`${comment.author.alias}에게 답글 작성`}
               onChange={(event) => setReplyBody(event.target.value)}
             />
             <div className="community-inline-actions">
@@ -750,6 +752,7 @@ export function CommunitySection({
                   <textarea
                     value={commentBody}
                     placeholder="댓글을 남겨보세요 (최대 500자)"
+                    aria-label="댓글 작성"
                     maxLength={COMMUNITY_LIMITS.comment}
                     rows={3}
                     onChange={(event) => setCommentBody(event.target.value)}
