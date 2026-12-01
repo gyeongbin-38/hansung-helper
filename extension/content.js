@@ -1,7 +1,7 @@
 /**
  * 졸업부기 — COSMOS 수집 확장 (content script, MAIN world)
  *
- * learn.hansung.ac.kr 페이지에 '학사도우미 수집' 버튼을 띄운다.
+ * learn.hansung.ac.kr 페이지에 '졸업부기 수집' 버튼을 띄운다.
  * 클릭 시 현재 로그인 세션으로 수강 현황을 수집해 lms-data.json을
  * 다운로드한다. 셀렉터 계약은 public/lms-collect.js와 동일
  * (dotbugi 구조 기반). 데이터는 외부로 전송되지 않는다.
@@ -364,7 +364,7 @@
     if (!document.body || document.getElementById('hsu-helper-btn')) return;
     const btn = document.createElement('button');
     btn.id = 'hsu-helper-btn';
-    btn.textContent = '학사도우미 수집';
+    btn.textContent = '졸업부기 수집';
     Object.assign(btn.style, {
       position: 'fixed',
       right: '18px',
@@ -401,13 +401,13 @@
         if (confirm('다운로드 완료. 졸업부기 수업 현황 페이지를 열까요?'))
           window.open(APP_URL, '_blank');
       } catch (e) {
-        console.error('[학사도우미] 수집 실패');
+        console.error('[졸업부기] 수집 실패');
         btn.textContent = String(e?.message ?? e).includes('수강 과목')
           ? '과목 인식 실패 — 학교 화면을 확인해 주세요'
           : '수집 실패 — 다시 시도해 주세요';
       }
       btn.disabled = false;
-      setTimeout(() => (btn.textContent = '학사도우미 수집'), 10000);
+      setTimeout(() => (btn.textContent = '졸업부기 수집'), 10000);
     };
     document.body.appendChild(btn);
   }

@@ -1,4 +1,4 @@
-// 학사도우미 앱 ↔ 확장 브리지
+// 졸업부기 앱 ↔ 확장 브리지
 // 앱 도메인(프로덕션 + localhost)에서만 로드됨. 메시지 계약:
 //   → 앱: hsu-extension-ready {version}, hsu-lms-status {status|error},
 //         hsu-lms-import {payload}
