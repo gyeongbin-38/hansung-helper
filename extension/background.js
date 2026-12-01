@@ -167,7 +167,7 @@ async function requestCollect(opts) {
   if (generation !== cacheGeneration) return failure('cache-cleared');
   if (res.error) {
     const error = safeError(res.error);
-    console.warn('[학사도우미] 수집 실패:', error);
+    console.warn('[졸업부기] 수집 실패:', error);
     void queueStorageWrite(() => generation === cacheGeneration
       ? chrome.storage.session.set({ hsuLmsErr: { error, at: Date.now() } })
       : undefined);
