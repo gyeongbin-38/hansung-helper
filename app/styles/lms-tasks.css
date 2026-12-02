@@ -116,7 +116,7 @@
   border-radius: var(--nt-r-pill);
   background: var(--nt-surface);
   color: var(--nt-stone);
-  font-size: 10px;
+  font-size: 12px;
   font-weight: 700;
 }
 .lms-task-page__group + .lms-task-page__group {
@@ -141,7 +141,7 @@
   justify-content: center;
   width: fit-content;
   border-radius: var(--nt-r-sm);
-  font-size: 10px;
+  font-size: 12px;
   font-weight: 750;
   white-space: nowrap;
 }
@@ -174,13 +174,13 @@
   margin-top: 2px;
   overflow: hidden;
   color: var(--nt-stone);
-  font-size: 11px;
+  font-size: 12px;
   text-overflow: ellipsis;
   white-space: nowrap;
 }
 .lms-task-page__due {
   color: var(--nt-slate);
-  font-size: 11px;
+  font-size: 12px;
   text-align: right;
   white-space: nowrap;
 }
@@ -255,7 +255,7 @@
   margin: 8px 0 0;
   padding-bottom: 12px;
   color: var(--nt-stone);
-  font-size: 11px;
+  font-size: 12px;
 }
 .lms-task-page__row.is-complete .lms-task-page__row-copy strong,
 .lms-task-page__row.is-complete .lms-task-page__row-copy a {
@@ -274,7 +274,7 @@
 }
 .lms-task-page__date-filter button {
   color: var(--nt-link);
-  font-size: 11px;
+  font-size: 12px;
   font-weight: 700;
 }
 .lms-task-page__empty {
@@ -371,7 +371,7 @@
   padding: 8px 10px;
   border-radius: var(--nt-r-md);
   background: var(--nt-surface);
-  font-size: 11px;
+  font-size: 12px;
 }
 .lms-task-page__status-card dt {
   color: var(--nt-stone);
@@ -411,7 +411,7 @@
 .lms-task-page__weekdays span {
   padding: 4px 0;
   color: var(--nt-stone);
-  font-size: 9px;
+  font-size: 12px;
   text-align: center;
 }
 .lms-task-page__calendar-grid > span,
@@ -425,7 +425,7 @@
   min-width: 0;
   border-radius: var(--nt-r-md);
   color: var(--nt-charcoal);
-  font-size: 10px;
+  font-size: 12px;
 }
 .lms-task-page__calendar-grid button:hover {
   background: var(--nt-surface);
@@ -445,13 +445,13 @@
   bottom: 2px;
   display: grid;
   place-items: center;
-  min-width: 13px;
-  height: 13px;
-  padding: 0 2px;
+  min-width: 16px;
+  height: 16px;
+  padding: 0 3px;
   border-radius: var(--nt-r-pill);
   background: var(--nt-tint-peach);
   color: var(--nt-orange-deep);
-  font-size: 8px;
+  font-size: 12px;
   font-style: normal;
   font-weight: 800;
 }
@@ -511,7 +511,7 @@
     grid-column: 2;
     grid-row: 1;
     white-space: nowrap;
-    font-size: 11px;
+    font-size: 12px;
   }
   .lms-task-page__side {
     grid-template-columns: 1fr;

@@ -106,7 +106,7 @@
 }
 .study-sync p {
   margin: 5px 0 0;
-  font-size: 11px;
+  font-size: 12px;
   color: #d8e7ff;
 }
 .study-sync-count {
@@ -121,7 +121,7 @@
   display: block;
 }
 .study-sync-count small {
-  font-size: 10px;
+  font-size: 12px;
   color: #d8e7ff;
   margin-bottom: 5px;
 }
@@ -157,7 +157,7 @@
 }
 .study-list-head h2 > span {
   margin-left: 5px;
-  font-size: 11px;
+  font-size: 12px;
   font-weight: 500;
   color: var(--nt-steel);
   background: var(--nt-surface);
@@ -171,7 +171,7 @@
   gap: 8px;
 }
 .study-list-controls select {
-  font-size: 11px;
+  font-size: 12px;
   padding: 6px 9px;
   min-height: 32px;
   border: 1px solid var(--nt-hairline);
@@ -192,7 +192,7 @@
 .study-segments button {
   min-height: 28px;
   padding: 4px 12px;
-  font-size: 11px;
+  font-size: 12px;
   border-radius: 6px;
   color: var(--nt-steel);
 }
@@ -236,7 +236,7 @@
   padding-inline: 6px;
   border-radius: 9px;
   color: var(--nt-slate);
-  font-size: 11px;
+  font-size: 12px;
   font-weight: 700;
   letter-spacing: -0.2px;
   white-space: nowrap;
@@ -255,7 +255,7 @@
 .study-course-name small {
   display: block;
   margin-top: 4px;
-  font-size: 11px;
+  font-size: 12px;
   color: var(--nt-steel);
 }
 .study-course-progress > span {
@@ -263,14 +263,14 @@
   justify-content: space-between;
   gap: 4px;
   margin-bottom: 6px;
-  font-size: 10px;
+  font-size: 12px;
   color: var(--nt-navy-mid-text);
 }
 .study-course-progress b {
-  font-size: 10px;
+  font-size: 12px;
 }
 .study-course-progress > small {
-  font-size: 11px;
+  font-size: 12px;
   color: var(--nt-steel);
 }
 .study-course-progress progress {
@@ -307,7 +307,7 @@
   row-gap: 2px;
 }
 .study-course-preview b {
-  font-size: 10px;
+  font-size: 12px;
   font-weight: 500;
   overflow: hidden;
   text-overflow: ellipsis;
@@ -315,11 +315,11 @@
 }
 .study-course-preview small {
   grid-column: 2;
-  font-size: 9px;
+  font-size: 12px;
   color: var(--nt-steel);
 }
 .study-course-preview > small {
-  font-size: 10px;
+  font-size: 12px;
 }
 .study-course-chevron {
   color: var(--nt-navy-mid-text);
@@ -355,7 +355,7 @@
 .study-tag {
   display: inline-block;
   font-style: normal;
-  font-size: 10px;
+  font-size: 12px;
   font-weight: 600;
   white-space: nowrap;
   line-height: 1.5;
@@ -384,7 +384,7 @@
   display: inline-flex;
   align-items: center;
   gap: 3px;
-  font-size: 11px;
+  font-size: 12px;
   color: var(--nt-primary);
   white-space: nowrap;
 }
@@ -413,11 +413,11 @@
 .study-due-row small {
   display: block;
   color: var(--nt-steel);
-  font-size: 10px;
+  font-size: 12px;
   margin-top: 3px;
 }
 .study-dday {
-  font-size: 10px;
+  font-size: 12px;
   padding: 2px 6px;
   background: var(--nt-surface);
   color: var(--nt-navy-mid-text);
@@ -430,7 +430,7 @@
 }
 .study-status {
   border-radius: 16px;
-  font-size: 10px;
+  font-size: 12px;
   font-weight: 600;
   white-space: nowrap;
   padding: 4px 8px;
@@ -469,7 +469,7 @@
   grid-template-columns: 102px minmax(0, 1fr);
   align-items: start;
   gap: 8px;
-  font-size: 11px;
+  font-size: 12px;
 }
 .study-connection dt {
   display: flex;
@@ -491,7 +491,7 @@
 }
 .study-management > summary {
   cursor: pointer;
-  font-size: 11px;
+  font-size: 12px;
   color: var(--nt-steel);
 }
 .study-management .lms-conn {
@@ -595,7 +595,7 @@
     border-radius: 11px;
   }
   .study-metrics small {
-    font-size: 10px;
+    font-size: 12px;
   }
   .study-metrics strong {
     font-size: 22px;
@@ -648,7 +648,7 @@
   }
   .study-view-nav a,
   .study-view-nav button {
-    font-size: 11px;
+    font-size: 12px;
     padding-inline: 10px;
   }
 }

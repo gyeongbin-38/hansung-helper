@@ -32,12 +32,12 @@
 .graduation-workspace .progress-track::-webkit-progress-value { background: var(--nt-primary); border-radius: 10px; }
 .graduation-workspace .progress-track::-moz-progress-bar { background: var(--nt-primary); border-radius: 10px; }
 .graduation-section-heading { display: flex; align-items: center; flex-wrap: wrap; justify-content: space-between; gap: 12px; margin-bottom: 18px; }
-.graduation-section-heading > small { font-size: 11px; }
+.graduation-section-heading > small { font-size: 12px; }
 .graduation-check-row { display: flex; flex-wrap: wrap; gap: 12px; align-items: center; min-height: 52px; border-bottom: 1px solid var(--nt-hairline-soft); padding: 10px 0; font-size: 12px; }
 .graduation-check-row label { display: flex; gap: 10px; align-items: center; flex: 1; }
 .graduation-check-row input { accent-color: var(--nt-primary); width: 15px; height: 15px; }
-.graduation-check-row > small { font-size: 11px; }
-.graduation-checklist > .meta { font-size: 11px; margin-top: 17px; }
+.graduation-check-row > small { font-size: 12px; }
+.graduation-checklist > .meta { font-size: 12px; margin-top: 17px; }
 .graduation-view-description { font-size: 13px; line-height: 1.9; color: var(--nt-slate); }
 .graduation-round-icon { display: grid; place-items: center; width: 38px; height: 38px; flex-shrink: 0; border-radius: 50%; background: var(--nt-tint-mint); color: var(--nt-green-deep); }
 .graduation-requirement-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 20px; align-items: start; }
@@ -67,22 +67,22 @@
 .graduation-sem-head { display: flex; align-items: baseline; justify-content: space-between; gap: 10px; padding: 22px 0 8px; }
 .graduation-sem-head:first-child { padding-top: 6px; }
 .graduation-sem-head b { font-size: 13px; }
-.graduation-sem-head small { font-size: 11px; color: var(--nt-slate); }
+.graduation-sem-head small { font-size: 12px; color: var(--nt-slate); }
 .graduation-sem-head + .graduation-course-row { padding-top: 12px; }
 .graduation-course-row { display: flex; align-items: center; flex-wrap: wrap; gap: 14px; padding: 23px 0; border-bottom: 1px solid var(--nt-hairline-soft); }
 .graduation-course-row:last-child { border: 0; }
 .graduation-course-row > div { flex: 1; min-width: 160px; }
 .graduation-course-row b { display: block; font-size: 14px; }
-.graduation-course-row small { display: block; font-size: 11px; margin-top: 6px; }
-.graduation-source { display: inline-flex; align-items: center; gap: 5px; font-size: 11px; color: var(--nt-slate); }
-.graduation-workspace .graduation-footnote { display: flex; align-items: flex-start; flex-wrap: wrap; gap: 5px; font-size: 11px; line-height: 1.9; color: var(--nt-slate); }
+.graduation-course-row small { display: block; font-size: 12px; margin-top: 6px; }
+.graduation-source { display: inline-flex; align-items: center; gap: 5px; font-size: 12px; color: var(--nt-slate); }
+.graduation-workspace .graduation-footnote { display: flex; align-items: flex-start; flex-wrap: wrap; gap: 5px; font-size: 12px; line-height: 1.9; color: var(--nt-slate); }
 .graduation-footnote > svg { flex-shrink: 0; margin-top: 3px; }
 .graduation-footnote a { color: var(--nt-primary); }
 
 /* School references: separate personal context, source text and follow-up actions. */
 .school-section-heading { display: flex; align-items: flex-start; gap: 12px; margin-bottom: 22px; }
 .school-section-heading > div { min-width: 0; flex: 1; }
-.school-section-heading > .badge { margin-top: 4px; flex-shrink: 0; font-size: 11px; }
+.school-section-heading > .badge { margin-top: 4px; flex-shrink: 0; font-size: 12px; }
 .school-section-icon { display: grid; place-items: center; flex-shrink: 0; width: 40px; height: 40px; border-radius: 12px; background: var(--nt-tint-gray); color: var(--nt-slate); }
 .school-section-heading h3 { line-height: 1.5; }
 .school-section-heading p { margin-top: 4px; color: var(--nt-slate); font-size: 12px; line-height: 1.7; }
@@ -92,10 +92,10 @@
 .school-affiliation dt { font-size: 12px; color: var(--nt-slate); }
 .school-affiliation dd { margin: 0; color: var(--nt-ink); font-size: 14px; font-weight: 650; line-height: 1.7; overflow-wrap: anywhere; }
 .school-gpa { padding: 16px 20px; border-radius: 12px; background: var(--nt-paper); }
-.school-gpa > span, .school-gpa small { color: var(--nt-slate); font-size: 11px; }
+.school-gpa > span, .school-gpa small { color: var(--nt-slate); font-size: 12px; }
 .school-gpa > div { display: flex; flex-wrap: wrap; align-items: center; gap: 12px; margin: 4px 0; }
 .school-gpa strong { font-size: 29px; line-height: 1.2; letter-spacing: -1px; font-variant-numeric: tabular-nums; }
-.school-gpa .badge { font-size: 11px; }
+.school-gpa .badge { font-size: 12px; }
 .school-criteria-guidance { display: flex; align-items: flex-start; gap: 10px; padding: 15px 17px; border: 1px solid var(--nt-hairline-soft); border-radius: 10px; background: var(--nt-surface-soft); }
 .school-criteria-guidance > svg { flex-shrink: 0; margin-top: 3px; color: var(--nt-slate); }
 .school-criteria-guidance p { color: var(--nt-slate); font-size: 12px; line-height: 1.8; overflow-wrap: anywhere; }
@@ -111,12 +111,12 @@
 .school-track-list { display: grid; gap: 14px; }
 .school-track { min-width: 0; border: 1px solid var(--nt-hairline); border-radius: 12px; overflow: hidden; }
 .school-track-heading { display: flex; align-items: center; gap: 10px; padding: 14px 18px; background: var(--nt-paper); border-bottom: 1px solid var(--nt-hairline-soft); }
-.school-track-index { display: grid; place-items: center; flex-shrink: 0; min-width: 25px; height: 25px; padding: 0 5px; border: 1px solid var(--nt-hairline); border-radius: 7px; background: var(--nt-canvas); font-size: 11px; font-weight: 650; color: var(--nt-slate); }
+.school-track-index { display: grid; place-items: center; flex-shrink: 0; min-width: 25px; height: 25px; padding: 0 5px; border: 1px solid var(--nt-hairline); border-radius: 7px; background: var(--nt-canvas); font-size: 12px; font-weight: 650; color: var(--nt-slate); }
 .school-track-heading h4 { margin: 0; font-size: 14px; font-weight: 700; line-height: 1.6; overflow-wrap: anywhere; }
-.school-track-source { margin-left: auto; flex-shrink: 0; color: var(--nt-slate); font-size: 10px; }
+.school-track-source { margin-left: auto; flex-shrink: 0; color: var(--nt-slate); font-size: 12px; }
 .school-track-content { display: grid; gap: 20px; padding: 20px; }
 .school-track-content.has-note { grid-template-columns: minmax(0, 1.3fr) minmax(0, 1fr); }
-.school-track-content h5 { display: flex; align-items: center; gap: 6px; margin: 0 0 10px; color: var(--nt-slate); font-size: 11px; font-weight: 650; }
+.school-track-content h5 { display: flex; align-items: center; gap: 6px; margin: 0 0 10px; color: var(--nt-slate); font-size: 12px; font-weight: 650; }
 .school-track-content h5 svg { flex-shrink: 0; }
 .school-track-note { padding-left: 20px; border-left: 1px solid var(--nt-hairline); }
 .school-requirement-text { display: grid; gap: 8px; }
@@ -129,7 +129,7 @@
 .school-original-table th { background: var(--nt-paper); font-weight: 650; }
 .school-failed .school-section-icon { background: var(--nt-tint-peach); color: var(--nt-orange-deep); }
 .school-failed .school-section-heading { margin-bottom: 16px; }
-.school-failed h3 .badge { font-size: 11px; }
+.school-failed h3 .badge { font-size: 12px; }
 .school-failed-courses { list-style: none; margin: 0; padding: 0; border-top: 1px solid var(--nt-hairline); }
 .school-failed-courses li { display: flex; align-items: center; justify-content: space-between; gap: 16px; padding: 15px 0; border-bottom: 1px solid var(--nt-hairline-soft); }
 .school-failed-courses li:last-child { padding-bottom: 0; border-bottom: 0; }
@@ -236,45 +236,45 @@ details[open] > summary .gm-toggle { transform: rotate(180deg); }
 .gm-ring-center { position: absolute; inset: 0; display: grid; place-content: center; text-align: center; }
 .gm-ring-center b { font-size: 24px; font-weight: 800; letter-spacing: -.6px; color: var(--nt-ink); line-height: 1.1; }
 .gm-ring-center b small { font-size: 12px; font-weight: 700; color: var(--nt-slate); margin-left: 1px; }
-.gm-ring-center span { font-size: 10px; color: var(--nt-slate); margin-top: 2px; }
+.gm-ring-center span { font-size: 12px; color: var(--nt-slate); margin-top: 2px; }
 .gm-legend { flex: 1; min-width: 0; display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 8px; margin: 0; padding: 0; list-style: none; }
 .gm-legend li { display: grid; grid-template-columns: 9px 1fr; column-gap: 7px; align-items: center; padding: 10px 11px; border-radius: 10px; background: var(--nt-surface); }
-.gm-legend span { font-size: 10px; color: var(--nt-steel); }
+.gm-legend span { font-size: 12px; color: var(--nt-steel); }
 .gm-legend b { grid-column: 2; font-size: 15px; font-weight: 800; color: var(--nt-ink); margin-top: 2px; }
-.gm-legend small { grid-column: 2; font-size: 9px; }
+.gm-legend small { grid-column: 2; font-size: 12px; }
 .gm-dot { width: 9px; height: 9px; border-radius: 3px; background: var(--gm-tone, var(--nt-primary)); }
 .gm-dot-plan { background: repeating-linear-gradient(135deg, color-mix(in srgb, var(--nt-primary) 55%, transparent) 0 2px, color-mix(in srgb, var(--nt-primary) 30%, transparent) 2px 4px); }
 .gm-dot-rest { background: var(--nt-tint-gray); border: 1px solid var(--nt-hairline); }
 .gm-dot-target { background: white; border: 2px solid var(--nt-ink); }
-.gm-over { margin-top: 12px !important; font-size: 11px; color: var(--nt-teal-deep); font-weight: 700; }
+.gm-over { margin-top: 12px !important; font-size: 12px; color: var(--nt-teal-deep); font-weight: 700; }
 .gm-inline-action { margin-top: 14px; font-size: 12px; }
 .gm-charts { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 16px; margin-top: 18px; }
 .gm-charts:has(> :only-child) { grid-template-columns: 1fr; }
 .gm-chart { margin: 0; padding: 14px; border: 1px solid var(--nt-hairline-soft); border-radius: 12px; min-width: 0; }
-.gm-chart figcaption { display: flex; justify-content: space-between; flex-wrap: wrap; gap: 6px; font-size: 11px; font-weight: 750; color: var(--nt-charcoal); margin-bottom: 12px; }
-.gm-chart figcaption small { font-weight: 500; font-size: 9px; }
+.gm-chart figcaption { display: flex; justify-content: space-between; flex-wrap: wrap; gap: 6px; font-size: 12px; font-weight: 750; color: var(--nt-charcoal); margin-bottom: 12px; }
+.gm-chart figcaption small { font-weight: 500; font-size: 12px; }
 .gm-category-bars { display: grid; gap: 9px; margin: 0; padding: 0; list-style: none; }
 .gm-category-bars li { display: grid; grid-template-columns: 74px 1fr auto; gap: 9px; align-items: center; }
-.gm-category-name { font-size: 10px; color: var(--nt-slate); overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.gm-category-name { font-size: 12px; color: var(--nt-slate); overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
 .gm-category-track { height: 9px; border-radius: 9px; background: var(--nt-tint-gray); overflow: hidden; }
 .gm-category-track i { display: block; height: 100%; border-radius: 9px; background: var(--gm-tone); }
 .gm-category-bars b { font-size: 12px; color: var(--nt-ink); white-space: nowrap; }
-.gm-category-bars b small { font-size: 9px; font-weight: 500; margin-left: 2px; }
+.gm-category-bars b small { font-size: 12px; font-weight: 500; margin-left: 2px; }
 .gm-semester-columns { display: flex; align-items: flex-end; gap: 6px; height: 118px; margin: 0; padding: 0; list-style: none; }
 .gm-semester-columns li { flex: 1; min-width: 0; height: 100%; display: grid; grid-template-rows: auto 1fr auto; justify-items: center; gap: 4px; }
-.gm-semester-columns b { font-size: 10px; color: var(--nt-ink); }
+.gm-semester-columns b { font-size: 12px; color: var(--nt-ink); }
 .gm-semester-bar { width: 100%; max-width: 26px; display: flex; align-items: flex-end; }
 .gm-semester-bar i { display: block; width: 100%; border-radius: 6px 6px 3px 3px; background: var(--gm-tone, var(--nt-primary)); opacity: .9; }
-.gm-semester-columns small { font-size: 9px; white-space: nowrap; }
+.gm-semester-columns small { font-size: 12px; white-space: nowrap; }
 .gm-course-chips { margin-top: 16px; }
-.gm-chips-title { display: flex; flex-wrap: wrap; gap: 4px 8px; align-items: baseline; font-size: 11px; font-weight: 750; color: var(--nt-charcoal); }
-.gm-chips-title small { font-weight: 500; font-size: 9px; }
+.gm-chips-title { display: flex; flex-wrap: wrap; gap: 4px 8px; align-items: baseline; font-size: 12px; font-weight: 750; color: var(--nt-charcoal); }
+.gm-chips-title small { font-weight: 500; font-size: 12px; }
 .gm-course-chips ul { display: grid; grid-template-columns: repeat(auto-fill, minmax(150px, 1fr)); gap: 8px; margin: 10px 0 0; padding: 0; list-style: none; }
 .gm-course-chips li { min-width: 0; padding: 9px 12px; border-radius: 999px; border: 1px solid var(--nt-hairline-soft); background: var(--nt-surface); }
 .gm-course-chips b, .gm-course-chips li small { display: block; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
-.gm-course-chips b { font-size: 11px; color: var(--nt-ink); }
-.gm-course-chips li small { font-size: 9px; margin-top: 2px; }
-.gm-more { display: block; margin-top: 8px; font-size: 10px; }
+.gm-course-chips b { font-size: 12px; color: var(--nt-ink); }
+.gm-course-chips li small { font-size: 12px; margin-top: 2px; }
+.gm-more { display: block; margin-top: 8px; font-size: 12px; }
 
 /* 입학 구분 원클릭 선택 */
 .graduation-workspace .admission-pick { display: flex; align-items: center; flex-wrap: wrap; gap: 16px 24px; padding: 20px 24px; border-radius: 16px; background: var(--nt-surface); border: 1px solid var(--nt-hairline); }
@@ -286,22 +286,22 @@ details[open] > summary .gm-toggle { transform: rotate(180deg); }
 .admission-pick-options button:hover:not(:disabled) { border-color: var(--nt-primary); box-shadow: var(--nt-shadow-1); }
 .admission-pick-options button[aria-pressed='true'] { border-color: var(--nt-primary); background: var(--nt-tint-sky); }
 .admission-pick-options b { font-size: 13px; color: var(--nt-ink); }
-.admission-pick-options small { font-size: 10px; }
+.admission-pick-options small { font-size: 12px; }
 .graduation-workspace .admission-pick.compact { margin-top: 16px; padding: 14px; gap: 10px; border-radius: 12px; }
 .admission-pick.compact .admission-pick-copy b { font-size: 12px; }
 .admission-pick.compact .admission-pick-options button { min-width: 0; flex: 1; padding: 8px 10px; }
-.graduation-metric-warning { display: flex; gap: 7px; margin-top: 12px !important; padding: 10px; border-radius: 8px; background: var(--nt-tint-yellow); color: var(--nt-brown); font-size: 10px; line-height: 1.6; }
+.graduation-metric-warning { display: flex; gap: 7px; margin-top: 12px !important; padding: 10px; border-radius: 8px; background: var(--nt-tint-yellow); color: var(--nt-brown); font-size: 12px; line-height: 1.6; }
 .graduation-metric-warning svg { flex-shrink: 0; }
-.graduation-metric-source { display: grid; gap: 4px; margin-top: 13px; color: var(--nt-slate); font-size: 10px; line-height: 1.5; }
-.graduation-metric-source b { color: var(--nt-charcoal); font-size: 11px; }
-.graduation-metric-planned, .graduation-metric-empty { margin-top: 10px !important; color: var(--nt-slate); font-size: 10px; line-height: 1.6; }
-.graduation-metric-route { margin-top: 14px; font-size: 11px; }
+.graduation-metric-source { display: grid; gap: 4px; margin-top: 13px; color: var(--nt-slate); font-size: 12px; line-height: 1.5; }
+.graduation-metric-source b { color: var(--nt-charcoal); font-size: 12px; }
+.graduation-metric-planned, .graduation-metric-empty { margin-top: 10px !important; color: var(--nt-slate); font-size: 12px; line-height: 1.6; }
+.graduation-metric-route { margin-top: 14px; font-size: 12px; }
 
 /* 학교 사정표 — 현황 탭 */
 .graduation-audit { padding: 18px; }
 .graduation-audit-table { width: 100%; margin-top: 12px; border-collapse: collapse; font-size: 12px; }
 .graduation-audit-table th, .graduation-audit-table td { padding: 9px 12px; text-align: left; border-bottom: 1px solid var(--nt-hairline-soft, #edf1f5); }
-.graduation-audit-table thead th { font-size: 10px; color: var(--nt-slate); font-weight: 600; border-bottom-color: var(--nt-hairline); }
+.graduation-audit-table thead th { font-size: 12px; color: var(--nt-slate); font-weight: 600; border-bottom-color: var(--nt-hairline); }
 .graduation-audit-table tbody th { font-weight: 650; color: var(--nt-ink); }
 .graduation-audit-table tbody tr:last-child th, .graduation-audit-table tbody tr:last-child td { border-bottom: 0; }
 .graduation-audit-table td { color: var(--nt-charcoal); }
@@ -312,7 +312,7 @@ details[open] > summary .gm-toggle { transform: rotate(180deg); }
 .graduation-next-actions button { display: flex; align-items: center; justify-content: space-between; gap: 10px; padding: 13px 16px; border: 1px solid var(--nt-hairline); border-radius: 12px; background: var(--nt-surface, #fff); color: var(--nt-ink); text-align: left; cursor: pointer; transition: border-color .12s, box-shadow .12s; }
 .graduation-next-actions button:hover { border-color: var(--nt-primary); box-shadow: var(--nt-shadow-1); }
 .graduation-next-actions b { display: block; font-size: 12px; font-weight: 700; }
-.graduation-next-actions small { display: block; margin-top: 3px; font-size: 10px; color: var(--nt-slate); }
+.graduation-next-actions small { display: block; margin-top: 3px; font-size: 12px; color: var(--nt-slate); }
 .graduation-next-actions svg { flex-shrink: 0; color: var(--nt-slate); }
 
 @media (max-width: 650px) {
@@ -336,7 +336,7 @@ details[open] > summary .gm-toggle { transform: rotate(180deg); }
 /* 요건 채우기 — 부족 영역별 이번 학기 개설 과목 */
 .graduation-fill-courses { list-style: none; margin: 10px 0 0; padding: 0; display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 8px; }
 .graduation-fill-courses li { padding: 10px 13px; border: 1px solid var(--nt-hairline-soft); border-radius: 10px; font-size: 12px; }
-.graduation-fill-courses li small { display: block; margin-top: 3px; font-size: 10px; color: var(--nt-slate); }
+.graduation-fill-courses li small { display: block; margin-top: 3px; font-size: 12px; color: var(--nt-slate); }
 .graduation-fill-row + .graduation-fill-row { margin-top: 16px; padding-top: 14px; border-top: 1px dashed var(--nt-hairline); }
 .graduation-fill-head { display: flex; align-items: center; justify-content: space-between; gap: 10px; }
 .graduation-fill > .secondary { margin-top: 16px; }
@@ -347,10 +347,10 @@ details[open] > summary .gm-toggle { transform: rotate(180deg); }
 
 /* 졸업 전망 — 학기당 학점 시나리오 비교 */
 .graduation-outlook-scenarios { display: grid; gap: 8px; }
-.graduation-outlook-scenarios > small { font-size: 11px; color: var(--nt-slate); }
+.graduation-outlook-scenarios > small { font-size: 12px; color: var(--nt-slate); }
 .graduation-outlook-scenarios > div { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 8px; }
-.graduation-outlook-scenarios span { display: grid; gap: 3px; padding: 9px 11px; border: 1px solid var(--nt-hairline-soft); border-radius: 10px; font-size: 11px; }
-.graduation-outlook-scenarios span em { font-style: normal; color: var(--nt-slate); font-size: 10px; }
+.graduation-outlook-scenarios span { display: grid; gap: 3px; padding: 9px 11px; border: 1px solid var(--nt-hairline-soft); border-radius: 10px; font-size: 12px; }
+.graduation-outlook-scenarios span em { font-style: normal; color: var(--nt-slate); font-size: 12px; }
 .graduation-outlook-scenarios span b { font-size: 12px; color: var(--nt-ink); font-variant-numeric: tabular-nums; }
 .graduation-outlook-scenarios span.current { border-color: var(--nt-primary); background: var(--nt-tint-sky); }
 @media (max-width: 650px) {
@@ -364,10 +364,10 @@ details[open] > summary .gm-toggle { transform: rotate(180deg); }
 .graduation-outlook-headline em { font-style: normal; color: var(--nt-primary); }
 .graduation-outlook-detail { font-size: 13px; color: var(--nt-charcoal); }
 .graduation-outlook-detail b { color: var(--nt-ink); }
-.graduation-outlook-note { font-size: 11px; color: var(--nt-slate); line-height: 1.6; }
-.graduation-outlook-warn { font-size: 11px; color: var(--nt-brown); line-height: 1.6; padding: 9px 12px; border-radius: 9px; background: var(--nt-tint-yellow); }
+.graduation-outlook-note { font-size: 12px; color: var(--nt-slate); line-height: 1.6; }
+.graduation-outlook-warn { font-size: 12px; color: var(--nt-brown); line-height: 1.6; padding: 9px 12px; border-radius: 9px; background: var(--nt-tint-yellow); }
 .graduation-outlook-gaps { display: flex; flex-wrap: wrap; gap: 6px; }
-.graduation-outlook-gaps span { font-size: 10px; font-weight: 650; padding: 5px 10px; border-radius: 999px; background: var(--nt-tint-gray); color: var(--nt-slate); }
+.graduation-outlook-gaps span { font-size: 12px; font-weight: 650; padding: 5px 10px; border-radius: 999px; background: var(--nt-tint-gray); color: var(--nt-slate); }
 
 /* .graduation-next-actions 베이스가 위 1200px 미디어쿼리보다 뒤에 선언돼
    모바일 1열 규칙이 덮였다 — 마지막에 다시 선언한다. */
@@ -382,8 +382,8 @@ details[open] > summary .gm-toggle { transform: rotate(180deg); }
 .graduation-deadlines li:first-child { border-top: 0; padding-top: 0; }
 .graduation-deadlines li > div { flex: 1; min-width: 0; display: grid; gap: 1px; }
 .graduation-deadlines li b { font-size: 13px; font-weight: 650; color: var(--nt-ink); }
-.graduation-deadlines li small { font-size: 11px; color: var(--nt-slate); font-variant-numeric: tabular-nums; }
-.graduation-deadlines li .badge { flex-shrink: 0; font-size: 11px; }
+.graduation-deadlines li small { font-size: 12px; color: var(--nt-slate); font-variant-numeric: tabular-nums; }
+.graduation-deadlines li .badge { flex-shrink: 0; font-size: 12px; }
 
 /* 필수 이수 지도 — 학번 교육과정 기준 전필·교필 과목별 이수 체크 */
 .track-summary { display: flex; align-items: center; justify-content: space-between; gap: 14px; flex-wrap: wrap; }
@@ -391,14 +391,14 @@ details[open] > summary .gm-toggle { transform: rotate(180deg); }
 .track-summary .meta { margin-top: 3px; }
 .track-total { display: grid; justify-items: end; gap: 1px; flex-shrink: 0; }
 .track-total b { font-size: 19px; font-weight: 750; color: var(--nt-primary); font-variant-numeric: tabular-nums; }
-.track-total span { font-size: 11px; color: var(--nt-slate); }
+.track-total span { font-size: 12px; color: var(--nt-slate); }
 .track-group { display: grid; gap: 4px; }
 .track-group-head { display: flex; align-items: center; gap: 8px; padding-bottom: 8px; }
 .track-group-head h3 { font-size: 14px; font-weight: 700; color: var(--nt-ink); }
-.track-group-head .badge { font-size: 10px; }
+.track-group-head .badge { font-size: 12px; }
 .track-group-count { margin-left: auto; font-size: 12px; font-weight: 700; color: var(--nt-slate); font-variant-numeric: tabular-nums; }
 .track-year { display: grid; grid-template-columns: 52px 1fr; gap: 8px; padding: 8px 0; border-top: 1px solid var(--nt-hairline-soft); }
-.track-year-label { font-size: 11px; font-weight: 650; color: var(--nt-slate); padding-top: 6px; }
+.track-year-label { font-size: 12px; font-weight: 650; color: var(--nt-slate); padding-top: 6px; }
 .track-courses { display: grid; }
 .track-course { display: flex; align-items: center; gap: 9px; padding: 7px 0; }
 .track-check { width: 18px; height: 18px; border-radius: 50%; border: 1.5px solid var(--nt-hairline-strong); display: inline-flex; align-items: center; justify-content: center; flex-shrink: 0; color: var(--nt-paper); }
@@ -407,18 +407,18 @@ details[open] > summary .gm-toggle { transform: rotate(180deg); }
 .track-course-body { flex: 1; min-width: 0; display: grid; gap: 1px; }
 .track-course-body b { font-size: 13px; font-weight: 650; color: var(--nt-ink); }
 .track-course.done .track-course-body b { color: var(--nt-slate); font-weight: 550; }
-.track-course-body small { font-size: 11px; color: var(--nt-slate); }
-.track-course .badge { flex-shrink: 0; font-size: 10px; }
+.track-course-body small { font-size: 12px; color: var(--nt-slate); }
+.track-course .badge { flex-shrink: 0; font-size: 12px; }
 .track-offered { font-style: normal; font-weight: 650; color: var(--nt-primary); }
 .track-wished { font-style: normal; font-weight: 600; color: var(--nt-purple-800); }
 .track-warn { font-style: normal; font-weight: 600; color: var(--nt-orange-deep); }
-.track-wish-move { border: 0; background: none; padding: 0; font: inherit; font-size: 11px; font-weight: 600; color: var(--nt-link); text-decoration: underline; text-underline-offset: 2px; cursor: pointer; }
+.track-wish-move { border: 0; background: none; padding: 0; font: inherit; font-size: 12px; font-weight: 600; color: var(--nt-link); text-decoration: underline; text-underline-offset: 2px; cursor: pointer; }
 .track-now { display: grid; gap: 6px; border-color: var(--nt-primary); }
 .track-now > .secondary { justify-self: start; margin-top: 4px; }
 /* 이번 학기 개설 미이수 행 — 분반 칩을 행 아래에 둔다 */
 .track-now-row { flex-wrap: wrap; }
 .track-now-secs { flex-basis: 100%; display: flex; flex-wrap: wrap; gap: 6px; padding: 2px 0 4px 27px; }
-.track-chip { padding: 5px 10px; border: 1px solid var(--nt-hairline-strong); border-radius: 999px; background: var(--nt-paper); font-size: 11px; font-weight: 600; color: var(--nt-ink); cursor: pointer; white-space: nowrap; }
+.track-chip { padding: 5px 10px; border: 1px solid var(--nt-hairline-strong); border-radius: 999px; background: var(--nt-paper); font-size: 12px; font-weight: 600; color: var(--nt-ink); cursor: pointer; white-space: nowrap; }
 .track-chip:hover { border-color: var(--nt-primary); }
 .track-chip.on { border-color: var(--nt-primary); background: var(--nt-tint-sky); color: var(--nt-primary); }
 .track-target-chips { display: flex; flex-wrap: wrap; gap: 6px; margin: 2px 0 8px; padding: 0; border: 0; min-inline-size: 0; }
@@ -426,7 +426,7 @@ details.track-group summary { display: flex; align-items: center; gap: 8px; curs
 details.track-group summary::-webkit-details-marker { display: none; }
 details.track-group summary > span { display: grid; gap: 2px; }
 details.track-group summary b { font-size: 14px; color: var(--nt-ink); }
-details.track-group summary small { font-size: 11px; color: var(--nt-slate); }
+details.track-group summary small { font-size: 12px; color: var(--nt-slate); }
 details.track-group summary::after { content: ''; width: 8px; height: 8px; margin-left: auto; border-right: 2px solid var(--nt-slate); border-bottom: 2px solid var(--nt-slate); transform: rotate(45deg); transition: transform .15s; }
 details.track-group[open] summary::after { transform: rotate(225deg); }
 details.track-group[open] summary { padding-bottom: 8px; }
@@ -456,12 +456,12 @@ details.track-group[open] summary { padding-bottom: 8px; }
 .roadmap-slot { display: grid; gap: 2px; padding: 9px 0 9px 14px; border-left: 2px solid var(--nt-primary); }
 .roadmap-sem { display: flex; align-items: baseline; justify-content: space-between; gap: 10px; }
 .roadmap-sem b { font-size: 13px; font-weight: 700; color: var(--nt-ink); }
-.roadmap-sem span { font-size: 11px; color: var(--nt-slate); }
-.roadmap-slot small { font-size: 11.5px; color: var(--nt-slate); line-height: 1.5; }
-.roadmap-sem .track-warn { font-size: 11px; }
+.roadmap-sem span { font-size: 12px; color: var(--nt-slate); }
+.roadmap-slot small { font-size: 12px; color: var(--nt-slate); line-height: 1.5; }
+.roadmap-sem .track-warn { font-size: 12px; }
 .track-reg { display: flex; align-items: center; gap: 5px; }
 .track-reg svg { color: var(--nt-primary); flex-shrink: 0; }
-.track-points-link { display: inline-flex; align-items: center; gap: 4px; flex-basis: 100%; width: fit-content; font-size: 11.5px; font-weight: 650; color: var(--nt-purple-800); background: var(--nt-tint-lavender); border-radius: 999px; padding: 5px 10px; border: none; cursor: pointer; }
+.track-points-link { display: inline-flex; align-items: center; gap: 4px; flex-basis: 100%; width: fit-content; font-size: 12px; font-weight: 650; color: var(--nt-purple-800); background: var(--nt-tint-lavender); border-radius: 999px; padding: 5px 10px; border: none; cursor: pointer; }
 .track-sel-head { margin-top: 10px; padding-top: 12px; border-top: 1px solid var(--nt-hairline-soft); }
 .track-sel-head h3 { font-size: 13px; }
 .roadmap-earliest b { color: var(--nt-ink); }

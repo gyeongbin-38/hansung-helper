@@ -124,7 +124,7 @@ nav button:focus-visible,
   outline-offset: 2px;
 }
 .tiny {
-  font-size: 10px;
+  font-size: 12px;
   font-weight: 600;
   letter-spacing: -0.01em;
   background: var(--nt-tint-sky);
@@ -161,7 +161,7 @@ nav button:focus-visible,
 }
 .footnote {
   display: block;
-  font-size: 11px;
+  font-size: 12px;
   margin: 8px 10px 2px;
   color: var(--nt-stone);
 }
@@ -284,7 +284,7 @@ nav button:focus-visible,
   border-radius: var(--nt-r-xs);
   padding: 0 5px;
   font-family: inherit;
-  font-size: 11px;
+  font-size: 12px;
   line-height: 18px;
   color: var(--nt-stone);
 }
@@ -741,7 +741,7 @@ footer {
 }
 .brand small {
   display: block;
-  font-size: 11px;
+  font-size: 12px;
   letter-spacing: -0.01em;
   margin-top: 1px;
   font-weight: 400;
@@ -758,7 +758,7 @@ footer {
   flex-shrink: 0;
 }
 .nav-caption {
-  font-size: 11px;
+  font-size: 12px;
   letter-spacing: -0.01em;
   font-weight: 600;
   color: var(--nt-stone);
@@ -804,7 +804,7 @@ nav button.selected svg {
   color: var(--nt-primary);
 }
 .tiny {
-  font-size: 10px;
+  font-size: 12px;
   font-weight: 600;
   letter-spacing: -0.01em;
   background: var(--nt-tint-sky);
@@ -843,7 +843,7 @@ nav button.selected svg {
 }
 .footnote {
   display: block;
-  font-size: 11px;
+  font-size: 12px;
   order: 5;
   margin: 10px 10px 0;
   color: var(--nt-stone);
@@ -971,7 +971,7 @@ nav button.selected svg {
   border-radius: 6px;
   padding: 0 5px;
   font-family: inherit;
-  font-size: 11px;
+  font-size: 12px;
   line-height: 18px;
   color: var(--nt-stone);
   white-space: nowrap;
@@ -1097,7 +1097,7 @@ main {
 .account-bar.slim .avatar {
   width: 22px;
   height: 22px;
-  font-size: 11px;
+  font-size: 12px;
   flex: none;
 }
 .account-bar.slim .status {
@@ -1468,7 +1468,7 @@ footer {
     min-height: 56px;
     padding: 6px 2px;
     color: var(--nt-slate);
-    font-size: 11px;
+    font-size: 12px;
     font-weight: 500;
     background: none;
     border: 0;
@@ -1548,7 +1548,7 @@ footer {
     border-radius: 8px;
     background: var(--nt-orange);
     color: #fff;
-    font-size: 10px;
+    font-size: 12px;
     font-style: normal;
     font-weight: 700;
     font-variant-numeric: tabular-nums;
@@ -1658,7 +1658,7 @@ footer {
   color: var(--nt-stone);
 }
 .palette-input kbd {
-  font-size: 11px;
+  font-size: 12px;
   color: var(--nt-stone);
   border: 1px solid var(--nt-hairline);
   border-radius: var(--nt-r-xs);
@@ -1669,7 +1669,7 @@ footer {
   padding: 6px;
 }
 .palette-group {
-  font-size: 11px;
+  font-size: 12px;
   font-weight: 600;
   color: var(--nt-stone);
   padding: 10px 10px 4px;
@@ -1731,7 +1731,7 @@ footer {
   justify-content: space-between;
   padding: 8px 14px;
   border-top: 1px solid var(--nt-hairline-soft);
-  font-size: 11px;
+  font-size: 12px;
   color: var(--nt-stone);
 }
 @media (max-width: 767px) {

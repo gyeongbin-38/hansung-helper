@@ -2,7 +2,7 @@
 .school-connection-heading { display: flex; align-items: center; gap: 8px; flex-wrap: wrap; }
 .school-connection-heading > svg { color: var(--nt-primary); flex-shrink: 0; }
 .school-connection-heading h3 { margin: 0; font-size: 14px; }
-.school-connection-heading .badge { margin-left: auto; font-size: 10px; }
+.school-connection-heading .badge { margin-left: auto; font-size: 12px; }
 .school-connection .meta { margin: 10px 0; font-size: 12px; line-height: 1.75; }
 .school-connection-actions { display: flex; align-items: center; flex-wrap: wrap; gap: 10px; margin-top: 12px; }
 .school-connection-actions button { display: inline-flex; align-items: center; justify-content: center; gap: 5px; min-height: 36px; font-size: 12px; }
@@ -15,7 +15,7 @@
 .school-connection .form-error, .school-connection .meta { overflow-wrap: anywhere; }
 .collect-queue-card { position: relative; display: flex; align-items: center; gap: 12px; margin-top: 14px; padding: 14px 16px; border: 1px solid var(--nt-hairline); border-radius: var(--nt-r-lg); background: var(--nt-surface); overflow: hidden; }
 .collect-queue-card b { font-size: 13px; }
-.collect-queue-card .meta { margin: 4px 0 0; font-size: 11px; }
+.collect-queue-card .meta { margin: 4px 0 0; font-size: 12px; }
 .collect-queue-spin { margin-left: auto; flex-shrink: 0; color: var(--nt-primary); animation: collect-queue-flip 2.8s ease-in-out infinite; }
 @keyframes collect-queue-flip { 0%, 45% { transform: rotate(0deg); } 55%, 100% { transform: rotate(180deg); } }
 .school-connection-keep { display: flex; align-items: flex-start; gap: 8px; font-size: 12px; line-height: 1.6; cursor: pointer; }  
