@@ -170,7 +170,7 @@
 .lms-week small {
   display: block;
   margin-top: 5px;
-  font-size: 11px;
+  font-size: 12px;
   color: var(--nt-stone);
 }
 
@@ -300,7 +300,7 @@
 }
 
 .band-metrics dt {
-  font-size: 11px;
+  font-size: 12px;
   color: var(--nt-on-dark-muted);
   letter-spacing: 0.2px;
   white-space: nowrap;
@@ -323,7 +323,7 @@
 }
 
 .band-note {
-  font-size: 11px;
+  font-size: 12px;
   color: var(--nt-on-dark-muted);
 }
 

@@ -149,11 +149,11 @@
 }
 .grad-enrolled-name small {
   color: var(--nt-stone);
-  font-size: 11px;
+  font-size: 12px;
 }
 .grad-match {
   flex-shrink: 0;
-  font-size: 11px;
+  font-size: 12px;
   font-weight: 600;
   padding: 3px 10px;
   border-radius: var(--nt-r-pill);
@@ -493,7 +493,7 @@
 .advisor-sources { list-style: none; padding: 0; margin: 12px 0 0; }
 .advisor-sources li { display: flex; flex-wrap: wrap; align-items: center; gap: 6px 12px; margin-top: 8px; }
 .advisor-sources .link { text-align: left; }
-.advisor-sources span { font-size: 11px; color: var(--nt-steel); }
+.advisor-sources span { font-size: 12px; color: var(--nt-steel); }
 .advisor-form { margin-top: 28px; text-align: left; }
 .advisor-form label { display: block; font-weight: 600; margin-bottom: 8px; }
 .advisor-form textarea { width: 100%; resize: vertical; min-height: 100px; }

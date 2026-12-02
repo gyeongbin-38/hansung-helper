@@ -130,7 +130,7 @@
 .survey-intro-sections small {
   margin-top: 4px;
   color: var(--nt-slate);
-  font-size: 11px;
+  font-size: 12px;
   line-height: 1.45;
 }
 
@@ -341,7 +341,7 @@
 .survey-save-hint {
   margin: 0 0 8px;
   color: var(--nt-steel);
-  font-size: 11px;
+  font-size: 12px;
   text-align: right;
 }
 .survey-question-actions {

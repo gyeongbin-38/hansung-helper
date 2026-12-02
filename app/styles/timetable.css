@@ -439,7 +439,7 @@
   position: absolute;
   right: 8px;
   transform: translateY(-50%);
-  font-size: 11px;
+  font-size: 12px;
   color: var(--nt-stone);
 }
 
@@ -493,7 +493,7 @@
 }
 
 .tt-block small {
-  font-size: 11px;
+  font-size: 12px;
   opacity: 0.75;
 }
 
@@ -751,7 +751,7 @@
 
 .plan-slot-state {
   color: var(--nt-stone);
-  font-size: 11px;
+  font-size: 12px;
 }
 
 .plan-comparison .plan-slot-actions {
@@ -792,7 +792,7 @@
 
 .rec-avoid-days-head small {
   color: var(--nt-stone);
-  font-size: 10px;
+  font-size: 12px;
   line-height: 1.35;
   text-align: right;
 }
@@ -825,7 +825,7 @@
 .rec-reasons .badge {
   padding: 2px 5px;
   border-radius: 4px;
-  font-size: 10px;
+  font-size: 12px;
   font-weight: 500;
   line-height: 1.25;
 }

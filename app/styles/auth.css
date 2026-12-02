@@ -1002,7 +1002,7 @@ dialog.survey-dialog > p {
   border-radius: var(--nt-r-pill);
   background: var(--nt-primary);
   color: var(--nt-on-primary);
-  font-size: 11px;
+  font-size: 12px;
   font-weight: 700;
 }
 .auth-security ul {

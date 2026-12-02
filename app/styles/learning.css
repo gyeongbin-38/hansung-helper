@@ -159,7 +159,7 @@
   border-radius: var(--nt-r-sm);
   background: var(--nt-surface);
   border: 1px solid var(--nt-hairline);
-  font-size: 11px;
+  font-size: 12px;
   font-weight: 500;
   color: var(--nt-slate);
   vertical-align: 1px;
@@ -246,7 +246,7 @@
 }
 
 .lms-task small .badge {
-  font-size: 10px;
+  font-size: 12px;
   padding: 0 6px;
   margin-right: 4px;
   vertical-align: 1px;

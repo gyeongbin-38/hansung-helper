@@ -227,7 +227,7 @@ button.community-back {
   border-radius: var(--nt-r-pill);
   background: var(--nt-tint-gray);
   color: var(--nt-slate);
-  font-size: 11px;
+  font-size: 12px;
   font-weight: 700;
   flex-shrink: 0;
 }
@@ -351,7 +351,7 @@ button.community-back {
 }
 .community-comment-head small {
   margin-left: auto;
-  font-size: 11px;
+  font-size: 12px;
 }
 .community-comment-body {
   margin: 8px 0 6px;
@@ -497,7 +497,7 @@ button.community-back {
   white-space: nowrap;
 }
 .community-me-list small {
-  font-size: 11px;
+  font-size: 12px;
   line-height: 1.55;
 }
 .community-me-author {
